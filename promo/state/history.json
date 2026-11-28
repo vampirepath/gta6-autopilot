@@ -1,5 +1,5 @@
 {
- "n": 14,
+ "n": 15,
  "hooks": [
   "Bhai, ek clip edit karne mein do ghante lagte hain? Ab nahi.",
   "Tum so rahe ho, aur tumhare phone pe GTA 6 clips ban rahi hain.",
@@ -14,7 +14,8 @@
   "Stream clip karne ke liye laptop chahiye? Bilkul nahi.",
   "Clip pages roz das das clips kaise daalte hain? Ye dekho.",
   "Stream ka best moment kaun batata hai? Live chat.",
-  "Char ghante ki stream mein se best moments dhoondhne baithe ho? Ruko."
+  "Char ghante ki stream mein se best moments dhoondhne baithe ho? Ruko.",
+  "Editing nahi aati, phir bhi GTA 6 clip page start karna hai?"
  ],
  "themes": [
   "Toxic Green",
@@ -34,10 +35,10 @@
   5,
   6,
   7,
-  8
+  8,
+  9
  ],
  "skins": [
-  "Vice Sunset",
   "Clean Mono",
   "Terminal Green",
   "Paper Notebook",
@@ -46,6 +47,7 @@
   "Clean Mono",
   "Vice Sunset",
   "Neon Night",
-  "Paper Notebook"
+  "Paper Notebook",
+  "Comic Pop"
  ]
 }
