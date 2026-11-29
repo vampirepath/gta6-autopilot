@@ -76,7 +76,7 @@ def latest_videos(src, n=6):
             if not e or not e.get("id"):
                 continue
             out.append({"id": e["id"], "title": e.get("title") or "", "duration": e.get("duration") or 0,
-                        "live": u.endswith("/streams") or e.get("live_status") in ("was_live", "post_live"),
+                        "live": u.endswith("/streams") or "twitch.tv" in u or e.get("live_status") in ("was_live", "post_live"),
                         "url": e.get("url") or f"https://www.youtube.com/watch?v={e['id']}"})
     seen, res = set(), []
     for v in out:
@@ -99,6 +99,26 @@ def get_chat(url, d):
                                       "-o", str(d / "chat"), url], capture_output=True, text=True, timeout=1500)
     except Exception as e:
         log.warning("chat: %s", e)
+    if "twitch.tv" in url:
+        try:
+            subprocess.run(ytdl_base() + ["--skip-download", "--write-subs", "--sub-langs", "rechat", "-o", str(d / "chat"), url],
+                           capture_output=True, text=True, timeout=1800)
+        except Exception as e:
+            log.warning("twitch chat: %s", e)
+        msgs = []
+        for f in d.glob("chat*.rechat.*"):
+            try:
+                data = json.loads(f.read_text(errors="ignore"))
+                items = data if isinstance(data, list) else data.get("comments", [])
+                for it in items:
+                    t = it.get("content_offset_seconds") or it.get("contentOffsetSeconds") or 0
+                    m = it.get("message", {})
+                    txt = m.get("body") or " ".join(fr.get("text", "") for fr in (m.get("fragments") or []))
+                    msgs.append((float(t), txt or ""))
+            except Exception as e:
+                log.warning("rechat parse: %s", e)
+        log.info("twitch chat messages: %d", len(msgs))
+        return msgs
     f = next(iter(d.glob("chat*.live_chat.json")), None)
     msgs = []
     if not f:
