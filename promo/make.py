@@ -446,6 +446,41 @@ def tg(method, **kw):
         return {}
 
 
+# ---- optional: also publish each reel as a YouTube Short on the promo channel ----
+# Turned on only when the secret PROMO_YT_REFRESH_TOKEN exists (token for the PROMO channel, not the news channel).
+def upload_short(video, d):
+    tok = env("PROMO_YT_REFRESH_TOKEN")
+    if not tok:
+        return ""
+    try:
+        from google.oauth2.credentials import Credentials
+        from google.auth.transport.requests import Request
+        from googleapiclient.discovery import build
+        from googleapiclient.http import MediaFileUpload
+        creds = Credentials(None, refresh_token=tok, token_uri="https://oauth2.googleapis.com/token",
+                            client_id=env("PROMO_YT_CLIENT_ID") or env("YT_CLIENT_ID"),
+                            client_secret=env("PROMO_YT_CLIENT_SECRET") or env("YT_CLIENT_SECRET"),
+                            scopes=["https://www.googleapis.com/auth/youtube.upload"])
+        creds.refresh(Request())
+        yt = build("youtube", "v3", credentials=creds, cache_discovery=False)
+        cap = (d.get("caption") or "").strip()
+        title = (d.get("cap") or cap.split("\n")[0] or "GTA 6 Super Clipper").strip()
+        title = re.sub(r"#\w+", "", title).strip()[:90] + " #shorts"
+        body = {"snippet": {"title": title, "description": cap[:4900], "categoryId": "20",
+                            "tags": ["GTA 6", "GTA 6 clips", "clipping", "Super Clipper", "shorts"]},
+                "status": {"privacyStatus": env("PROMO_YT_PRIVACY", "public"), "selfDeclaredMadeForKids": False,
+                           "containsSyntheticMedia": True}}
+        req = yt.videos().insert(part="snippet,status", body=body,
+                                 media_body=MediaFileUpload(str(video), chunksize=-1, resumable=True))
+        resp = None
+        while resp is None:
+            _, resp = req.next_chunk()
+        return f"▶️ Also posted on YouTube Shorts: https://youtube.com/shorts/{resp['id']}"
+    except Exception as e:
+        log.warning("YouTube Short upload failed: %s", e)
+        return f"⚠️ YouTube Short upload failed: {str(e)[:300]}"
+
+
 def main():
     hist = load_hist()
     n = hist["n"] + 1
@@ -505,6 +540,9 @@ def main():
         with open(cover, "rb") as f:
             tg("sendPhoto", data={"chat_id": chat, "caption": f"Cover for reel #{n}"}, files={"photo": f})
         tg("sendMessage", data={"chat_id": chat, "text": d.get("caption", "")[:4000]})
+        yt_note = upload_short(final, d)
+        if yt_note:
+            tg("sendMessage", data={"chat_id": chat, "text": yt_note})
         hist["n"] = n
         hist["hooks"] = (hist["hooks"] + [d.get("hook_summary", "")])[-60:]
         hist["used"] = hist.get("used", []) + [d["idx"]]

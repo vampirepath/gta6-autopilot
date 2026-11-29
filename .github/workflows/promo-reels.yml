@@ -36,6 +36,9 @@ jobs:
       TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
       PROMO_TELEGRAM_BOT_TOKEN: ${{ secrets.PROMO_TELEGRAM_BOT_TOKEN }}
       PROMO_TELEGRAM_CHAT_ID: ${{ secrets.PROMO_TELEGRAM_CHAT_ID }}
+      PROMO_YT_REFRESH_TOKEN: ${{ secrets.PROMO_YT_REFRESH_TOKEN }}
+      YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+      YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -45,7 +48,7 @@ jobs:
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-noto-color-emoji
           pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu
-          pip install -q "voxcpm>=2.0.3" requests pyyaml python-dotenv numpy scipy soundfile librosa playwright pillow
+          pip install -q google-api-python-client google-auth "voxcpm>=2.0.3" requests pyyaml python-dotenv numpy scipy soundfile librosa playwright pillow
           [ -x /usr/bin/google-chrome ] || python -m playwright install --with-deps chromium
       - name: Get the voice you picked (first run only)
         run: |
