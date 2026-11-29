@@ -1,4 +1,23 @@
 {
- "done": {},
- "clips": []
+ "done": {
+  "SypherPK": [
+   "v2943467599"
+  ]
+ },
+ "clips": [
+  {
+   "campaign": "SypherPK",
+   "video": "v2943467599",
+   "start": 1823,
+   "end": 1871,
+   "t": 1795940427
+  },
+  {
+   "campaign": "SypherPK",
+   "video": "v2943467599",
+   "start": 9987,
+   "end": 10016,
+   "t": 1795940512
+  }
+ ]
 }
