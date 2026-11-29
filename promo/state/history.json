@@ -1,5 +1,5 @@
 {
- "n": 18,
+ "n": 19,
  "hooks": [
   "Bhai, ek clip edit karne mein do ghante lagte hain? Ab nahi.",
   "Tum so rahe ho, aur tumhare phone pe GTA 6 clips ban rahi hain.",
@@ -18,7 +18,8 @@
   "Editing nahi aati, phir bhi GTA 6 clip page start karna hai?",
   "Har clip mein facecam upar, gameplay neeche, aur captions beech mein. Wo bhi automatic.",
   "Teen ghante ki GTA stream pe ye app chalao, aur result dekho.",
-  "Copy, paste, aur clips ready. Bas itna simple hai."
+  "Copy, paste, aur clips ready. Bas itna simple hai.",
+  "CarryMinati jaise bade streamers ki live mein roz kitne viral moments hote hain, socho."
  ],
  "themes": [
   "Toxic Green",
@@ -42,10 +43,10 @@
   9,
   10,
   11,
-  12
+  12,
+  13
  ],
  "skins": [
-  "Comic Pop",
   "Kraft Marker",
   "Clean Mono",
   "Vice Sunset",
@@ -54,6 +55,7 @@
   "Comic Pop",
   "Vice Sunset",
   "Terminal Green",
-  "Neon Night"
+  "Neon Night",
+  "Violet Story"
  ]
 }
