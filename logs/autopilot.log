@@ -796,3 +796,26 @@ Error opening input files: Invalid data found when processing input
 2026-11-28 18:58:40,162 INFO rendered 24 shots, 49.4s
 2026-11-28 18:58:43,942 INFO video ready: 20261128_185008.mp4 (49.4s)
 2026-11-28 19:08:58,931 INFO YouTube: https://youtube.com/shorts/ptPFQxURct8
+2026-11-29 07:53:57,093 INFO fetched 70 candidate stories
+2026-11-29 07:53:57,831 INFO story: GTA 6 The AudaCity Walkthrough and When to Sell DacityCoin (GTA BOOM – Latest Articles, 1751 chars)
+2026-11-29 07:54:01,613 INFO gemini gemini-flash-latest 503 – trying next
+2026-11-29 07:54:08,495 INFO used backup model gemini-flash-lite-latest
+2026-11-29 07:54:17,730 INFO gemini gemini-flash-latest 503 – trying next
+2026-11-29 07:54:28,191 INFO used backup model gemini-flash-lite-latest
+2026-11-29 07:54:28,233 INFO script: GTA 6's AudaCity Finale: When to Sell Your DacityCoin (15 lines, 134 words)
+2026-11-29 07:54:28,234 ERROR failed on 'GTA 6 The AudaCity Walkthrough and When to Sell DacityCoin': unsupported operand type(s) for +: 'dict' and 'str'
+Traceback (most recent call last):
+  File "/home/runner/work/gta6-autopilot/gta6-autopilot/autopilot/run.py", line 125, in main
+    out = make_one(s)
+          ^^^^^^^^^^^
+  File "/home/runner/work/gta6-autopilot/gta6-autopilot/autopilot/run.py", line 31, in make_one
+    data = write_script(story, TAGS, lib_subjects(), has_photo=photo is not None)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/gta6-autopilot/gta6-autopilot/autopilot/writer.py", line 177, in write_script
+    log.info("visuals: %s", ", ".join(l["visual"] + (f"[{l['subject']}]" if l.get("subject") else "") for l in lines))
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/gta6-autopilot/gta6-autopilot/autopilot/writer.py", line 177, in <genexpr>
+    log.info("visuals: %s", ", ".join(l["visual"] + (f"[{l['subject']}]" if l.get("subject") else "") for l in lines))
+                                      ~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+TypeError: unsupported operand type(s) for +: 'dict' and 'str'
+
