@@ -33,7 +33,7 @@ jobs:
           import os, json, urllib.parse, urllib.request
           cid, sec = os.environ["YT_CLIENT_ID"], os.environ["YT_CLIENT_SECRET"]
           bot = os.environ["PROMO_TELEGRAM_BOT_TOKEN"]; chat = os.environ.get("PROMO_TELEGRAM_CHAT_ID") or os.environ["TELEGRAM_CHAT_ID"]
-          redirect = "http://localhost"
+          redirect = "https://developers.google.com/oauthplayground"
           def tg(text):
               data = urllib.parse.urlencode({"chat_id": chat, "text": text, "disable_web_page_preview": "true"}).encode()
               urllib.request.urlopen(f"https://api.telegram.org/bot{bot}/sendMessage", data)
