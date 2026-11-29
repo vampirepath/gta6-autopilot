@@ -18,6 +18,20 @@
    "start": 9987,
    "end": 10016,
    "t": 1795940512
+  },
+  {
+   "campaign": "SypherPK",
+   "video": "manual",
+   "start": 1823,
+   "end": 1866,
+   "t": 1795940786
+  },
+  {
+   "campaign": "SypherPK",
+   "video": "manual",
+   "start": 9987,
+   "end": 10029,
+   "t": 1795940911
   }
  ]
 }
