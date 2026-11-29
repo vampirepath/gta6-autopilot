@@ -2917,5 +2917,2081 @@
    }
   ],
   "priority": true
+ },
+ {
+  "cap": "Launch night: almost 8 million people watching GTA 6 streams at the same time 🤯",
+  "cover": {
+   "lines": [
+    "8 million",
+    "watching live",
+    "at once"
+   ],
+   "hl": 0
+  },
+  "beats": [
+   {
+    "scene": "hook",
+    "text": "GTA 6 launch night pe lagbhag 80 lakh log ek saath live streams dekh rahe the.",
+    "deva": "जी टी ए सिक्स लॉन्च नाइट पे लगभग अस्सी लाख लोग एक साथ लाइव स्ट्रीम्स देख रहे थे।",
+    "params": {
+     "lines": [
+      "80 lakh log",
+      "ek saath live"
+     ],
+     "hl": 0,
+     "emoji": "🤯"
+    },
+    "cues": [
+     "80",
+     "live"
+    ]
+   },
+   {
+    "scene": "statement",
+    "text": "Itni streams, itne viral moments. Sab kaun clip karega?",
+    "deva": "इतनी स्ट्रीम्स, इतने वायरल मोमेंट्स। सब कौन क्लिप करेगा?",
+    "params": {
+     "lines": [
+      "Itne moments",
+      "Clip kaun kare?"
+     ],
+     "hl": 1,
+     "emoji": "🤔"
+    },
+    "cues": [
+     "viral",
+     "clip"
+    ]
+   },
+   {
+    "scene": "name",
+    "text": "Jawab hai GTA 6 Super Clipper.",
+    "deva": "जवाब है जी टी ए सिक्स सुपर क्लिपर।",
+    "params": {
+     "tag": "Mobile pe auto clips"
+    },
+    "cues": [
+     "Super"
+    ]
+   },
+   {
+    "scene": "paste",
+    "text": "Bas kisi bhi YouTube ya Twitch live ka link paste karo aur Start dabao.",
+    "deva": "बस किसी भी यूट्यूब या ट्विच लाइव का लिंक पेस्ट करो और स्टार्ट दबाओ।",
+    "params": {
+     "step": 1,
+     "label": "Paste + Start",
+     "done": "✅ Ho gaya"
+    },
+    "cues": [
+     "link",
+     "Start"
+    ]
+   },
+   {
+    "scene": "moments",
+    "text": "App chases, fails aur insane moments khud pakad ke clip kar deta hai.",
+    "deva": "ऐप चेज़ेस, फ़ेल्स और इनसेन मोमेंट्स खुद पकड़ के क्लिप कर देता है।",
+    "params": {
+     "title": "Khud pakda",
+     "items": [
+      [
+       "🚔",
+       "Crazy chase"
+      ],
+      [
+       "😂",
+       "Funny fail"
+      ],
+      [
+       "🤯",
+       "Insane moment"
+      ]
+     ]
+    },
+    "cues": [
+     "chases",
+     "fails",
+     "insane"
+    ]
+   },
+   {
+    "scene": "count",
+    "text": "Ek stream se 50 tak clips.",
+    "deva": "एक स्ट्रीम से पचास तक क्लिप्स।",
+    "params": {
+     "n": 50,
+     "top": "Ek stream se",
+     "sub": "📱 No laptop"
+    },
+    "cues": [
+     "50"
+    ]
+   }
+  ]
+ },
+ {
+  "cap": "5 of launch week's top 10 GTA 6 TikToks came from accounts with under 6,000 followers 👀",
+  "cover": {
+   "lines": [
+    "Small accounts",
+    "went viral"
+   ],
+   "hl": 1
+  },
+  "beats": [
+   {
+    "scene": "hook",
+    "text": "Launch week ke top 10 GTA 6 TikToks mein se paanch, chhe hazaar se kam followers wale accounts ke the.",
+    "deva": "लॉन्च वीक के टॉप टेन जी टी ए सिक्स टिकटॉक्स में से पाँच, छह हज़ार से कम फ़ॉलोअर्स वाले अकाउंट्स के थे।",
+    "params": {
+     "lines": [
+      "Top 10 mein 5",
+      "chhote accounts"
+     ],
+     "hl": 1,
+     "emoji": "👀"
+    },
+    "cues": [
+     "paanch",
+     "followers"
+    ]
+   },
+   {
+    "scene": "statement",
+    "text": "Matlab followers nahi, sahi clip chahiye. Aur wo bhi jaldi.",
+    "deva": "मतलब फ़ॉलोअर्स नहीं, सही क्लिप चाहिए। और वो भी जल्दी।",
+    "params": {
+     "lines": [
+      "Followers nahi",
+      "sahi clip"
+     ],
+     "hl": 1,
+     "emoji": "🎯"
+    },
+    "cues": [
+     "sahi",
+     "jaldi"
+    ]
+   },
+   {
+    "scene": "name",
+    "text": "Isliye GTA 6 Super Clipper try karo.",
+    "deva": "इसलिए जी टी ए सिक्स सुपर क्लिपर ट्राई करो।",
+    "params": {
+     "tag": "Live stream → clips"
+    },
+    "cues": [
+     "Super"
+    ]
+   },
+   {
+    "scene": "monitor",
+    "text": "Live stream ka link daalo, app poori stream aur live chat dekhta hai.",
+    "deva": "लाइव स्ट्रीम का लिंक डालो, ऐप पूरी स्ट्रीम और लाइव चैट देखता है।",
+    "params": {
+     "kicker": "Live scan",
+     "title": "Stream + chat"
+    },
+    "cues": [
+     "link",
+     "chat"
+    ]
+   },
+   {
+    "scene": "hype",
+    "text": "Hype meter jaise hi upar jaata hai, clip ready.",
+    "deva": "हाइप मीटर जैसे ही ऊपर जाता है, क्लिप रेडी।",
+    "params": {
+     "stamp1": "🔥 Hype detect!",
+     "stamp2": "✂️ Clip ready!"
+    },
+    "cues": [
+     "Hype",
+     "ready"
+    ]
+   },
+   {
+    "scene": "postkit",
+    "text": "Saath mein hook, title, hashtags aur viral score bhi.",
+    "deva": "साथ में हुक, टाइटल, हैशटैग्स और वायरल स्कोर भी।",
+    "params": {
+     "title": "Post kit",
+     "items": [
+      [
+       "🪝",
+       "Hook"
+      ],
+      [
+       "🏷️",
+       "Title"
+      ],
+      [
+       "#️⃣",
+       "Hashtags"
+      ],
+      [
+       "📈",
+       "Viral score"
+      ]
+     ]
+    },
+    "cues": [
+     "hook",
+     "hashtags",
+     "viral"
+    ]
+   }
+  ]
+ },
+ {
+  "cap": "One Indian GTA 6 launch stream hit 15 million views. Imagine the clips inside it 🎬",
+  "cover": {
+   "lines": [
+    "1.5 crore",
+    "views"
+   ],
+   "hl": 0
+  },
+  "beats": [
+   {
+    "scene": "hook",
+    "text": "Mythpat ki GTA 6 launch stream pe dedh crore views. Socho usme kitne clips chhupe hain.",
+    "deva": "मिथपैट की जी टी ए सिक्स लॉन्च स्ट्रीम पे डेढ़ करोड़ व्यूज़। सोचो उसमें कितने क्लिप्स छुपे हैं।",
+    "params": {
+     "lines": [
+      "1.5 crore views",
+      "ek stream pe"
+     ],
+     "hl": 0,
+     "emoji": "🇮🇳"
+    },
+    "cues": [
+     "dedh",
+     "clips"
+    ]
+   },
+   {
+    "scene": "statement",
+    "text": "Lekin ghanton lambi stream mein se best part dhoondhna? Bahut mehnat.",
+    "deva": "लेकिन घंटों लंबी स्ट्रीम में से बेस्ट पार्ट ढूँढना? बहुत मेहनत।",
+    "params": {
+     "lines": [
+      "Ghanton ki stream",
+      "best part kahan?"
+     ],
+     "hl": 1,
+     "emoji": "😩"
+    },
+    "cues": [
+     "best",
+     "mehnat"
+    ]
+   },
+   {
+    "scene": "name",
+    "text": "GTA 6 Super Clipper ye kaam khud karta hai.",
+    "deva": "जी टी ए सिक्स सुपर क्लिपर ये काम खुद करता है।",
+    "params": {
+     "tag": "AI auto clipper 📱"
+    },
+    "cues": [
+     "khud"
+    ]
+   },
+   {
+    "scene": "hype",
+    "text": "Wo live chat padhta hai. Chat pagal hui, toh moment clip.",
+    "deva": "वो लाइव चैट पढ़ता है। चैट पागल हुई, तो मोमेंट क्लिप।",
+    "params": {
+     "stamp1": "💬 Chat hype!",
+     "stamp2": "✂️ Auto clip!"
+    },
+    "cues": [
+     "chat",
+     "clip"
+    ]
+   },
+   {
+    "scene": "noedit",
+    "text": "Word by word captions aur facecam layout bhi automatic.",
+    "deva": "वर्ड बाय वर्ड कैप्शन्स और फ़ेसकैम लेआउट भी ऑटोमैटिक।",
+    "params": {
+     "bad": [
+      "Captions likhna",
+      "Facecam crop"
+     ],
+     "good": "Sab automatic"
+    },
+    "cues": [
+     "captions",
+     "facecam",
+     "automatic"
+    ]
+   },
+   {
+    "scene": "export",
+    "text": "Phir nine by sixteen mein export karo.",
+    "deva": "फिर नाइन बाय सिक्सटीन में एक्सपोर्ट करो।",
+    "params": {},
+    "cues": [
+     "export"
+    ]
+   }
+  ]
+ },
+ {
+  "cap": "The most-viewed GTA 6 Short of launch week? 28 million views 📈",
+  "cover": {
+   "lines": [
+    "One Short.",
+    "28 million",
+    "views"
+   ],
+   "hl": 1
+  },
+  "beats": [
+   {
+    "scene": "hook",
+    "text": "Launch ke baad sabse zyada dekha gaya GTA 6 Short? Atthaais million views.",
+    "deva": "लॉन्च के बाद सबसे ज़्यादा देखा गया जी टी ए सिक्स शॉर्ट? अट्ठाईस मिलियन व्यूज़।",
+    "params": {
+     "lines": [
+      "Ek Short",
+      "28M views"
+     ],
+     "hl": 1,
+     "emoji": "📈"
+    },
+    "cues": [
+     "Short",
+     "Atthaais"
+    ]
+   },
+   {
+    "scene": "statement",
+    "text": "Ek chhota sa clip. Bas sahi moment, sahi time pe.",
+    "deva": "एक छोटा सा क्लिप। बस सही मोमेंट, सही टाइम पे।",
+    "params": {
+     "lines": [
+      "Sahi moment",
+      "sahi time"
+     ],
+     "hl": 0,
+     "emoji": "⏱️"
+    },
+    "cues": [
+     "chhota",
+     "moment"
+    ]
+   },
+   {
+    "scene": "name",
+    "text": "Wahi moments pakadne ke liye hai GTA 6 Super Clipper.",
+    "deva": "वही मोमेंट्स पकड़ने के लिए है जी टी ए सिक्स सुपर क्लिपर।",
+    "params": {
+     "tag": "Moment catcher 🎯"
+    },
+    "cues": [
+     "moments"
+    ]
+   },
+   {
+    "scene": "copylink",
+    "text": "Live stream ka link copy karo.",
+    "deva": "लाइव स्ट्रीम का लिंक कॉपी करो।",
+    "params": {
+     "step": 1,
+     "label": "Link copy"
+    },
+    "cues": [
+     "link",
+     "copy"
+    ]
+   },
+   {
+    "scene": "paste",
+    "text": "App mein paste karo, Start dabao.",
+    "deva": "ऐप में पेस्ट करो, स्टार्ट दबाओ।",
+    "params": {
+     "step": 2,
+     "label": "Paste + Start",
+     "done": "✅ Bas itna"
+    },
+    "cues": [
+     "paste",
+     "Start"
+    ]
+   },
+   {
+    "scene": "moments",
+    "text": "Chase, fail ya insane stunt, clip apne aap ban jaati hai, fifteen se ek sau bees second tak.",
+    "deva": "चेज़, फ़ेल या इनसेन स्टंट, क्लिप अपने आप बन जाती है, फ़िफ़्टीन से एक सौ बीस सेकंड तक।",
+    "params": {
+     "title": "Auto clips",
+     "items": [
+      [
+       "🚔",
+       "Chase"
+      ],
+      [
+       "😂",
+       "Fail"
+      ],
+      [
+       "🤯",
+       "Insane stunt"
+      ]
+     ]
+    },
+    "cues": [
+     "Chase",
+     "fail",
+     "insane"
+    ]
+   }
+  ]
+ },
+ {
+  "cap": "364 million hours of GTA 6 streams watched in just two days ⏳",
+  "cover": {
+   "lines": [
+    "364M hours",
+    "in 2 days"
+   ],
+   "hl": 0
+  },
+  "beats": [
+   {
+    "scene": "hook",
+    "text": "Sirf do din mein, chhattees crore ghante se zyada GTA 6 streams dekhi gayi.",
+    "deva": "सिर्फ़ दो दिन में, छत्तीस करोड़ घंटे से ज़्यादा जी टी ए सिक्स स्ट्रीम्स देखी गईं।",
+    "params": {
+     "lines": [
+      "36 crore ghante",
+      "sirf 2 din"
+     ],
+     "hl": 0,
+     "emoji": "⏳"
+    },
+    "cues": [
+     "chhattees",
+     "streams"
+    ]
+   },
+   {
+    "scene": "statement",
+    "text": "Itna content, aur log ab bhi clips haath se kaat rahe hain.",
+    "deva": "इतना कंटेंट, और लोग अब भी क्लिप्स हाथ से काट रहे हैं।",
+    "params": {
+     "lines": [
+      "Ab bhi manual?",
+      "Seriously?"
+     ],
+     "hl": 0,
+     "emoji": "🤦"
+    },
+    "cues": [
+     "content",
+     "haath"
+    ]
+   },
+   {
+    "scene": "name",
+    "text": "GTA 6 Super Clipper ke saath ye sab automatic hai.",
+    "deva": "जी टी ए सिक्स सुपर क्लिपर के साथ ये सब ऑटोमैटिक है।",
+    "params": {
+     "tag": "Zero editing"
+    },
+    "cues": [
+     "automatic"
+    ]
+   },
+   {
+    "scene": "flow",
+    "text": "Ek lambi stream andar, aur ready clips bahar.",
+    "deva": "एक लंबी स्ट्रीम अंदर, और रेडी क्लिप्स बाहर।",
+    "params": {
+     "a": "Lambi live stream",
+     "b": "Ready clips ⚡"
+    },
+    "cues": [
+     "stream",
+     "ready"
+    ]
+   },
+   {
+    "scene": "count",
+    "text": "Ek stream se 50 tak clips, captions ke saath.",
+    "deva": "एक स्ट्रीम से पचास तक क्लिप्स, कैप्शन्स के साथ।",
+    "params": {
+     "n": 50,
+     "top": "Ek stream se",
+     "sub": "💬 Auto captions"
+    },
+    "cues": [
+     "50",
+     "captions"
+    ]
+   },
+   {
+    "scene": "statement",
+    "text": "Aur ye sab mobile pe, laptop ki zaroorat nahi.",
+    "deva": "और ये सब मोबाइल पे, लैपटॉप की ज़रूरत नहीं।",
+    "params": {
+     "lines": [
+      "Sirf mobile",
+      "No laptop"
+     ],
+     "hl": 0,
+     "emoji": "📱"
+    },
+    "cues": [
+     "mobile",
+     "laptop"
+    ]
+   }
+  ]
+ },
+ {
+  "cap": "3.3 million people watched GTA 6 on Twitch at the same time. On Twitch alone 🟣",
+  "cover": {
+   "lines": [
+    "3.3 million",
+    "on Twitch",
+    "at once"
+   ],
+   "hl": 0
+  },
+  "beats": [
+   {
+    "scene": "hook",
+    "text": "Sirf Twitch pe, tetees lakh log ek saath GTA 6 dekh rahe the. Record toot gaya.",
+    "deva": "सिर्फ़ ट्विच पे, तैंतीस लाख लोग एक साथ जी टी ए सिक्स देख रहे थे। रिकॉर्ड टूट गया।",
+    "params": {
+     "lines": [
+      "33 lakh log",
+      "sirf Twitch pe"
+     ],
+     "hl": 0,
+     "emoji": "🟣"
+    },
+    "cues": [
+     "tetees",
+     "Record"
+    ]
+   },
+   {
+    "scene": "streamers",
+    "text": "Har badi stream mein roz naye viral moments aa rahe hain.",
+    "deva": "हर बड़ी स्ट्रीम में रोज़ नए वायरल मोमेंट्स आ रहे हैं।",
+    "params": {
+     "title": "Har live mein moments"
+    },
+    "cues": [
+     "stream",
+     "viral"
+    ]
+   },
+   {
+    "scene": "name",
+    "text": "Unhe clip karne ka fast tareeka, GTA 6 Super Clipper.",
+    "deva": "उन्हें क्लिप करने का फ़ास्ट तरीका, जी टी ए सिक्स सुपर क्लिपर।",
+    "params": {
+     "tag": "Twitch + YouTube live"
+    },
+    "cues": [
+     "fast",
+     "Super"
+    ]
+   },
+   {
+    "scene": "paste",
+    "text": "Twitch ya YouTube live ka link paste karo, Start dabao.",
+    "deva": "ट्विच या यूट्यूब लाइव का लिंक पेस्ट करो, स्टार्ट दबाओ।",
+    "params": {
+     "step": 1,
+     "label": "Link paste",
+     "done": "▶️ Start"
+    },
+    "cues": [
+     "link",
+     "Start"
+    ]
+   },
+   {
+    "scene": "hype",
+    "text": "Action detection aur hype meter, dono milke best moments clip karte hain.",
+    "deva": "एक्शन डिटेक्शन और हाइप मीटर, दोनों मिलके बेस्ट मोमेंट्स क्लिप करते हैं।",
+    "params": {
+     "stamp1": "💥 Action!",
+     "stamp2": "✂️ Clipped!"
+    },
+    "cues": [
+     "Action",
+     "hype",
+     "clip"
+    ]
+   }
+  ]
+ },
+ {
+  "cap": "30 million+ people playing GTA 6. Every one of those streams is full of clips 🎮",
+  "cover": {
+   "lines": [
+    "30 million",
+    "playing GTA 6"
+   ],
+   "hl": 0
+  },
+  "beats": [
+   {
+    "scene": "hook",
+    "text": "Teen crore se zyada log abhi GTA 6 khel rahe hain. Aur har feed pe bas yahi game.",
+    "deva": "तीन करोड़ से ज़्यादा लोग अभी जी टी ए सिक्स खेल रहे हैं। और हर फ़ीड पे बस यही गेम।",
+    "params": {
+     "lines": [
+      "3 crore+ log",
+      "GTA 6 khel",
+      "rahe hain"
+     ],
+     "hl": 0,
+     "emoji": "🎮"
+    },
+    "cues": [
+     "crore",
+     "feed"
+    ]
+   },
+   {
+    "scene": "statement",
+    "text": "Clip page start karne ka isse better time nahi milega.",
+    "deva": "क्लिप पेज स्टार्ट करने का इससे बेटर टाइम नहीं मिलेगा।",
+    "params": {
+     "lines": [
+      "Clip page ka",
+      "best time"
+     ],
+     "hl": 1,
+     "emoji": "⏰"
+    },
+    "cues": [
+     "page",
+     "time"
+    ]
+   },
+   {
+    "scene": "name",
+    "text": "Aur tool hai GTA 6 Super Clipper.",
+    "deva": "और टूल है जी टी ए सिक्स सुपर क्लिपर।",
+    "params": {
+     "tag": "Clip page ka tool"
+    },
+    "cues": [
+     "tool"
+    ]
+   },
+   {
+    "scene": "monitor",
+    "text": "Ek live link do, app poori stream aur chat watch karta hai.",
+    "deva": "एक लाइव लिंक दो, ऐप पूरी स्ट्रीम और चैट वॉच करता है।",
+    "params": {
+     "kicker": "Auto watch",
+     "title": "Poori stream"
+    },
+    "cues": [
+     "link",
+     "chat"
+    ]
+   },
+   {
+    "scene": "noedit",
+    "text": "Editing nahi aati? Koi baat nahi. Captions aur facecam layout khud lagte hain.",
+    "deva": "एडिटिंग नहीं आती? कोई बात नहीं। कैप्शन्स और फ़ेसकैम लेआउट खुद लगते हैं।",
+    "params": {
+     "bad": [
+      "Editing skills",
+      "Laptop"
+     ],
+     "good": "Sab auto 📱"
+    },
+    "cues": [
+     "Editing",
+     "Captions",
+     "facecam"
+    ]
+   },
+   {
+    "scene": "export",
+    "text": "Export karo, aur roz post karo.",
+    "deva": "एक्सपोर्ट करो, और रोज़ पोस्ट करो।",
+    "params": {},
+    "cues": [
+     "Export",
+     "post"
+    ]
+   }
+  ]
+ },
+ {
+  "cap": "683 million hours of GTA 6 played on PS5 in the first few days. That's a LOT of moments 🕹️",
+  "cover": {
+   "lines": [
+    "683M hours",
+    "on PS5"
+   ],
+   "hl": 0
+  },
+  "beats": [
+   {
+    "scene": "hook",
+    "text": "Pehle kuch dino mein sirf PS5 pe, atthasath crore ghante GTA 6 khela gaya.",
+    "deva": "पहले कुछ दिनों में सिर्फ़ पीएसफ़ाइव पे, अड़सठ करोड़ घंटे जी टी ए सिक्स खेला गया।",
+    "params": {
+     "lines": [
+      "68 crore ghante",
+      "sirf PS5 pe"
+     ],
+     "hl": 0,
+     "emoji": "🕹️"
+    },
+    "cues": [
+     "atthasath",
+     "khela"
+    ]
+   },
+   {
+    "scene": "statement",
+    "text": "Socho, usme kitne chases, crashes aur fails hue honge.",
+    "deva": "सोचो, उसमें कितने चेज़ेस, क्रैशेस और फ़ेल्स हुए होंगे।",
+    "params": {
+     "lines": [
+      "Kitne moments",
+      "miss hue?"
+     ],
+     "hl": 0,
+     "emoji": "💥"
+    },
+    "cues": [
+     "chases",
+     "fails"
+    ]
+   },
+   {
+    "scene": "name",
+    "text": "GTA 6 Super Clipper live streams se wahi moments nikaalta hai.",
+    "deva": "जी टी ए सिक्स सुपर क्लिपर लाइव स्ट्रीम्स से वही मोमेंट्स निकालता है।",
+    "params": {
+     "tag": "Live → clips"
+    },
+    "cues": [
+     "moments"
+    ]
+   },
+   {
+    "scene": "moments",
+    "text": "Police chase, funny fail, ya pagal stunt, sab auto clip.",
+    "deva": "पुलिस चेज़, फ़नी फ़ेल, या पागल स्टंट, सब ऑटो क्लिप।",
+    "params": {
+     "title": "Auto detect",
+     "items": [
+      [
+       "🚔",
+       "Police chase"
+      ],
+      [
+       "😂",
+       "Funny fail"
+      ],
+      [
+       "🤸",
+       "Pagal stunt"
+      ]
+     ]
+    },
+    "cues": [
+     "chase",
+     "fail",
+     "stunt"
+    ]
+   },
+   {
+    "scene": "rewind",
+    "text": "Koi moment pehle nikal gaya? Clip from se paanch minute tak peeche ka bhi clip karo.",
+    "deva": "कोई मोमेंट पहले निकल गया? क्लिप फ़्रॉम से पाँच मिनट तक पीछे का भी क्लिप करो।",
+    "params": {
+     "q": "Pehle ho gaya?",
+     "ok": "Clip from ⏪"
+    },
+    "cues": [
+     "Clip",
+     "peeche"
+    ]
+   }
+  ]
+ },
+ {
+  "cap": "Before the Nov 23 patch, some GTA 6 players literally couldn't lose their wanted level 🚨",
+  "cover": {
+   "lines": [
+    "Wanted level",
+    "wouldn't go",
+    "away 🚨"
+   ],
+   "hl": 0
+  },
+  "beats": [
+   {
+    "scene": "hook",
+    "text": "Teis November ke patch se pehle, GTA 6 mein kuch players ka wanted level jaata hi nahi tha.",
+    "deva": "तेईस नवंबर के पैच से पहले, जी टी ए सिक्स में कुछ प्लेयर्स का वांटेड लेवल जाता ही नहीं था।",
+    "params": {
+     "lines": [
+      "Wanted level",
+      "jaata hi nahi"
+     ],
+     "hl": 0,
+     "emoji": "🚨"
+    },
+    "cues": [
+     "patch",
+     "wanted"
+    ]
+   },
+   {
+    "scene": "statement",
+    "text": "Matlab streams mein non stop police chases. Clip pages ke liye jackpot.",
+    "deva": "मतलब स्ट्रीम्स में नॉन स्टॉप पुलिस चेज़ेस। क्लिप पेजेस के लिए जैकपॉट।",
+    "params": {
+     "lines": [
+      "Non stop chases",
+      "clips hi clips"
+     ],
+     "hl": 0,
+     "emoji": "🚔"
+    },
+    "cues": [
+     "chases",
+     "jackpot"
+    ]
+   },
+   {
+    "scene": "name",
+    "text": "Aur un chases ko pakadta hai GTA 6 Super Clipper.",
+    "deva": "और उन चेज़ेस को पकड़ता है जी टी ए सिक्स सुपर क्लिपर।",
+    "params": {
+     "tag": "Chase detector"
+    },
+    "cues": [
+     "pakadta"
+    ]
+   },
+   {
+    "scene": "hype",
+    "text": "Action detection chase pakadta hai, aur clip turant ready.",
+    "deva": "एक्शन डिटेक्शन चेज़ पकड़ता है, और क्लिप तुरंत रेडी।",
+    "params": {
+     "stamp1": "🚔 Chase detect!",
+     "stamp2": "✂️ Clip ready!"
+    },
+    "cues": [
+     "Action",
+     "clip"
+    ]
+   },
+   {
+    "scene": "postkit",
+    "text": "Hook, title aur hashtags bhi taiyaar.",
+    "deva": "हुक, टाइटल और हैशटैग्स भी तैयार।",
+    "params": {
+     "title": "Post kit ready",
+     "items": [
+      [
+       "🪝",
+       "Hook"
+      ],
+      [
+       "🏷️",
+       "Title"
+      ],
+      [
+       "#️⃣",
+       "Hashtags"
+      ]
+     ]
+    },
+    "cues": [
+     "Hook",
+     "hashtags"
+    ]
+   }
+  ]
+ },
+ {
+  "cap": "Five GTA 6 streams. 150 million YouTube views. One week 🔥",
+  "cover": {
+   "lines": [
+    "5 streams",
+    "150M views"
+   ],
+   "hl": 1
+  },
+  "beats": [
+   {
+    "scene": "hook",
+    "text": "IShowSpeed ki sirf paanch GTA 6 streams pe, pandrah crore se zyada YouTube views.",
+    "deva": "आईशोस्पीड की सिर्फ़ पाँच जी टी ए सिक्स स्ट्रीम्स पे, पंद्रह करोड़ से ज़्यादा यूट्यूब व्यूज़।",
+    "params": {
+     "lines": [
+      "5 streams",
+      "15 crore views"
+     ],
+     "hl": 1,
+     "emoji": "🔥"
+    },
+    "cues": [
+     "paanch",
+     "pandrah"
+    ]
+   },
+   {
+    "scene": "statement",
+    "text": "Aisi streams ke har ghante mein viral clips chhupi hoti hain.",
+    "deva": "ऐसी स्ट्रीम्स के हर घंटे में वायरल क्लिप्स छुपी होती हैं।",
+    "params": {
+     "lines": [
+      "Har ghante",
+      "viral clips"
+     ],
+     "hl": 1,
+     "emoji": "💎"
+    },
+    "cues": [
+     "ghante",
+     "viral"
+    ]
+   },
+   {
+    "scene": "name",
+    "text": "Unhe dhoondhta hai GTA 6 Super Clipper.",
+    "deva": "उन्हें ढूँढता है जी टी ए सिक्स सुपर क्लिपर।",
+    "params": {
+     "tag": "Viral moment finder"
+    },
+    "cues": [
+     "dhoondhta"
+    ]
+   },
+   {
+    "scene": "monitor",
+    "text": "Live link daalo. App poori stream aur live chat, dono pe nazar rakhta hai, ek ek second.",
+    "deva": "लाइव लिंक डालो। ऐप पूरी स्ट्रीम और लाइव चैट, दोनों पे नज़र रखता है, एक एक सेकंड।",
+    "params": {
+     "kicker": "24x7 nazar",
+     "title": "Stream + chat"
+    },
+    "cues": [
+     "link",
+     "chat"
+    ]
+   },
+   {
+    "scene": "count",
+    "text": "Ek stream se pachaas tak clips, sab automatic.",
+    "deva": "एक स्ट्रीम से पचास तक क्लिप्स, सब ऑटोमैटिक।",
+    "params": {
+     "n": 50,
+     "top": "Ek stream se",
+     "sub": "🤖 Automatic"
+    },
+    "cues": [
+     "pachaas",
+     "automatic"
+    ]
+   }
+  ]
+ },
+ {
+  "cap": "Clipping campaigns on one platform have pulled 2.9 billion views. Clips are a real game now 🎬",
+  "cover": {
+   "lines": [
+    "2.9 billion",
+    "views from",
+    "clips"
+   ],
+   "hl": 0
+  },
+  "beats": [
+   {
+    "scene": "hook",
+    "text": "Ek hi clipping platform ke campaigns pe, do sau nabbe crore se zyada views aa chuke hain.",
+    "deva": "एक ही क्लिपिंग प्लेटफ़ॉर्म के कैंपेन्स पे, दो सौ नब्बे करोड़ से ज़्यादा व्यूज़ आ चुके हैं।",
+    "params": {
+     "lines": [
+      "290 crore views",
+      "sirf clips se"
+     ],
+     "hl": 0,
+     "emoji": "🎬"
+    },
+    "cues": [
+     "clipping",
+     "views"
+    ]
+   },
+   {
+    "scene": "statement",
+    "text": "Aur do lakh se zyada clips approve hui. Clipping ab ek game hai.",
+    "deva": "और दो लाख से ज़्यादा क्लिप्स अप्रूव हुईं। क्लिपिंग अब एक गेम है।",
+    "params": {
+     "lines": [
+      "2 lakh+ clips",
+      "approve hui"
+     ],
+     "hl": 0,
+     "emoji": "✅"
+    },
+    "cues": [
+     "lakh",
+     "game"
+    ]
+   },
+   {
+    "scene": "name",
+    "text": "Is game mein speed chahiye. Speed deta hai GTA 6 Super Clipper.",
+    "deva": "इस गेम में स्पीड चाहिए। स्पीड देता है जी टी ए सिक्स सुपर क्लिपर।",
+    "params": {
+     "tag": "Fast clipping ⚡"
+    },
+    "cues": [
+     "speed",
+     "Super"
+    ]
+   },
+   {
+    "scene": "flow",
+    "text": "Live stream andar, captioned clips bahar.",
+    "deva": "लाइव स्ट्रीम अंदर, कैप्शन्ड क्लिप्स बाहर।",
+    "params": {
+     "a": "Live stream",
+     "b": "Captioned clips 💬"
+    },
+    "cues": [
+     "stream",
+     "clips"
+    ]
+   },
+   {
+    "scene": "postkit",
+    "text": "Har clip ke saath hook, title, description aur viral score.",
+    "deva": "हर क्लिप के साथ हुक, टाइटल, डिस्क्रिप्शन और वायरल स्कोर।",
+    "params": {
+     "title": "Har clip ke saath",
+     "items": [
+      [
+       "🪝",
+       "Hook"
+      ],
+      [
+       "🏷️",
+       "Title"
+      ],
+      [
+       "📝",
+       "Description"
+      ],
+      [
+       "📈",
+       "Viral score"
+      ]
+     ]
+    },
+    "cues": [
+     "hook",
+     "description",
+     "viral"
+    ]
+   }
+  ]
+ },
+ {
+  "cap": "CarryisLive's GTA 6 streams crossed 43 million YouTube views in a week 🇮🇳",
+  "cover": {
+   "lines": [
+    "4 crore+",
+    "views",
+    "GTA 6 streams"
+   ],
+   "hl": 0
+  },
+  "beats": [
+   {
+    "scene": "hook",
+    "text": "CarryisLive ki GTA 6 streams pe ek hafte mein chaar crore se zyada views. India bhi full gaming mode mein hai.",
+    "deva": "कैरीइज़लाइव की जी टी ए सिक्स स्ट्रीम्स पे एक हफ़्ते में चार करोड़ से ज़्यादा व्यूज़। इंडिया भी फ़ुल गेमिंग मोड में है।",
+    "params": {
+     "lines": [
+      "4 crore+ views",
+      "ek hafte mein"
+     ],
+     "hl": 0,
+     "emoji": "🇮🇳"
+    },
+    "cues": [
+     "chaar",
+     "India"
+    ]
+   },
+   {
+    "scene": "name",
+    "text": "Aise streams clip karne ke liye, GTA 6 Super Clipper.",
+    "deva": "ऐसे स्ट्रीम्स क्लिप करने के लिए, जी टी ए सिक्स सुपर क्लिपर।",
+    "params": {
+     "tag": "Hindi streams bhi"
+    },
+    "cues": [
+     "clip"
+    ]
+   },
+   {
+    "scene": "paste",
+    "text": "Live ka link paste karo, Start dabao, aur bas.",
+    "deva": "लाइव का लिंक पेस्ट करो, स्टार्ट दबाओ, और बस।",
+    "params": {
+     "step": 1,
+     "label": "Paste + Start",
+     "done": "✅ Aur bas"
+    },
+    "cues": [
+     "link",
+     "Start"
+    ]
+   },
+   {
+    "scene": "noedit",
+    "text": "Facecam detect hota hai, layout nine by sixteen ban jaata hai.",
+    "deva": "फ़ेसकैम डिटेक्ट होता है, लेआउट नाइन बाय सिक्सटीन बन जाता है।",
+    "params": {
+     "bad": [
+      "Facecam crop",
+      "Manual layout"
+     ],
+     "good": "9:16 auto"
+    },
+    "cues": [
+     "Facecam",
+     "layout"
+    ]
+   },
+   {
+    "scene": "statement",
+    "text": "Captions bhi word by word, apne aap.",
+    "deva": "कैप्शन्स भी वर्ड बाय वर्ड, अपने आप।",
+    "params": {
+     "lines": [
+      "Word by word",
+      "captions"
+     ],
+     "hl": 1,
+     "emoji": "💬"
+    },
+    "cues": [
+     "Captions",
+     "word"
+    ]
+   }
+  ]
+ },
+ {
+  "cap": "The craziest moment happened 2 minutes ago and you didn't clip it? Fixable ⏪",
+  "cover": {
+   "lines": [
+    "Moment",
+    "nikal gaya?"
+   ],
+   "hl": 1
+  },
+  "beats": [
+   {
+    "scene": "hook",
+    "text": "Stream ka sabse pagal moment do minute pehle hua, aur tumne clip nahi kiya?",
+    "deva": "स्ट्रीम का सबसे पागल मोमेंट दो मिनट पहले हुआ, और तुमने क्लिप नहीं किया?",
+    "params": {
+     "lines": [
+      "2 minute pehle",
+      "aur clip nahi?"
+     ],
+     "hl": 1,
+     "emoji": "😱"
+    },
+    "cues": [
+     "pagal",
+     "clip"
+    ]
+   },
+   {
+    "scene": "statement",
+    "text": "Ghabrao mat bhai. Wo moment abhi bhi bach sakta hai.",
+    "deva": "घबराओ मत भाई। वो मोमेंट अभी भी बच सकता है।",
+    "params": {
+     "lines": [
+      "Ghabrao mat"
+     ],
+     "hl": 0,
+     "emoji": "😎"
+    },
+    "cues": [
+     "Ghabrao",
+     "bach"
+    ]
+   },
+   {
+    "scene": "name",
+    "text": "GTA 6 Super Clipper kholo.",
+    "deva": "जी टी ए सिक्स सुपर क्लिपर खोलो।",
+    "params": {
+     "tag": "Rewind + clip"
+    },
+    "cues": [
+     "kholo"
+    ]
+   },
+   {
+    "scene": "rewind",
+    "text": "Clip from dabao, aur tees second se paanch minute pehle tak ka gameplay clip karo.",
+    "deva": "क्लिप फ़्रॉम दबाओ, और तीस सेकंड से पाँच मिनट पहले तक का गेमप्ले क्लिप करो।",
+    "params": {
+     "q": "Moment miss?",
+     "ok": "Clip from ⏪"
+    },
+    "cues": [
+     "Clip",
+     "tees",
+     "paanch"
+    ]
+   },
+   {
+    "scene": "manual",
+    "text": "Ya phir khud timestamp chuno.",
+    "deva": "या फिर खुद टाइमस्टैम्प चुनो।",
+    "params": {
+     "title": "Apna timestamp"
+    },
+    "cues": [
+     "timestamp"
+    ]
+   },
+   {
+    "scene": "export",
+    "text": "Captions lagao nahi, wo khud lagte hain. Bas export karo.",
+    "deva": "कैप्शन्स लगाओ नहीं, वो खुद लगते हैं। बस एक्सपोर्ट करो।",
+    "params": {},
+    "cues": [
+     "Captions",
+     "export"
+    ]
+   }
+  ]
+ },
+ {
+  "cap": "Close the laptop. Your phone can clip a whole live stream now 📱",
+  "cover": {
+   "lines": [
+    "Laptop band.",
+    "Phone on."
+   ],
+   "hl": 1
+  },
+  "beats": [
+   {
+    "scene": "hook",
+    "text": "Laptop band karo bhai. Ye kaam ab tumhara phone karega.",
+    "deva": "लैपटॉप बंद करो भाई। ये काम अब तुम्हारा फ़ोन करेगा।",
+    "params": {
+     "lines": [
+      "Laptop band",
+      "phone karega"
+     ],
+     "hl": 1,
+     "emoji": "📱"
+    },
+    "cues": [
+     "Laptop",
+     "phone"
+    ]
+   },
+   {
+    "scene": "name",
+    "text": "App ka naam yaad rakho, GTA 6 Super Clipper.",
+    "deva": "ऐप का नाम याद रखो, जी टी ए सिक्स सुपर क्लिपर।",
+    "params": {
+     "tag": "100% mobile"
+    },
+    "cues": [
+     "naam",
+     "Super"
+    ]
+   },
+   {
+    "scene": "copylink",
+    "text": "YouTube ya Twitch pe live stream kholo, link copy karo.",
+    "deva": "यूट्यूब या ट्विच पे लाइव स्ट्रीम खोलो, लिंक कॉपी करो।",
+    "params": {
+     "step": 1,
+     "label": "Link copy karo"
+    },
+    "cues": [
+     "live",
+     "copy"
+    ]
+   },
+   {
+    "scene": "paste",
+    "text": "App mein paste karo aur Start.",
+    "deva": "ऐप में पेस्ट करो और स्टार्ट।",
+    "params": {
+     "step": 2,
+     "label": "Paste + Start",
+     "done": "✅ Phone pe hi"
+    },
+    "cues": [
+     "paste",
+     "Start"
+    ]
+   },
+   {
+    "scene": "hype",
+    "text": "Ab app stream aur chat dekhta hai, aur hype moments khud clip karta hai.",
+    "deva": "अब ऐप स्ट्रीम और चैट देखता है, और हाइप मोमेंट्स खुद क्लिप करता है।",
+    "params": {
+     "stamp1": "🔥 Hype!",
+     "stamp2": "✂️ Clip!"
+    },
+    "cues": [
+     "chat",
+     "hype",
+     "clip"
+    ]
+   },
+   {
+    "scene": "statement",
+    "text": "Na software, na laptop. Sirf phone.",
+    "deva": "ना सॉफ़्टवेयर, ना लैपटॉप। सिर्फ़ फ़ोन।",
+    "params": {
+     "lines": [
+      "Sirf phone",
+      "kaafi hai"
+     ],
+     "hl": 0,
+     "emoji": "✌️"
+    },
+    "cues": [
+     "software",
+     "phone"
+    ]
+   }
+  ]
+ },
+ {
+  "cap": "POV: you're scrubbing a 5-hour stream looking for one good moment 😵",
+  "cover": {
+   "lines": [
+    "POV:",
+    "5 ghante ki",
+    "stream scrub"
+   ],
+   "hl": 1
+  },
+  "beats": [
+   {
+    "scene": "hook",
+    "text": "POV: tum paanch ghante ki stream mein ek achha moment dhoondh rahe ho.",
+    "deva": "पी ओ वी: तुम पाँच घंटे की स्ट्रीम में एक अच्छा मोमेंट ढूँढ रहे हो।",
+    "params": {
+     "lines": [
+      "POV: 5 ghante",
+      "scroll hi scroll"
+     ],
+     "hl": 0,
+     "emoji": "😵"
+    },
+    "cues": [
+     "paanch",
+     "moment"
+    ]
+   },
+   {
+    "scene": "noedit",
+    "text": "Aage, peeche, aage, peeche. Aur ant mein moment mila hi nahi.",
+    "deva": "आगे, पीछे, आगे, पीछे। और अंत में मोमेंट मिला ही नहीं।",
+    "params": {
+     "bad": [
+      "Scrubbing",
+      "Time waste"
+     ],
+     "good": "Auto detect ✅"
+    },
+    "cues": [
+     "Aage",
+     "mila"
+    ]
+   },
+   {
+    "scene": "name",
+    "text": "Isse bacho, GTA 6 Super Clipper use karo.",
+    "deva": "इससे बचो, जी टी ए सिक्स सुपर क्लिपर यूज़ करो।",
+    "params": {
+     "tag": "No scrubbing"
+    },
+    "cues": [
+     "bacho",
+     "Super"
+    ]
+   },
+   {
+    "scene": "monitor",
+    "text": "Ye live stream ko shuru se ant tak dekhta hai, chat ke saath.",
+    "deva": "ये लाइव स्ट्रीम को शुरू से अंत तक देखता है, चैट के साथ।",
+    "params": {
+     "kicker": "Full watch",
+     "title": "Shuru se ant tak"
+    },
+    "cues": [
+     "shuru",
+     "chat"
+    ]
+   },
+   {
+    "scene": "moments",
+    "text": "Chases, fails aur insane moments, sab alag alag clips mein.",
+    "deva": "चेज़ेस, फ़ेल्स और इनसेन मोमेंट्स, सब अलग अलग क्लिप्स में।",
+    "params": {
+     "title": "Alag alag clips",
+     "items": [
+      [
+       "🚔",
+       "Crazy chase"
+      ],
+      [
+       "😂",
+       "Funny fail"
+      ],
+      [
+       "🤯",
+       "Insane moment"
+      ]
+     ]
+    },
+    "cues": [
+     "Chases",
+     "fails",
+     "insane"
+    ]
+   },
+   {
+    "scene": "statement",
+    "text": "Tumhara kaam? Bas pick karo aur post karo.",
+    "deva": "तुम्हारा काम? बस पिक करो और पोस्ट करो।",
+    "params": {
+     "lines": [
+      "Pick karo",
+      "post karo"
+     ],
+     "hl": 1,
+     "emoji": "👆"
+    },
+    "cues": [
+     "pick",
+     "post"
+    ]
+   }
+  ]
+ },
+ {
+  "cap": "Copy. Paste. Start. That's the whole workflow ✂️",
+  "cover": {
+   "lines": [
+    "Copy.",
+    "Paste.",
+    "Start."
+   ],
+   "hl": 2
+  },
+  "beats": [
+   {
+    "scene": "hook",
+    "text": "Ye teen steps yaad kar lo bhai: copy, paste, Start. Bas.",
+    "deva": "ये तीन स्टेप्स याद कर लो भाई: कॉपी, पेस्ट, स्टार्ट। बस।",
+    "params": {
+     "lines": [
+      "Copy. Paste.",
+      "Start."
+     ],
+     "hl": 1,
+     "emoji": "3️⃣"
+    },
+    "cues": [
+     "copy",
+     "paste",
+     "Start"
+    ]
+   },
+   {
+    "scene": "copylink",
+    "text": "Step one, kisi bhi live stream ka link copy karo.",
+    "deva": "स्टेप वन, किसी भी लाइव स्ट्रीम का लिंक कॉपी करो।",
+    "params": {
+     "step": 1,
+     "label": "Copy"
+    },
+    "cues": [
+     "one",
+     "copy"
+    ]
+   },
+   {
+    "scene": "paste",
+    "text": "Step two, app mein paste karo.",
+    "deva": "स्टेप टू, ऐप में पेस्ट करो।",
+    "params": {
+     "step": 2,
+     "label": "Paste",
+     "done": "✅ Pasted"
+    },
+    "cues": [
+     "two",
+     "paste"
+    ]
+   },
+   {
+    "scene": "name",
+    "text": "Step three, GTA 6 Super Clipper mein Start dabao. Baaki app karega.",
+    "deva": "स्टेप थ्री, जी टी ए सिक्स सुपर क्लिपर में स्टार्ट दबाओ। बाकी ऐप करेगा।",
+    "params": {
+     "tag": "Auto clipper 📱"
+    },
+    "cues": [
+     "three",
+     "Start"
+    ]
+   },
+   {
+    "scene": "count",
+    "text": "Stream khatam hone tak, pachaas tak clips ready, captions aur facecam layout ke saath. Sab mobile pe.",
+    "deva": "स्ट्रीम ख़त्म होने तक, पचास तक क्लिप्स रेडी, कैप्शन्स और फ़ेसकैम लेआउट के साथ। सब मोबाइल पे।",
+    "params": {
+     "n": 50,
+     "top": "Stream khatam",
+     "sub": "💬 Captions ready"
+    },
+    "cues": [
+     "pachaas",
+     "captions"
+    ]
+   }
+  ]
+ },
+ {
+  "cap": "Writing captions, titles and hashtags for every clip? Skip all of it 🪝",
+  "cover": {
+   "lines": [
+    "Title?",
+    "Hashtags?",
+    "Skip."
+   ],
+   "hl": 2
+  },
+  "beats": [
+   {
+    "scene": "hook",
+    "text": "Har clip ke liye title sochna, hashtags dhoondhna, hook likhna. Thak gaye?",
+    "deva": "हर क्लिप के लिए टाइटल सोचना, हैशटैग्स ढूँढना, हुक लिखना। थक गए?",
+    "params": {
+     "lines": [
+      "Title, hashtags",
+      "Thak gaye?"
+     ],
+     "hl": 1,
+     "emoji": "😮‍💨"
+    },
+    "cues": [
+     "title",
+     "hashtags",
+     "Thak"
+    ]
+   },
+   {
+    "scene": "name",
+    "text": "GTA 6 Super Clipper ye sab bana ke deta hai.",
+    "deva": "जी टी ए सिक्स सुपर क्लिपर ये सब बना के देता है।",
+    "params": {
+     "tag": "Post kit built in"
+    },
+    "cues": [
+     "bana"
+    ]
+   },
+   {
+    "scene": "postkit",
+    "text": "Har clip ke saath hook, title, description, hashtags aur viral score.",
+    "deva": "हर क्लिप के साथ हुक, टाइटल, डिस्क्रिप्शन, हैशटैग्स और वायरल स्कोर।",
+    "params": {
+     "title": "Post kit",
+     "items": [
+      [
+       "🪝",
+       "Hook"
+      ],
+      [
+       "🏷️",
+       "Title"
+      ],
+      [
+       "#️⃣",
+       "Hashtags"
+      ],
+      [
+       "📈",
+       "Viral score"
+      ]
+     ]
+    },
+    "cues": [
+     "hook",
+     "description",
+     "viral"
+    ]
+   },
+   {
+    "scene": "statement",
+    "text": "Viral score dekho, aur sabse strong clip pehle post karo.",
+    "deva": "वायरल स्कोर देखो, और सबसे स्ट्रॉन्ग क्लिप पहले पोस्ट करो।",
+    "params": {
+     "lines": [
+      "Strong clip",
+      "pehle post"
+     ],
+     "hl": 0,
+     "emoji": "📈"
+    },
+    "cues": [
+     "score",
+     "strong"
+    ]
+   },
+   {
+    "scene": "export",
+    "text": "Reels ke liye nine by sixteen, YouTube ke liye sixteen by nine.",
+    "deva": "रील्स के लिए नाइन बाय सिक्सटीन, यूट्यूब के लिए सिक्सटीन बाय नाइन।",
+    "params": {},
+    "cues": [
+     "Reels",
+     "YouTube"
+    ]
+   }
+  ]
+ },
+ {
+  "cap": "Facecam on top, gameplay below, captions in the middle. Nobody touched an editor 🎥",
+  "cover": {
+   "lines": [
+    "Facecam?",
+    "App dhoondh",
+    "leta hai"
+   ],
+   "hl": 0
+  },
+  "beats": [
+   {
+    "scene": "hook",
+    "text": "Stream mein facecam kahan hai? Ye app khud dhoondh leta hai.",
+    "deva": "स्ट्रीम में फ़ेसकैम कहाँ है? ये ऐप खुद ढूँढ लेता है।",
+    "params": {
+     "lines": [
+      "Facecam kahan?",
+      "App ko pata hai"
+     ],
+     "hl": 1,
+     "emoji": "🎥"
+    },
+    "cues": [
+     "facecam",
+     "dhoondh"
+    ]
+   },
+   {
+    "scene": "name",
+    "text": "App hai GTA 6 Super Clipper.",
+    "deva": "ऐप है जी टी ए सिक्स सुपर क्लिपर।",
+    "params": {
+     "tag": "Facecam auto layout"
+    },
+    "cues": [
+     "Super"
+    ]
+   },
+   {
+    "scene": "noedit",
+    "text": "Facecam upar, gameplay neeche, nine by sixteen mein. Koi crop nahi, koi drag nahi.",
+    "deva": "फ़ेसकैम ऊपर, गेमप्ले नीचे, नाइन बाय सिक्सटीन में। कोई क्रॉप नहीं, कोई ड्रैग नहीं।",
+    "params": {
+     "bad": [
+      "Manual crop",
+      "Drag + resize"
+     ],
+     "good": "Auto 9:16 layout"
+    },
+    "cues": [
+     "Facecam",
+     "gameplay",
+     "crop"
+    ]
+   },
+   {
+    "scene": "statement",
+    "text": "Captions bhi wahan lagte hain jahan kuch chhupe nahi.",
+    "deva": "कैप्शन्स भी वहाँ लगते हैं जहाँ कुछ छुपे नहीं।",
+    "params": {
+     "lines": [
+      "Smart caption",
+      "placement"
+     ],
+     "hl": 0,
+     "emoji": "💬"
+    },
+    "cues": [
+     "Captions",
+     "chhupe"
+    ]
+   },
+   {
+    "scene": "hype",
+    "text": "Aur moments? Wo hype meter khud pakad leta hai.",
+    "deva": "और मोमेंट्स? वो हाइप मीटर खुद पकड़ लेता है।",
+    "params": {
+     "stamp1": "🎯 Moment!",
+     "stamp2": "✂️ Clip ready!"
+    },
+    "cues": [
+     "moments",
+     "hype"
+    ]
+   },
+   {
+    "scene": "export",
+    "text": "Tum bas export karo, aur Reels pe daal do.",
+    "deva": "तुम बस एक्सपोर्ट करो, और रील्स पे डाल दो।",
+    "params": {},
+    "cues": [
+     "export"
+    ]
+   }
+  ]
+ },
+ {
+  "cap": "15 seconds or 2 minutes? Pick the clip length, the app does the rest ⏱️",
+  "cover": {
+   "lines": [
+    "15 sec?",
+    "2 min?",
+    "Dono."
+   ],
+   "hl": 2
+  },
+  "beats": [
+   {
+    "scene": "hook",
+    "text": "Pandrah second ka clip chahiye ya do minute ka? Dono milega.",
+    "deva": "पंद्रह सेकंड का क्लिप चाहिए या दो मिनट का? दोनों मिलेगा।",
+    "params": {
+     "lines": [
+      "15 sec ya 2 min?",
+      "Dono"
+     ],
+     "hl": 1,
+     "emoji": "⏱️"
+    },
+    "cues": [
+     "Pandrah",
+     "Dono"
+    ]
+   },
+   {
+    "scene": "name",
+    "text": "GTA 6 Super Clipper mein clip length tum chuno.",
+    "deva": "जी टी ए सिक्स सुपर क्लिपर में क्लिप लेंथ तुम चुनो।",
+    "params": {
+     "tag": "15–120 sec clips"
+    },
+    "cues": [
+     "length"
+    ]
+   },
+   {
+    "scene": "statement",
+    "text": "Shorts ke liye chhote, YouTube ke liye lambe.",
+    "deva": "शॉर्ट्स के लिए छोटे, यूट्यूब के लिए लंबे।",
+    "params": {
+     "lines": [
+      "Shorts: chhote",
+      "YouTube: lambe"
+     ],
+     "hl": 0,
+     "emoji": "✂️"
+    },
+    "cues": [
+     "Shorts",
+     "YouTube"
+    ]
+   },
+   {
+    "scene": "paste",
+    "text": "Live link paste karo, Start dabao.",
+    "deva": "लाइव लिंक पेस्ट करो, स्टार्ट दबाओ।",
+    "params": {
+     "step": 1,
+     "label": "Link + Start",
+     "done": "▶️ Chalu"
+    },
+    "cues": [
+     "link",
+     "Start"
+    ]
+   },
+   {
+    "scene": "moments",
+    "text": "App chases, fails aur insane moments usi length mein clip karta hai.",
+    "deva": "ऐप चेज़ेस, फ़ेल्स और इनसेन मोमेंट्स उसी लेंथ में क्लिप करता है।",
+    "params": {
+     "title": "Tumhari length",
+     "items": [
+      [
+       "🚔",
+       "Crazy chase"
+      ],
+      [
+       "😂",
+       "Funny fail"
+      ],
+      [
+       "🤯",
+       "Insane moment"
+      ]
+     ]
+    },
+    "cues": [
+     "chases",
+     "fails",
+     "length"
+    ]
+   },
+   {
+    "scene": "export",
+    "text": "Phir nine by sixteen ya sixteen by nine mein export.",
+    "deva": "फिर नाइन बाय सिक्सटीन या सिक्सटीन बाय नाइन में एक्सपोर्ट।",
+    "params": {},
+    "cues": [
+     "nine",
+     "export"
+    ]
+   }
+  ]
+ },
+ {
+  "cap": "The #1 mistake new clip pages make: posting the moment 6 hours late 🐢",
+  "cover": {
+   "lines": [
+    "Late post",
+    "= no views"
+   ],
+   "hl": 0
+  },
+  "beats": [
+   {
+    "scene": "hook",
+    "text": "Har naya clip page ek galti karta hai. Moment ko chhe ghante baad post karna.",
+    "deva": "हर नया क्लिप पेज एक गलती करता है। मोमेंट को छह घंटे बाद पोस्ट करना।",
+    "params": {
+     "lines": [
+      "Sabse badi",
+      "galti 🐢"
+     ],
+     "hl": 1,
+     "emoji": "🐢"
+    },
+    "cues": [
+     "galti",
+     "chhe"
+    ]
+   },
+   {
+    "scene": "statement",
+    "text": "Tab tak wo clip sau pages pe aa chuki hoti hai.",
+    "deva": "तब तक वो क्लिप सौ पेजेस पे आ चुकी होती है।",
+    "params": {
+     "lines": [
+      "Tab tak",
+      "sab post kar chuke"
+     ],
+     "hl": 1,
+     "emoji": "😬"
+    },
+    "cues": [
+     "clip",
+     "pages"
+    ]
+   },
+   {
+    "scene": "name",
+    "text": "Fast bano, GTA 6 Super Clipper ke saath.",
+    "deva": "फ़ास्ट बनो, जी टी ए सिक्स सुपर क्लिपर के साथ।",
+    "params": {
+     "tag": "Live clipping ⚡"
+    },
+    "cues": [
+     "Fast"
+    ]
+   },
+   {
+    "scene": "monitor",
+    "text": "Ye stream live chalte chalte dekhta hai.",
+    "deva": "ये स्ट्रीम लाइव चलते चलते देखता है।",
+    "params": {
+     "kicker": "Live",
+     "title": "Stream chalu, clips chalu"
+    },
+    "cues": [
+     "live"
+    ]
+   },
+   {
+    "scene": "hype",
+    "text": "Moment hua, chat phati, aur clip ready, captions ke saath.",
+    "deva": "मोमेंट हुआ, चैट फटी, और क्लिप रेडी, कैप्शन्स के साथ।",
+    "params": {
+     "stamp1": "⚡ Turant!",
+     "stamp2": "✂️ Clip ready!"
+    },
+    "cues": [
+     "Moment",
+     "chat",
+     "clip"
+    ]
+   },
+   {
+    "scene": "statement",
+    "text": "Stream khatam hone se pehle tumhara post live.",
+    "deva": "स्ट्रीम ख़त्म होने से पहले तुम्हारा पोस्ट लाइव।",
+    "params": {
+     "lines": [
+      "Sabse pehle",
+      "tumhara post"
+     ],
+     "hl": 1,
+     "emoji": "🥇"
+    },
+    "cues": [
+     "pehle",
+     "post"
+    ]
+   }
+  ]
+ },
+ {
+  "cap": "On launch day, 1,798 channels on Kick alone were streaming GTA 6 at the same time 📡",
+  "cover": {
+   "lines": [
+    "1,798 channels",
+    "streaming",
+    "at once"
+   ],
+   "hl": 0
+  },
+  "beats": [
+   {
+    "scene": "hook",
+    "text": "Launch pe sirf ek platform Kick pe, satrah sau se zyada channels ek saath GTA 6 stream kar rahe the.",
+    "deva": "लॉन्च पे सिर्फ़ एक प्लेटफ़ॉर्म किक पे, सत्रह सौ से ज़्यादा चैनल्स एक साथ जी टी ए सिक्स स्ट्रीम कर रहे थे।",
+    "params": {
+     "lines": [
+      "1700+ channels",
+      "ek saath live"
+     ],
+     "hl": 0,
+     "emoji": "📡"
+    },
+    "cues": [
+     "Kick",
+     "channels"
+    ]
+   },
+   {
+    "scene": "statement",
+    "text": "Aur YouTube aur Twitch pe toh usse bhi zyada. Streams ki koi kami nahi.",
+    "deva": "और यूट्यूब और ट्विच पे तो उससे भी ज़्यादा। स्ट्रीम्स की कोई कमी नहीं।",
+    "params": {
+     "lines": [
+      "Streams ki",
+      "koi kami nahi"
+     ],
+     "hl": 1,
+     "emoji": "🌊"
+    },
+    "cues": [
+     "YouTube",
+     "kami"
+    ]
+   },
+   {
+    "scene": "streamers",
+    "text": "Kami hai toh bas time ki, sab dekhne ka.",
+    "deva": "कमी है तो बस टाइम की, सब देखने का।",
+    "params": {
+     "title": "Itni streams, itna time?"
+    },
+    "cues": [
+     "time"
+    ]
+   },
+   {
+    "scene": "name",
+    "text": "Isliye GTA 6 Super Clipper.",
+    "deva": "इसलिए जी टी ए सिक्स सुपर क्लिपर।",
+    "params": {
+     "tag": "Tumhare liye dekhega"
+    },
+    "cues": [
+     "Super"
+    ]
+   },
+   {
+    "scene": "paste",
+    "text": "YouTube ya Twitch live ka link paste karo, Start dabao.",
+    "deva": "यूट्यूब या ट्विच लाइव का लिंक पेस्ट करो, स्टार्ट दबाओ।",
+    "params": {
+     "step": 1,
+     "label": "Paste + Start",
+     "done": "✅ Ab app dekhega"
+    },
+    "cues": [
+     "link",
+     "Start"
+    ]
+   },
+   {
+    "scene": "count",
+    "text": "App poori stream dekhke pachaas tak clips bana deta hai.",
+    "deva": "ऐप पूरी स्ट्रीम देखके पचास तक क्लिप्स बना देता है।",
+    "params": {
+     "n": 50,
+     "top": "Ek stream",
+     "sub": "👀 Tumhare bina"
+    },
+    "cues": [
+     "poori",
+     "pachaas"
+    ]
+   }
+  ]
  }
 ]
