@@ -1,7 +1,8 @@
 {
  "done": {
   "SypherPK": [
-   "v2943467599"
+   "v2943467599",
+   "v2941629118"
   ]
  },
  "clips": [
@@ -60,6 +61,41 @@
    "start": 9987,
    "end": 10018,
    "t": 1795941618
+  },
+  {
+   "campaign": "SypherPK",
+   "video": "v2941629118",
+   "start": 5276,
+   "end": 5324,
+   "t": 1795987856
+  },
+  {
+   "campaign": "SypherPK",
+   "video": "v2941629118",
+   "start": 6463,
+   "end": 6495,
+   "t": 1795987945
+  },
+  {
+   "campaign": "SypherPK",
+   "video": "v2941629118",
+   "start": 7333,
+   "end": 7376,
+   "t": 1795988010
+  },
+  {
+   "campaign": "SypherPK",
+   "video": "v2941629118",
+   "start": 8586,
+   "end": 8616,
+   "t": 1795988069
+  },
+  {
+   "campaign": "SypherPK",
+   "video": "v2941629118",
+   "start": 14397,
+   "end": 14427,
+   "t": 1795988139
   }
  ]
 }
