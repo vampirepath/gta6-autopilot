@@ -258,9 +258,14 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
     Path(path).write_text(head + "\n".join(lines), encoding="utf-8")
 
 
-def render(raw, ass, out, layout, hook=None):
-    """9:16. layout 'blur' = blurred fill + full 16:9 in the middle (zoomed a bit); 'crop' = centre crop."""
-    if layout == "crop":
+def render(raw, ass, out, layout, hook=None, cam=None):
+    """9:16. 'split' = streamer facecam on top + gameplay below (needs cam=[x,y,w,h] fractions);
+    'blur' = blurred fill + full 16:9 in the middle; 'crop' = centre crop."""
+    if layout == "split" and cam:
+        x, y, w, h = cam
+        vf = (f"split[a][b];[a]crop=iw*{w}:ih*{h}:iw*{x}:ih*{y},scale=1080:760:force_original_aspect_ratio=increase,crop=1080:760[top];"
+              f"[b]scale=-2:1160,crop=1080:1160[bot];[top][bot]vstack,drawbox=x=0:y=756:w=1080:h=8:color=white@0.9:t=fill")
+    elif layout == "crop":
         vf = "scale=-2:1920,crop=1080:1920"
     else:
         vf = ("split[a][b];[a]scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,boxblur=24:2,eq=brightness=-0.08[bg];"
@@ -312,7 +317,7 @@ def main():
                 words, lang = words_of(raw, c.get("language"))
                 ass = d / f"c{i}.ass"; make_ass(words, ass, c.get("style", {}))
                 out = Path("/tmp/clipcamp_out") / f"{re.sub(chr(92)+'W','_',name)}_{v['id']}_clip{i+1}.mp4"; out.parent.mkdir(exist_ok=True)
-                render(raw, ass, out, c.get("layout", "blur"), hook_from(words) if c.get("hook_text", True) else None)
+                render(raw, ass, out, c.get("layout", "blur"), hook_from(words) if c.get("hook_text", False) else None, c.get("facecam"))
                 hh, mm, ss = m["start"] // 3600, m["start"] % 3600 // 60, m["start"] % 60
                 cap = (c.get("caption_template") or "{hook} 🔥\n\n{tags}").format(hook=hook_from(words), tags=" ".join(c.get("tags", [])),
                                                                                     mention=c.get("mention", ""), creator=c.get("creator", ""))

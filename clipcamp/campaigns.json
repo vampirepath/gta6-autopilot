@@ -17,8 +17,18 @@
     "language": "en",
     "clips_per_video": 5,
     "min_minutes": 15,
-    "layout": "blur",
-    "hook_text": true
+    "layout": "split",
+    "hook_text": false,
+    "facecam": [
+      0.02,
+      0.42,
+      0.21,
+      0.37
+    ],
+    "style": {
+      "marginv": 1020,
+      "size": 72
+    }
   },
   {
     "name": "Nogla",
@@ -38,6 +48,6 @@
     "clips_per_video": 5,
     "min_minutes": 15,
     "layout": "blur",
-    "hook_text": true
+    "hook_text": false
   }
 ]
