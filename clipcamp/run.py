@@ -66,7 +66,9 @@ def latest_videos(src, n=6):
         try:
             r = subprocess.run(ytdl_base() + ["--flat-playlist", "--playlist-end", str(n), "-J", u],
                                capture_output=True, text=True, timeout=180)
-            j = json.loads(r.stdout or "{}")
+            j = json.loads(r.stdout or "{}") or {}
+            if not j.get("entries"):
+                log.warning("list %s → rc %s: %s", u, r.returncode, (r.stderr or "")[-400:])
         except Exception as e:
             log.warning("list %s: %s", u, e); continue
         ents = j.get("entries") or ([j] if j.get("id") else [])
