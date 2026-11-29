@@ -1,0 +1,64 @@
+name: Clip Campaigns
+
+# Twice a day: for every active campaign in clipcamp/campaigns.json, find the creator's newest
+# stream/video, pick the best moments (chat spikes + loudness), make captioned 9:16 clips
+# and send them to your Telegram with the caption to paste. You post + submit them yourself.
+on:
+  schedule:
+    - cron: "37 3,13 * * *"      # about 9:07 AM and 7:07 PM India time
+  workflow_dispatch:
+    inputs:
+      campaign:
+        description: "Only this campaign (blank = all active)"
+        required: false
+        default: ""
+      url:
+        description: "Clip this exact video/VOD URL instead (optional)"
+        required: false
+        default: ""
+      count:
+        description: "Clips per video (blank = campaign setting)"
+        required: false
+        default: ""
+
+concurrency:
+  group: clip-campaigns
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  clip:
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    env:
+      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+      PROMO_TELEGRAM_BOT_TOKEN: ${{ secrets.PROMO_TELEGRAM_BOT_TOKEN }}
+      PROMO_TELEGRAM_CHAT_ID: ${{ secrets.PROMO_TELEGRAM_CHAT_ID }}
+      CLIPS_TELEGRAM_BOT_TOKEN: ${{ secrets.CLIPS_TELEGRAM_BOT_TOKEN }}
+      CLIPS_TELEGRAM_CHAT_ID: ${{ secrets.CLIPS_TELEGRAM_CHAT_ID }}
+      YT_COOKIES: ${{ secrets.YT_COOKIES }}
+      CLIP_CAMPAIGN: ${{ github.event.inputs.campaign }}
+      CLIP_URL: ${{ github.event.inputs.url }}
+      CLIP_COUNT: ${{ github.event.inputs.count }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install tools
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-montserrat fonts-noto-color-emoji
+          pip install -q -U yt-dlp faster-whisper numpy soundfile requests
+          curl -fsSL https://deno.land/install.sh | sh -s -- -y >/dev/null 2>&1 || true
+          echo "$HOME/.deno/bin" >> $GITHUB_PATH
+      - name: Make clips and send to Telegram
+        run: python -m clipcamp.run
+      - name: Save progress
+        if: always()
+        run: |
+          git config user.name "clip-bot"; git config user.email "clip-bot@users.noreply.github.com"
+          git add clipcamp/state || true
+          git diff --cached --quiet || (git commit -m "clip campaigns: progress" && git pull --rebase -q && git push -q) || true
