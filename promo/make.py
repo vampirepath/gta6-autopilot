@@ -515,7 +515,8 @@ def upload_short(video, d):
         resp = None
         while resp is None:
             _, resp = req.next_chunk()
-        return f"▶️ Also posted on YouTube Shorts: https://youtube.com/shorts/{resp['id']}"
+        ch = (resp.get("snippet") or {}).get("channelTitle", "")
+        return f"▶️ Also posted on YouTube Shorts{(' (' + ch + ')') if ch else ''}: https://youtube.com/shorts/{resp['id']}"
     except Exception as e:
         log.warning("YouTube Short upload failed: %s", e)
         return f"⚠️ YouTube Short upload failed: {str(e)[:300]}"
