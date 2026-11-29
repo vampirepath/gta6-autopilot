@@ -40,7 +40,7 @@ jobs:
           code_url = os.environ.get("CODE_URL", "").strip()
           if not code_url:
               q = urllib.parse.urlencode({"client_id": cid, "redirect_uri": redirect, "response_type": "code",
-                                          "scope": "https://www.googleapis.com/auth/youtube.upload",
+                                          "scope": "https://www.googleapis.com/auth/youtube.upload https://www.googleapis.com/auth/youtube.force-ssl",
                                           "access_type": "offline", "prompt": "consent select_account"})
               tg("🔗 Step 1 – connect the YouTube channel for promo Shorts:\n\nhttps://accounts.google.com/o/oauth2/v2/auth?" + q +
                  "\n\n1) Open it, choose the channel where the app promo Shorts should go, press Allow.\n"

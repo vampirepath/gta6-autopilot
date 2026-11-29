@@ -541,7 +541,7 @@ def upload_short(video, d):
         creds = Credentials(None, refresh_token=tok, token_uri="https://oauth2.googleapis.com/token",
                             client_id=env("PROMO_YT_CLIENT_ID") or env("YT_CLIENT_ID"),
                             client_secret=env("PROMO_YT_CLIENT_SECRET") or env("YT_CLIENT_SECRET"),
-                            scopes=["https://www.googleapis.com/auth/youtube.upload"])
+                            )
         creds.refresh(Request())
         yt = build("youtube", "v3", credentials=creds, cache_discovery=False)
         cap = (d.get("caption_yt") or d.get("caption") or "").strip()
@@ -557,7 +557,15 @@ def upload_short(video, d):
         while resp is None:
             _, resp = req.next_chunk()
         ch = (resp.get("snippet") or {}).get("channelTitle", "")
-        return f"▶️ Also posted on YouTube Shorts{(' (' + ch + ')') if ch else ''}: https://youtube.com/shorts/{resp['id']}"
+        note = ""
+        try:   # comment with the link (Shorts comment links aren't clickable, so it points to the channel link too)
+            yt.commentThreads().insert(part="snippet", body={"snippet": {"videoId": resp["id"], "topLevelComment": {"snippet": {
+                "textOriginal": env("PROMO_YT_COMMENT", "📲 GTA 6 Super Clipper ka link channel pe hai 👆 Channel name pe tap karo → link kholo.\n🌐 clipper.frogbundle.store")}}}}).execute()
+            note = "\n💬 Link comment posted (pin it from the YouTube app if you want it on top)."
+        except Exception as ce:
+            log.warning("YouTube comment failed: %s", ce)
+            note = "\n💬 Link comment not posted yet: reconnect YouTube once (Actions → 'Connect YouTube channel for promo Shorts') to allow comments."
+        return f"▶️ Also posted on YouTube Shorts{(' (' + ch + ')') if ch else ''}: https://youtube.com/shorts/{resp['id']}{note}"
     except Exception as e:
         log.warning("YouTube Short upload failed: %s", e)
         return f"⚠️ YouTube Short upload failed: {str(e)[:300]}"
