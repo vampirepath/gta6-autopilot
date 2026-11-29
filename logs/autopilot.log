@@ -819,3 +819,16 @@ Traceback (most recent call last):
                                       ~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 TypeError: unsupported operand type(s) for +: 'dict' and 'str'
 
+2026-11-29 16:54:04,079 INFO fetched 69 candidate stories
+2026-11-29 16:54:04,844 INFO story: GTA 6 Trial By Tire Walkthrough: How to Finish All Three Bike Trials (GTA BOOM – Latest Articles, 1820 chars)
+2026-11-29 16:54:06,371 INFO gemini gemini-flash-latest 503 – trying next
+2026-11-29 16:54:13,047 INFO used backup model gemini-flash-lite-latest
+2026-11-29 16:54:15,945 INFO gemini gemini-flash-latest 503 – trying next
+2026-11-29 16:54:26,456 INFO used backup model gemini-flash-lite-latest
+2026-11-29 16:54:26,502 INFO script: How to Beat GTA 6 Trial By Tire Without Crashing (15 lines, 143 words)
+2026-11-29 16:54:26,502 INFO visuals: clip, person, subject[Vice City], subject[Jason And Lucia], ai, clip, subject[Jason And Lucia], subject[Jason Lucia Rooftop], clip, ai, subject[Leonida Keys], clip, clip, clip, person
+2026-11-29 16:54:26,801 WARNING ElevenLabs error 401: {"detail":{"type":"invalid_request","code":"quota_exceeded","message":"This request exceeds your quota of 37742. You have 5 credits remaining, while 315 credits are required for this request.","status":"quota_exceeded","request_id":"4f47bc6ba602890a397f99823e6364b0"}} – using free voice
+2026-11-29 16:54:44,912 INFO voice: Edge TTS (en-US-AndrewNeural)
+2026-11-29 16:56:09,929 INFO rendered 23 shots, 40.5s
+2026-11-29 16:56:12,366 INFO video ready: 20261129_165404.mp4 (40.5s)
+2026-11-29 17:06:25,588 INFO YouTube: https://youtube.com/shorts/8H2NsaQj04Q
