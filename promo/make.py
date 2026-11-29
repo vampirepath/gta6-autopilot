@@ -357,16 +357,54 @@ SKINS = {
  "Kraft Marker": dict(fonts=dict(B="archivo-black-latin-400-normal", H="archivo-black-latin-400-normal", S="dm-serif-display-latin-400-italic", C="permanent-marker-latin-400-normal"),
     bg="#c9a27a", pat="radial-gradient(rgba(60,30,10,.35) 1.2px,transparent 1.4px)", patsz="18px 18px", patop=".5", grain=".35", headc="#2a1a0e", ink="#2a1a0e", line="#2a1a0e",
     card="#fff8ec", acc="#d7261e", hl="#fff3a0", onhl="#2a1a0e", blu="#1d4ed8", grn="#2f8f46", sh="#2a1a0e", rad="6px", hw="400", hlh="1.02", hls="-.02em", htt="uppercase", w1="#2a1a0e", w2="#d7261e", capbg="#fff8ec", capc="#2a1a0e"),
+ "Violet Story": dict(fonts=dict(B="poppins-600", H="poppins-800", S="dm-serif-display-latin-400-italic", C="caveat-latin-700-normal"),
+    bg="#f4f0fd", pat="radial-gradient(rgba(124,92,255,.18) 1.4px,transparent 1.6px)", patsz="46px 46px", patop=".5", grain=".0", headc="#1d1836", ink="#1d1836", line="#e6defe",
+    card="#ffffff", acc="#7c5cff", hl="#e7ddff", onhl="#1d1836", blu="#7c5cff", grn="#22c55e", sh="#cbbcff", rad="30px", hw="800", hlh="1.0", hls="-.035em", htt="none", w1="#7c5cff", w2="#ff5fa8", capbg="#ffffff", capc="#1d1836", violet=True),
  "Terminal Green": dict(fonts=dict(B="jetbrains-mono-latin-800-normal", H="jetbrains-mono-latin-800-normal", S="dm-serif-display-latin-400-italic", C="permanent-marker-latin-400-normal"),
     bg="#050805", pat="repeating-linear-gradient(0deg,rgba(57,255,106,.10) 0 2px,transparent 2px 6px)", patsz="auto", patop="1", grain=".05", headc="#39ff6a", ink="#06110a", line="#39ff6a",
     card="#eaffef", acc="#39ff6a", hl="#ffb000", onhl="#06110a", blu="#00c2ff", grn="#39ff6a", sh="#39ff6a", rad="4px", hw="800", hlh="1.0", hls="-.04em", htt="uppercase", w1="#39ff6a", w2="#ffb000", capbg="#06110a", capc="#39ff6a"),
 }
 
 
+# Violet Story: the PRIORITY style (light lavender / midnight-violet product-UI look). Used for every reel.
+VIOLET_CSS = """
+@font-face{font-family:P;src:url(f/poppins-400.woff2);font-weight:400}@font-face{font-family:P;src:url(f/poppins-600.woff2);font-weight:600}@font-face{font-family:P;src:url(f/poppins-800.woff2);font-weight:800}
+#bg{background:radial-gradient(ellipse 70% 35% at 50% 8%,#e4d9ff,rgba(243,239,253,0) 70%),radial-gradient(ellipse 80% 30% at 50% 100%,#f8c6e4,rgba(243,239,253,0) 70%),#f4f0fd}
+#bgD{position:absolute;inset:0;opacity:0;background:radial-gradient(ellipse 55% 45% at 50% 0%,rgba(140,100,255,.45),rgba(0,0,0,0) 70%),radial-gradient(ellipse 80% 30% at 50% 100%,rgba(200,60,150,.35),rgba(0,0,0,0) 70%),linear-gradient(180deg,#1b1438,#140f2b 60%,#1d1236)}
+#scenes [style*="border"]{border-color:rgba(124,92,255,.16)!important}
+#scenes [style*="box-shadow"],.card,.tag,.note,.step b{box-shadow:0 30px 80px rgba(90,60,180,.22),0 2px 6px rgba(60,40,120,.08)!important}
+.card{border-width:2px!important;border-radius:30px!important}
+.tag{border-width:2px!important}
+.note{border-radius:22px;border-width:2px!important}
+.h{font-family:P!important;font-weight:800!important;letter-spacing:-.035em!important;text-transform:none!important}
+body.dk{--headc:#ffffff}
+.cap{top:1560px}
+.cap .box{background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important;font:700 58px/1.18 P!important;letter-spacing:-.02em}
+.cap .w{display:inline-block;margin:0 .1em}
+#wipe,#wipe2{display:none}
+"""
+VIOLET_JS = """
+(function(){const st=document.getElementById('stage');const d=document.createElement('div');d.id='bgD';st.insertBefore(d,document.getElementById('dots'));
+ const ACC=new Set('gta 6 super clipper chat hype viral clip clips captions link comment dm fast speed live stream moment'.split(' '));
+ caption=function(t){const el=document.getElementById('cap');const dark=document.body.classList.contains('dk');let ph=PH.find(p=>t>=W[p[0]].s-0.05&&t<W[p[p.length-1]].e+.2);
+  if(!ph){el.innerHTML='';return}const base=dark?'#fff':'#1d1836',dim=dark?'rgba(255,255,255,.35)':'rgba(29,24,54,.3)',acc=dark?'#b49cff':'#7c5cff';
+  const endT=W[ph[ph.length-1]].e,out=clamp((t-endT)/.2);
+  el.innerHTML='<span class="box" style="filter:blur('+(out*8)+'px);opacity:'+(1-out)+'">'+ph.map(i=>{const w=W[i];const q=clamp((t-w.s+.04)/.18);const c=w.w.replace(/[.,?!]/g,'').toLowerCase();
+   return '<span class="w" style="color:'+(q>=1?(ACC.has(c)?acc:base):dim)+';filter:blur('+((1-q)*6).toFixed(2)+'px);transform:translateY('+((1-ease(q))*10).toFixed(1)+'px)">'+w.w.replace(/[.,]$/,'')+'</span>'}).join('')+'</span>'};
+ const R=window.render;window.render=function(t){R(t);let k=-1,on=null;SC.forEach((s,i)=>{if(t>=s.start&&t<s.end){k=i;on=s}});
+  const dk=k>0&&k%2===1;let v=dk?1:0;if(on&&k>0){const q=easeIO((t-on.start)/.45);const pv=(k-1)>0&&(k-1)%2===1?1:0;v=pv+(v-pv)*q;
+   const lt=t-on.start;if(lt<.35){on.el.style.filter='blur('+((1-ease(lt/.35))*12).toFixed(1)+'px)'}else on.el.style.filter='none';
+   on.el.style.transform='scale('+(1+.04*(lt/(on.end-on.start))).toFixed(4)+')'}
+  document.body.classList.toggle('dk',v>.5);document.getElementById('bgD').style.opacity=v;caption(t)};
+})();
+"""
+
+
 def skin_css(sk):
     faces = "".join(f"@font-face{{font-family:{k};src:url({F}{v}.woff2);font-weight:100 900;font-style:normal}}" for k, v in sk["fonts"].items())
-    vars_ = ";".join(f"--{k}:{v}" for k, v in sk.items() if k != "fonts")
-    return faces + ":root{" + vars_ + ";--bgc:" + (sk["bg"] if sk["bg"].startswith("#") else "#000") + ";--mkc:" + sk["onhl"] + "}"
+    vars_ = ";".join(f"--{k}:{v}" for k, v in sk.items() if k not in ("fonts", "violet"))
+    extra = VIOLET_CSS if sk.get("violet") else ""
+    return faces + extra + ":root{" + vars_ + ";--bgc:" + (sk["bg"] if sk["bg"].startswith("#") else "#000") + ";--mkc:" + sk["onhl"] + "}"
 
 ENGINE_PAPER = HERE / "engine_paper"
 
@@ -376,9 +414,12 @@ def build_html(plan, W, skin, path):
     E = ENGINE_PAPER
     sk = SKINS.get(skin) or SKINS["Paper Notebook"]
     head = (E / "head.html").read_text().replace("/*SKIN*/", skin_css(sk))
-    js_skin = "const SKIN=" + json.dumps({k: v for k, v in sk.items() if k != "fonts"}) + ";\n"
+    js_skin = "const SKIN=" + json.dumps({k: v for k, v in sk.items() if k != "fonts"}) + ";\n" + ("window.USE_GBG=false;\n" if sk.get("violet") else "")
     html = head + js_skin + (E / "helpers.js").read_text() + "\nconst PLAN=" + json.dumps(plan, ensure_ascii=False) + ";\n" \
         + (E / "templates.js").read_text() + "\n" + (E / "tail.html").read_text()
+    if sk.get("violet"):
+        i = html.rfind("window.render(0);")
+        html = html[:i] + VIOLET_JS + html[i:]
     path.write_text(html.replace("const W=WORDS;", "const W=" + json.dumps(W, ensure_ascii=False) + ";"))
 
 
@@ -536,7 +577,7 @@ def main():
         (work / "script.json").write_text(json.dumps(d, ensure_ascii=False, indent=1))
         Wb, db_, left, voice_note = voice_any(d["beats"], work / "body")
         recent = hist.get("skins", [])[-3:]
-        tname = random.choice([s for s in SKINS if s not in recent])
+        tname = env("PROMO_STYLE") or "Violet Story"   # Violet Story is the priority style for every reel
         theme = tname
         seed = int(time.time()) % 100000
         do_yt = bool(env("PROMO_YT_REFRESH_TOKEN"))
