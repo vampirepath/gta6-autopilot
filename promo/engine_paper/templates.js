@@ -155,7 +155,7 @@ T.statement=(s,e,p,Cs,ix)=>{const lines=(p.lines||['Ye app game changer hai']).s
  (el,lt)=>{slideIn(el.querySelector('#sm_t'),lt,0,-200,0);mark(el,lt,.3);slideIn(el.querySelector('#sm_v'),lt,c0,0,200)},{flashAt:0,flashColor:YEL});};
 
 // ---- CTA ----
-T.cta=(s,e,p,Cs)=>{const D=e-s;const c0=C(Cs,0,D*.35),c1=C(Cs,1,D*.65);
+T.cta=(s,e,p,Cs)=>{if(p.mode==='ig')return T.cta_ig(s,e,p,Cs);if(p.mode==='yt')return T.cta_yt(s,e,p,Cs);const D=e-s;const c0=C(Cs,0,D*.35),c1=C(Cs,1,D*.65);
  scene(s,e,`${H('ct_q',`App <span class="mk">chahiye?</span>`,180,130,'text-align:center')}${NAMEB('ct_n',420)}
  <div id="ct_f" style="position:absolute;left:240px;top:760px;width:600px;height:150px;border:5px solid ${INK};border-radius:30px;background:${BLU};color:#fff;display:grid;place-items:center;font:800 70px/1 B;box-shadow:10px 10px 0 ${INK};opacity:0">Follow</div>
  <div id="ct_tap" style="position:absolute;left:640px;top:850px;font-size:110px;opacity:0">👆</div>
@@ -164,6 +164,27 @@ T.cta=(s,e,p,Cs)=>{const D=e-s;const c0=C(Cs,0,D*.35),c1=C(Cs,1,D*.65);
   const f=el.querySelector('#ct_f');popIn(f,lt,Math.max(.4,c0-.5));const tp=lt>c0;f.textContent=tp?'Following ✓':'Follow';f.style.background=tp?INK:BLU;
   const t=el.querySelector('#ct_tap');const tq=clamp((lt-c0+.4)/.3);t.style.opacity=lt<c0+.6?tq:0;t.style.transform=`translate(${(1-tq)*120}px,${(1-tq)*160}px) scale(${lt>c0-.1&&lt<c0+.05?.85:1})`;
   popIn(el.querySelector('#ct_l'),lt,c1);draw(el,'#ct_ar',lt,c1+.2)},{flashAt:c1,flashColor:YEL});};
+
+// ---- CTA (Instagram): comment the keyword -> link in DM ----
+T.cta_ig=(s,e,p,Cs)=>{const D=e-s;const c0=C(Cs,0,D*.3),c1=C(Cs,1,D*.7);const KW='GTA 6 Clipper';
+ scene(s,e,`${H('ci_q',`App <span class="mk">chahiye?</span>`,180,130,'text-align:center')}
+ <div id="ci_b" class="card" style="left:90px;top:440px;width:900px;height:170px;padding:0 30px;display:flex;align-items:center;gap:22px;opacity:0"><div style="width:90px;height:90px;border-radius:50%;background:${ORG};border:4px solid ${INK};flex:none"></div><div id="ci_t" class="h" style="font-size:58px;flex:1;white-space:nowrap;overflow:hidden">Add a comment…</div><div style="font:800 40px/1 B;color:${BLU}">Post</div></div>
+ <div id="ci_c" class="card" style="left:90px;top:650px;width:900px;height:150px;padding:0 30px;display:flex;align-items:center;gap:22px;opacity:0"><div style="width:80px;height:80px;border-radius:50%;background:${YEL};border:4px solid ${INK};flex:none"></div><div class="h" style="font-size:56px">${KW} 🔥</div><div style="margin-left:auto;font-size:56px">❤️</div></div>
+ <div id="ci_d" class="note" data-r="-3" style="left:170px;top:880px;opacity:0;font-size:66px;white-space:nowrap">📩 Link seedha DM mein</div>`,
+ (el,lt)=>{el.querySelector('#ci_q').style.opacity=clamp(lt/.2);mark(el,lt,.3);popIn(el.querySelector('#ci_b'),lt,.25);
+  const k=Math.floor(clamp((lt-c0)/.8)*KW.length);const t=el.querySelector('#ci_t');t.textContent=k?KW.slice(0,k)+(Math.floor(lt*4)%2?'|':''):'Add a comment…';t.style.opacity=k?1:.45;
+  if(lt>c0+1.0){t.textContent='Add a comment…';t.style.opacity=.45}popIn(el.querySelector('#ci_c'),lt,c0+1.0);popIn(el.querySelector('#ci_d'),lt,c1)},{flashAt:c1,flashColor:YEL});};
+
+// ---- CTA (YouTube): subscribe + link on the channel page ----
+T.cta_yt=(s,e,p,Cs)=>{const D=e-s;const c0=C(Cs,0,D*.35),c1=C(Cs,1,D*.65);
+ scene(s,e,`${H('cy_q',`App <span class="mk">chahiye?</span>`,180,130,'text-align:center')}${NAMEB('cy_n',420)}
+ <div id="cy_f" style="position:absolute;left:220px;top:760px;width:640px;height:150px;border:5px solid ${INK};border-radius:30px;background:#ff1f1f;color:#fff;display:grid;place-items:center;font:800 66px/1 B;box-shadow:10px 10px 0 ${INK};opacity:0">Subscribe</div>
+ <div id="cy_tap" style="position:absolute;left:640px;top:850px;font-size:110px;opacity:0">👆</div>
+ <div id="cy_l" class="note" data-r="-3" style="left:150px;top:1010px;opacity:0;font-size:60px;white-space:nowrap">🔗 Link channel pe hai 👆</div>`,
+ (el,lt)=>{el.querySelector('#cy_q').style.opacity=clamp(lt/.2);mark(el,lt,.3);const n=el.querySelector('#cy_n');const q=clamp((lt-.3)/.3);n.style.opacity=q;n.style.transform=`scale(${.5+.5*back(q)})`;
+  const f=el.querySelector('#cy_f');popIn(f,lt,Math.max(.4,c0-.5));const tp=lt>c0;f.textContent=tp?'Subscribed ✓':'Subscribe';f.style.background=tp?INK:'#ff1f1f';
+  const t=el.querySelector('#cy_tap');const tq=clamp((lt-c0+.4)/.3);t.style.opacity=lt<c0+.6?tq:0;t.style.transform=`translate(${(1-tq)*120}px,${(1-tq)*160}px) scale(${lt>c0-.1&&lt<c0+.05?.85:1})`;
+  popIn(el.querySelector('#cy_l'),lt,c1)},{flashAt:c1,flashColor:YEL});};
 
 // ---- PERMISSION ----
 T.permission=(s,e,p,Cs)=>scene(s,e+.5,`<div id="pe_w" style="position:absolute;left:0;right:0;top:300px;text-align:center;font-size:170px">⚠️</div>

@@ -62,6 +62,16 @@ def load_hist():
 
 
 BANK = HERE / "scripts.json"      # scripts written by Claude (no Gemini)
+# Instagram ending: comment keyword -> SuperProfile Auto-DM sends the link
+CTAS_IG = [("App chahiye? Toh comment karo GTA six Clipper, main tumhe link bhej dunga.",
+            "ऐप चाहिए? तो कमेंट करो जी टी ए सिक्स क्लिपर, मैं तुम्हें लिंक भेज दूंगा।"),
+           ("Ye app chahiye? Abhi comment karo GTA six Clipper, link seedha tumhare DM mein.",
+            "ये ऐप चाहिए? अभी कमेंट करो जी टी ए सिक्स क्लिपर, लिंक सीधा तुम्हारे डी एम में।")]
+# YouTube ending: links in Shorts aren't clickable -> send them to the channel page link
+CTAS_YT = [("App chahiye toh subscribe karo, link channel pe hai.",
+            "ऐप चाहिए तो सब्सक्राइब करो, लिंक चैनल पे है।"),
+           ("Ye app chahiye? Channel pe jao, link wahin hai.",
+            "ये ऐप चाहिए? चैनल पे जाओ, लिंक वहीं है।")]
 CTAS = [("Agar tumhe bhi ye app chahiye, toh mujhe follow karo, link meri bio mein hai.",
          "अगर तुम्हें भी ये ऐप चाहिए, तो मुझे फ़ॉलो करो, लिंक मेरी बायो में है।"),
         ("Ye app chahiye? Toh abhi follow karo, link meri bio mein hai.",
@@ -91,15 +101,20 @@ def write_script(hist):
     i = pri[0] if pri else left[0]
     s = bank[i]
     beats = [dict(b) for b in s["beats"]]
-    c, cd = random.choice(CTAS)
     pm, pd = random.choice(PERMS)
-    beats.append({"text": c, "deva": cd, "scene": "cta", "params": {}, "cues": ["follow", "link"]})
-    beats.append({"text": pm, "deva": pd, "scene": "permission", "params": {}, "cues": []})
+    perm = {"text": pm, "deva": pd, "scene": "permission", "params": {}, "cues": []}
+    ci, cid = random.choice(CTAS_IG)
+    cy, cyd = random.choice(CTAS_YT)
+    endings = {"ig": [{"text": ci, "deva": cid, "scene": "cta", "params": {"mode": "ig"}, "cues": ["comment", "link"]}, dict(perm)],
+               "yt": [{"text": cy, "deva": cyd, "scene": "cta", "params": {"mode": "yt"}, "cues": ["subscribe" if "subscribe" in cy else "channel", "link"]}, dict(perm)]}
     feats = random.sample(FEATS, 5)
-    cap = (f"{s['cap']}\n\nNo laptop, no editing. Just paste a live stream link and the app does the rest 😎\n\n" + "\n".join(feats) +
-           "\n\nWant the app? Follow me 👉 link in bio 🔗\n\n⚠️ Only clip streamers who allow clipping, and always give credit 🙏\n"
-           "Not affiliated with Rockstar Games.\n\n" + " ".join(random.sample(TAGS, 14)))
-    d = {"idx": i, "hook_summary": beats[0]["text"], "beats": beats, "caption": cap, "cover": s.get("cover") or {}}
+    body = (f"{s['cap']}\n\nNo laptop, no editing. Just paste a live stream link and the app does the rest 😎\n\n" + "\n".join(feats))
+    tail = "\n\n⚠️ Only clip streamers who allow clipping, and always give credit 🙏\nNot affiliated with Rockstar Games.\n\n"
+    tags = " ".join(random.sample(TAGS, 14))
+    cap_ig = body + "\n\nWant the app? 💬 Comment \"GTA 6 Clipper\" and I'll DM you the link 📩" + tail + tags
+    cap_yt = body + "\n\nWant the app? 🔗 The link is on my channel page (tap my name above)." + tail + tags + " #shorts"
+    d = {"idx": i, "hook_summary": beats[0]["text"], "beats": beats, "endings": endings, "caption": cap_ig, "caption_yt": cap_yt,
+         "cover": s.get("cover") or {}}
     return d, len(left) - 1
 
 
@@ -254,6 +269,31 @@ def make_voice_beats(beats, work):
                     "highpass=f=80,lowpass=f=15000,equalizer=f=180:t=q:w=1:g=2,equalizer=f=3200:t=q:w=1.2:g=3,"
                     "deesser=i=0.4,acompressor=threshold=-20dB:ratio=3.5:attack=5:release=80:makeup=4,loudnorm=I=-16:TP=-1.5:LRA=9",
                     "-ar", "48000", "-ac", "1", work / "vo.wav"], check=True)
+    return W, len(y) / sr
+
+
+def voice_any(beats, work):
+    """ElevenLabs first, free VoxCPM2 if that fails. Returns (W, dur, credits_left or None, note)."""
+    work.mkdir(parents=True, exist_ok=True)
+    try:
+        W, dur, left = make_voice_el(beats, work)
+        return W, dur, left, "ElevenLabs Viraj"
+    except Exception as ex:
+        log.warning("ElevenLabs failed (%s) – using the free voice", ex)
+        W, dur = make_voice_beats(beats, work)
+        return W, dur, None, f"free voice (ElevenLabs: {str(ex)[:80]})"
+
+
+def join_voice(body_dir, end_dir, out_dir, Wb, Wend, gap=0.12):
+    """body vo + short gap + ending vo -> out_dir/vo.wav, with ending word times shifted."""
+    out_dir.mkdir(parents=True, exist_ok=True)
+    xb, sr = sf.read(body_dir / "vo.wav"); xe, _ = sf.read(end_dir / "vo.wav")
+    if xb.ndim > 1: xb = xb.mean(1)
+    if xe.ndim > 1: xe = xe.mean(1)
+    off = len(xb) / sr + gap
+    y = np.concatenate([xb, np.zeros(int(sr * gap)), xe])
+    sf.write(out_dir / "vo.wav", y, sr)
+    W = list(Wb) + [{"w": w["w"], "s": round(w["s"] + off, 3), "e": round(w["e"] + off, 3)} for w in Wend]
     return W, len(y) / sr
 
 
@@ -463,7 +503,7 @@ def upload_short(video, d):
                             scopes=["https://www.googleapis.com/auth/youtube.upload"])
         creds.refresh(Request())
         yt = build("youtube", "v3", credentials=creds, cache_discovery=False)
-        cap = (d.get("caption") or "").strip()
+        cap = (d.get("caption_yt") or d.get("caption") or "").strip()
         title = (d.get("cap") or cap.split("\n")[0] or "GTA 6 Super Clipper").strip()
         title = re.sub(r"#\w+", "", title).strip()[:90] + " #shorts"
         body = {"snippet": {"title": title, "description": cap[:4900], "categoryId": "20",
@@ -493,31 +533,36 @@ def main():
             tg("sendMessage", data={"chat_id": tg_chat(), "text": "📭 Promo reel autopilot: all scripts are used up. Ask Claude for a new batch of scripts."})
             return
         (work / "script.json").write_text(json.dumps(d, ensure_ascii=False, indent=1))
-        voice_note, left = "ElevenLabs Viraj", None
-        try:
-            W, dur, left = make_voice_el(d["beats"], work)
-        except Exception as ex:
-            log.warning("ElevenLabs failed (%s) – using the free voice", ex)
-            voice_note = f"free voice (ElevenLabs: {str(ex)[:80]})"
-            W, dur = make_voice_beats(d["beats"], work)
-        plan = make_plan(d["beats"], W, dur)
-        (work / "plan.json").write_text(json.dumps(plan, ensure_ascii=False, indent=1))
+        Wb, db_, left, voice_note = voice_any(d["beats"], work / "body")
         recent = hist.get("skins", [])[-3:]
         tname = random.choice([s for s in SKINS if s not in recent])
         theme = tname
-        html = ASSETS / "_reel.html"
-        build_html(plan, W, theme, html)
-        render(html, work / "video.mp4", dur + 0.5)
-        mix(work, plan, dur, seed=int(time.time()) % 100000, skin=tname)
-        final = OUT / f"Super_Clipper_Reel_{n:03d}.mp4"
-        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", work / "video.mp4", "-i", work / "vo.wav", "-i", work / "music.wav", "-i", work / "sfx.wav",
-                        "-filter_complex", "[1:a]volume=1.0[v];[2:a]volume=0.24[m];[3:a]volume=0.34[s];[v][m][s]amix=inputs=3:normalize=0:duration=first,"
-                        "alimiter=limit=0.95,loudnorm=I=-14:TP=-1:LRA=11[a]", "-map", "0:v", "-map", "[a]", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k",
-                        "-movflags", "+faststart", final], check=True)
-        if final.stat().st_size > 48e6:
-            small = final.with_name(final.stem + "_s.mp4")
-            subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", final, "-c:v", "libx264", "-preset", "veryfast", "-crf", "26", "-c:a", "copy", small], check=True)
-            small.replace(final)
+        seed = int(time.time()) % 100000
+        do_yt = bool(env("PROMO_YT_REFRESH_TOKEN"))
+        finals = {}
+        for plat in (["ig", "yt"] if do_yt else ["ig"]):
+            We, de_, l2, _ = voice_any(d["endings"][plat], work / f"end_{plat}")
+            left = l2 if l2 is not None else left
+            pw = work / plat
+            W, dur = join_voice(work / "body", work / f"end_{plat}", pw, Wb, We)
+            beats = d["beats"] + d["endings"][plat]
+            plan = make_plan(beats, W, dur)
+            (pw / "plan.json").write_text(json.dumps(plan, ensure_ascii=False, indent=1))
+            html = ASSETS / "_reel.html"
+            build_html(plan, W, theme, html)
+            render(html, pw / "video.mp4", dur + 0.5)
+            mix(pw, plan, dur, seed=seed, skin=tname)
+            final = OUT / f"Super_Clipper_Reel_{n:03d}{'' if plat == 'ig' else '_YT'}.mp4"
+            subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", pw / "video.mp4", "-i", pw / "vo.wav", "-i", pw / "music.wav", "-i", pw / "sfx.wav",
+                            "-filter_complex", "[1:a]volume=1.0[v];[2:a]volume=0.24[m];[3:a]volume=0.34[s];[v][m][s]amix=inputs=3:normalize=0:duration=first,"
+                            "alimiter=limit=0.95,loudnorm=I=-14:TP=-1:LRA=11[a]", "-map", "0:v", "-map", "[a]", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k",
+                            "-movflags", "+faststart", final], check=True)
+            if final.stat().st_size > 48e6:
+                small = final.with_name(final.stem + "_s.mp4")
+                subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", final, "-c:v", "libx264", "-preset", "veryfast", "-crf", "26", "-c:a", "copy", small], check=True)
+                small.replace(final)
+            finals[plat] = (final, dur)
+        final, dur = finals["ig"]
         # cover image: hook scene with the cover lines, no captions
         cov = d.get("cover") or {}
         cplan = [{"t": "hook", "s": 0, "e": 3, "p": {"lines": cov.get("lines") or plan[0]["p"].get("lines"), "hl": cov.get("hl", 1),
@@ -540,7 +585,7 @@ def main():
         with open(cover, "rb") as f:
             tg("sendPhoto", data={"chat_id": chat, "caption": f"Cover for reel #{n}"}, files={"photo": f})
         tg("sendMessage", data={"chat_id": chat, "text": d.get("caption", "")[:4000]})
-        yt_note = upload_short(final, d)
+        yt_note = upload_short(finals["yt"][0], d) if "yt" in finals else ""
         if yt_note:
             tg("sendMessage", data={"chat_id": chat, "text": yt_note})
         hist["n"] = n

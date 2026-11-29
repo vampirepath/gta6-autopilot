@@ -1,0 +1,65 @@
+name: Connect YouTube channel for promo Shorts
+
+# Step 1: run with "code_url" empty  -> you get a Google sign-in link on Telegram (promo bot).
+#         Open it, pick the YouTube channel for the promo Shorts, press Allow.
+#         The browser then shows an error page (that's expected) – copy that page's full address.
+# Step 2: run again and paste that address into "code_url" -> the bot sends you the key to save
+#         as the repository secret PROMO_YT_REFRESH_TOKEN.
+on:
+  workflow_dispatch:
+    inputs:
+      code_url:
+        description: "Step 2 only: paste the full address of the page you landed on after pressing Allow"
+        required: false
+        default: ""
+
+permissions:
+  contents: read
+
+jobs:
+  connect:
+    runs-on: ubuntu-latest
+    env:
+      YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+      YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+      PROMO_TELEGRAM_BOT_TOKEN: ${{ secrets.PROMO_TELEGRAM_BOT_TOKEN }}
+      PROMO_TELEGRAM_CHAT_ID: ${{ secrets.PROMO_TELEGRAM_CHAT_ID }}
+      TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+      CODE_URL: ${{ github.event.inputs.code_url }}
+    steps:
+      - name: Connect
+        shell: python
+        run: |
+          import os, json, urllib.parse, urllib.request
+          cid, sec = os.environ["YT_CLIENT_ID"], os.environ["YT_CLIENT_SECRET"]
+          bot = os.environ["PROMO_TELEGRAM_BOT_TOKEN"]; chat = os.environ.get("PROMO_TELEGRAM_CHAT_ID") or os.environ["TELEGRAM_CHAT_ID"]
+          redirect = "http://localhost"
+          def tg(text):
+              data = urllib.parse.urlencode({"chat_id": chat, "text": text, "disable_web_page_preview": "true"}).encode()
+              urllib.request.urlopen(f"https://api.telegram.org/bot{bot}/sendMessage", data)
+          code_url = os.environ.get("CODE_URL", "").strip()
+          if not code_url:
+              q = urllib.parse.urlencode({"client_id": cid, "redirect_uri": redirect, "response_type": "code",
+                                          "scope": "https://www.googleapis.com/auth/youtube.upload",
+                                          "access_type": "offline", "prompt": "consent select_account"})
+              tg("🔗 Step 1 – connect the YouTube channel for promo Shorts:\n\nhttps://accounts.google.com/o/oauth2/v2/auth?" + q +
+                 "\n\n1) Open it, choose the channel where the app promo Shorts should go, press Allow.\n"
+                 "2) The page will show an error (normal). Copy that page's FULL address from the address bar.\n"
+                 "3) GitHub → Actions → 'Connect YouTube channel for promo Shorts' → Run workflow → paste it into code_url.")
+              print("sign-in link sent to Telegram")
+          else:
+              p = urllib.parse.urlparse(code_url)
+              code = urllib.parse.parse_qs(p.query).get("code", [code_url])[0]
+              body = urllib.parse.urlencode({"code": code, "client_id": cid, "client_secret": sec,
+                                             "redirect_uri": redirect, "grant_type": "authorization_code"}).encode()
+              try:
+                  r = json.loads(urllib.request.urlopen("https://oauth2.googleapis.com/token", body).read())
+              except urllib.error.HTTPError as e:
+                  tg("⚠️ That didn't work: " + e.read().decode()[:300] + "\nRun step 1 again (codes expire after a few minutes)."); raise
+              rt = r.get("refresh_token")
+              if not rt:
+                  tg("⚠️ Google didn't return a key. Run step 1 again and make sure you press Allow."); raise SystemExit(1)
+              tg("✅ Step 2 done. Save this as a GitHub secret:\n\nName: PROMO_YT_REFRESH_TOKEN\nValue:\n" + rt +
+                 "\n\nGitHub repo → Settings → Secrets and variables → Actions → New repository secret. "
+                 "Then delete this message. From the next reel, the YouTube version uploads automatically.")
+              print("key sent to Telegram")
