@@ -46,6 +46,7 @@ jobs:
                  "\n\n1) Open it, choose the channel where the app promo Shorts should go, press Allow.\n"
                  "2) The page will show an error (normal). Copy that page's FULL address from the address bar.\n"
                  "3) GitHub → Actions → 'Connect YouTube channel for promo Shorts' → Run workflow → paste it into code_url.")
+              print("SIGNIN_URL https://accounts.google.com/o/oauth2/v2/auth?" + q)
               print("sign-in link sent to Telegram")
           else:
               p = urllib.parse.urlparse(code_url)
