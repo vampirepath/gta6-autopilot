@@ -56,6 +56,14 @@ jobs:
           echo "$HOME/.deno/bin" >> $GITHUB_PATH
       - name: Make clips and send to Telegram
         run: python -m clipcamp.run
+      - name: Keep the clips for 7 days (download from this run's page)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: clips
+          path: /tmp/clipcamp_out/*.mp4
+          retention-days: 7
+          if-no-files-found: ignore
       - name: Save progress
         if: always()
         run: |

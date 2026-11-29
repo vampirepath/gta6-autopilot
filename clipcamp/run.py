@@ -311,7 +311,7 @@ def main():
                 raw = cut_section(v["url"], m["start"], m["end"], d, i)
                 words, lang = words_of(raw, c.get("language"))
                 ass = d / f"c{i}.ass"; make_ass(words, ass, c.get("style", {}))
-                out = d / f"clip{i+1}.mp4"
+                out = Path("/tmp/clipcamp_out") / f"{re.sub(chr(92)+'W','_',name)}_{v['id']}_clip{i+1}.mp4"; out.parent.mkdir(exist_ok=True)
                 render(raw, ass, out, c.get("layout", "blur"), hook_from(words) if c.get("hook_text", True) else None)
                 hh, mm, ss = m["start"] // 3600, m["start"] % 3600 // 60, m["start"] % 60
                 cap = (c.get("caption_template") or "{hook} 🔥\n\n{tags}").format(hook=hook_from(words), tags=" ".join(c.get("tags", [])),
