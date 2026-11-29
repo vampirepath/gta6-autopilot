@@ -105,8 +105,8 @@ def write_script(hist):
     perm = {"text": pm, "deva": pd, "scene": "permission", "params": {}, "cues": []}
     ci, cid = random.choice(CTAS_IG)
     cy, cyd = random.choice(CTAS_YT)
-    endings = {"ig": [{"text": ci, "deva": cid, "scene": "cta", "params": {"mode": "ig"}, "cues": ["comment", "link"]}, dict(perm)],
-               "yt": [{"text": cy, "deva": cyd, "scene": "cta", "params": {"mode": "yt"}, "cues": ["subscribe" if "subscribe" in cy else "channel", "link"]}, dict(perm)]}
+    endings = {"ig": [{"text": ci, "deva": cid, "scene": "cta", "params": {"mode": "ig"}, "cues": ["comment", "link"]}],
+               "yt": [{"text": cy, "deva": cyd, "scene": "cta", "params": {"mode": "yt"}, "cues": ["subscribe" if "subscribe" in cy else "channel", "link"]}]}
     feats = random.sample(FEATS, 5)
     body = (f"{s['cap']}\n\nNo laptop, no editing. Just paste a live stream link and the app does the rest 😎\n\n" + "\n".join(feats))
     tail = "\n\n⚠️ Only clip streamers who allow clipping, and always give credit 🙏\nNot affiliated with Rockstar Games.\n\n"
