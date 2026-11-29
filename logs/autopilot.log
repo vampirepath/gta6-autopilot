@@ -832,3 +832,16 @@ TypeError: unsupported operand type(s) for +: 'dict' and 'str'
 2026-11-29 16:56:09,929 INFO rendered 23 shots, 40.5s
 2026-11-29 16:56:12,366 INFO video ready: 20261129_165404.mp4 (40.5s)
 2026-11-29 17:06:25,588 INFO YouTube: https://youtube.com/shorts/8H2NsaQj04Q
+2026-11-29 23:05:35,521 INFO fetched 70 candidate stories
+2026-11-29 23:05:36,340 INFO story: GTA 6 Catching a Whale Walkthrough: Fly the Stunts and Reach the Yacht (GTA BOOM – Latest Articles, 1860 chars)
+2026-11-29 23:05:40,263 INFO gemini gemini-flash-latest 503 – trying next
+2026-11-29 23:05:46,931 INFO used backup model gemini-flash-lite-latest
+2026-11-29 23:06:30,699 INFO gemini gemini-flash-latest 503 – trying next
+2026-11-29 23:06:41,191 INFO used backup model gemini-flash-lite-latest
+2026-11-29 23:06:41,240 INFO script: GTA 6 Catching A Whale Mission Walkthrough Guide (14 lines, 149 words)
+2026-11-29 23:06:41,240 INFO visuals: clip, subject[Vice City], clip, subject[Jason And Lucia], clip, subject[Leonida Keys], clip, subject[Jason And Lucia Beach], subject[Lucia Caminos], clip, subject[Jason Duval], stat, clip, subject[Port Gellhorn]
+2026-11-29 23:06:41,385 WARNING ElevenLabs error 401: {"detail":{"type":"invalid_request","code":"quota_exceeded","message":"This request exceeds your quota of 37742. You have 5 credits remaining, while 341 credits are required for this request.","status":"quota_exceeded","request_id":"ac513432844ddb471b9f154339b60fb1"}} – using free voice
+2026-11-29 23:07:12,154 INFO voice: Edge TTS (en-US-AndrewNeural)
+2026-11-29 23:08:32,100 INFO rendered 20 shots, 45.6s
+2026-11-29 23:08:34,477 INFO video ready: 20261129_230536.mp4 (45.6s)
+2026-11-29 23:18:49,369 INFO YouTube: https://youtube.com/shorts/PDtY6c9KcFk
