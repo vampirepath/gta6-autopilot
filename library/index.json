@@ -610,7 +610,7 @@
    "interior_home"
   ],
   "ok": true,
-  "uses": 1,
+  "uses": 2,
   "graphic": false
  },
  {
@@ -2058,7 +2058,7 @@
    "city_skyline"
   ],
   "ok": true,
-  "uses": 2,
+  "uses": 3,
   "graphic": false
  },
  {
@@ -2497,7 +2497,7 @@
    "robbery_action"
   ],
   "ok": true,
-  "uses": 1,
+  "uses": 2,
   "graphic": false
  },
  {
@@ -2682,7 +2682,7 @@
    "any"
   ],
   "ok": true,
-  "uses": 10,
+  "uses": 11,
   "graphic": false
  },
  {
@@ -2901,7 +2901,7 @@
    "any"
   ],
   "ok": true,
-  "uses": 9,
+  "uses": 10,
   "graphic": false
  },
  {
@@ -3029,7 +3029,7 @@
    "any"
   ],
   "ok": true,
-  "uses": 9,
+  "uses": 10,
   "graphic": false
  },
  {
@@ -3278,7 +3278,7 @@
    "any"
   ],
   "ok": true,
-  "uses": 9,
+  "uses": 10,
   "graphic": false
  },
  {
@@ -3668,7 +3668,7 @@
    "any"
   ],
   "ok": true,
-  "uses": 10,
+  "uses": 11,
   "graphic": false
  },
  {
@@ -3680,7 +3680,7 @@
    "any"
   ],
   "ok": true,
-  "uses": 10,
+  "uses": 11,
   "graphic": false
  },
  {
@@ -3761,7 +3761,7 @@
    "any"
   ],
   "ok": true,
-  "uses": 9,
+  "uses": 10,
   "graphic": false
  },
  {
@@ -3808,7 +3808,7 @@
    "crowd_people"
   ],
   "ok": true,
-  "uses": 1,
+  "uses": 2,
   "graphic": false
  },
  {
@@ -3842,7 +3842,7 @@
    "robbery_action"
   ],
   "ok": true,
-  "uses": 1,
+  "uses": 2,
   "graphic": true
  },
  {
@@ -3925,7 +3925,7 @@
    "nightlife_party"
   ],
   "ok": true,
-  "uses": 1,
+  "uses": 2,
   "graphic": false
  },
  {
@@ -3991,7 +3991,7 @@
    "interior_home"
   ],
   "ok": true,
-  "uses": 1,
+  "uses": 2,
   "graphic": false
  },
  {
@@ -4068,7 +4068,7 @@
    "any"
   ],
   "ok": true,
-  "uses": 9,
+  "uses": 10,
   "graphic": false
  },
  {
@@ -4205,7 +4205,7 @@
    "any"
   ],
   "ok": true,
-  "uses": 9,
+  "uses": 10,
   "graphic": false
  },
  {
@@ -4285,7 +4285,7 @@
    "any"
   ],
   "ok": true,
-  "uses": 9,
+  "uses": 10,
   "graphic": false
  },
  {
@@ -4341,7 +4341,7 @@
    "any"
   ],
   "ok": true,
-  "uses": 10,
+  "uses": 11,
   "graphic": false
  },
  {

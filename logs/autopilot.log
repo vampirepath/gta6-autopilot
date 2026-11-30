@@ -845,3 +845,17 @@ TypeError: unsupported operand type(s) for +: 'dict' and 'str'
 2026-11-29 23:08:32,100 INFO rendered 20 shots, 45.6s
 2026-11-29 23:08:34,477 INFO video ready: 20261129_230536.mp4 (45.6s)
 2026-11-29 23:18:49,369 INFO YouTube: https://youtube.com/shorts/PDtY6c9KcFk
+2026-11-30 04:07:20,500 INFO fetched 61 candidate stories
+2026-11-30 04:07:21,194 INFO story: GTA 6 Satanic Ritual Walkthrough: How to Beat the Capri Warehouse Demon (GTA BOOM – Latest Articles, 1987 chars)
+2026-11-30 04:07:29,917 INFO gemini gemini-flash-latest 503 – trying next
+2026-11-30 04:07:36,734 INFO used backup model gemini-flash-lite-latest
+2026-11-30 04:07:38,593 INFO gemini gemini-flash-latest 503 – trying next
+2026-11-30 04:07:49,476 INFO used backup model gemini-flash-lite-latest
+2026-11-30 04:07:49,519 INFO trimmed long line: Look for the open loading door sitting right behind a yellow
+2026-11-30 04:07:49,521 INFO script: GTA 6's Secret Satanic Ritual Easter Egg Finally Found (15 lines, 161 words)
+2026-11-30 04:07:49,521 INFO visuals: clip, article, subject[Vice City], list, clip, subject[Jason And Lucia], clip, subject[Leonida Keys], clip, subject[Lucia Caminos], clip, subject[Jason Duval], clip, subject[Port Gellhorn], stat
+2026-11-30 04:07:49,815 WARNING ElevenLabs error 401: {"detail":{"type":"invalid_request","code":"quota_exceeded","message":"This request exceeds your quota of 37742. You have 5 credits remaining, while 380 credits are required for this request.","status":"quota_exceeded","request_id":"53b777bf3041cdc178524a2c4fa8c659"}} – using free voice
+2026-11-30 04:08:11,714 INFO voice: Edge TTS (en-US-AndrewNeural)
+2026-11-30 04:09:45,064 INFO rendered 23 shots, 48.6s
+2026-11-30 04:09:47,571 INFO video ready: 20261130_040721.mp4 (48.6s)
+2026-11-30 04:20:00,222 INFO YouTube: https://youtube.com/shorts/WSE99Nbx2O8
