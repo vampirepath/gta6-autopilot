@@ -107,7 +107,7 @@
    "jason_and_lucia"
   ],
   "ok": true,
-  "uses": 1,
+  "uses": 2,
   "graphic": false
  },
  {
@@ -1772,7 +1772,7 @@
    "city_skyline"
   ],
   "ok": true,
-  "uses": 2,
+  "uses": 3,
   "graphic": false
  },
  {
@@ -1805,7 +1805,7 @@
    "lucia"
   ],
   "ok": true,
-  "uses": 1,
+  "uses": 2,
   "graphic": false
  },
  {
@@ -2428,7 +2428,7 @@
    "car_driving"
   ],
   "ok": true,
-  "uses": 1,
+  "uses": 2,
   "graphic": false
  },
  {
@@ -2635,7 +2635,7 @@
    "car_driving"
   ],
   "ok": true,
-  "uses": 1,
+  "uses": 2,
   "graphic": false
  },
  {
@@ -2740,7 +2740,7 @@
    "jason_and_lucia"
   ],
   "ok": true,
-  "uses": 1,
+  "uses": 2,
   "graphic": false
  },
  {
@@ -2751,7 +2751,7 @@
    "any"
   ],
   "ok": true,
-  "uses": 10,
+  "uses": 11,
   "graphic": false
  },
  {
@@ -2901,7 +2901,7 @@
    "any"
   ],
   "ok": true,
-  "uses": 10,
+  "uses": 11,
   "graphic": false
  },
  {
@@ -2947,7 +2947,7 @@
    "any"
   ],
   "ok": true,
-  "uses": 10,
+  "uses": 11,
   "graphic": false
  },
  {
@@ -3029,7 +3029,7 @@
    "any"
   ],
   "ok": true,
-  "uses": 10,
+  "uses": 11,
   "graphic": false
  },
  {
@@ -3197,7 +3197,7 @@
    "jason_and_lucia"
   ],
   "ok": true,
-  "uses": 1,
+  "uses": 2,
   "graphic": false
  },
  {
@@ -3278,7 +3278,7 @@
    "any"
   ],
   "ok": true,
-  "uses": 10,
+  "uses": 11,
   "graphic": false
  },
  {
@@ -3703,7 +3703,7 @@
    "any"
   ],
   "ok": true,
-  "uses": 10,
+  "uses": 11,
   "graphic": false
  },
  {
@@ -3761,7 +3761,7 @@
    "any"
   ],
   "ok": true,
-  "uses": 10,
+  "uses": 11,
   "graphic": false
  },
  {
@@ -3969,7 +3969,7 @@
    "any"
   ],
   "ok": true,
-  "uses": 10,
+  "uses": 11,
   "graphic": true
  },
  {
@@ -4068,7 +4068,7 @@
    "any"
   ],
   "ok": true,
-  "uses": 10,
+  "uses": 11,
   "graphic": false
  },
  {
@@ -4205,7 +4205,7 @@
    "any"
   ],
   "ok": true,
-  "uses": 10,
+  "uses": 11,
   "graphic": false
  },
  {
@@ -4285,7 +4285,7 @@
    "any"
   ],
   "ok": true,
-  "uses": 10,
+  "uses": 11,
   "graphic": false
  },
  {
