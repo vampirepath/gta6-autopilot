@@ -872,3 +872,31 @@ TypeError: unsupported operand type(s) for +: 'dict' and 'str'
 2026-11-30 15:19:01,975 INFO rendered 23 shots, 46.8s
 2026-11-30 15:19:05,745 INFO video ready: 20261130_151538.mp4 (46.8s)
 2026-11-30 15:29:19,518 INFO YouTube: https://youtube.com/shorts/hTShxJpmhFA
+2026-12-01 06:03:54,766 INFO fetched 67 candidate stories
+2026-12-01 06:03:55,700 INFO story: GTA 6 Maritime Disputes Walkthrough to Rescue Kenton From the Cargo Ship (GTA BOOM – Latest Articles, 2400 chars)
+2026-12-01 06:04:00,700 INFO gemini gemini-flash-latest 503 – trying next
+2026-12-01 06:04:12,724 INFO used backup model gemini-flash-lite-latest
+2026-12-01 06:06:10,490 INFO gemini gemini-flash-latest 503 – trying next
+2026-12-01 06:06:20,738 INFO used backup model gemini-flash-lite-latest
+2026-12-01 06:06:20,740 ERROR failed on 'GTA 6 Maritime Disputes Walkthrough to Rescue Kenton From the Cargo Ship': Expecting property name enclosed in double quotes: line 5 column 4 (char 94)
+Traceback (most recent call last):
+  File "/home/runner/work/gta6-autopilot/gta6-autopilot/autopilot/run.py", line 125, in main
+    out = make_one(s)
+          ^^^^^^^^^^^
+  File "/home/runner/work/gta6-autopilot/gta6-autopilot/autopilot/run.py", line 31, in make_one
+    data = write_script(story, TAGS, lib_subjects(), has_photo=photo is not None)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/gta6-autopilot/gta6-autopilot/autopilot/writer.py", line 101, in write_script
+    data = json.loads(re.search(r"\{.*\}", raw, re.S).group(0))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/json/__init__.py", line 346, in loads
+    return _default_decoder.decode(s)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/json/decoder.py", line 338, in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/json/decoder.py", line 354, in raw_decode
+    obj, end = self.scan_once(s, idx)
+               ^^^^^^^^^^^^^^^^^^^^^^
+json.decoder.JSONDecodeError: Expecting property name enclosed in double quotes: line 5 column 4 (char 94)
+
