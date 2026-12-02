@@ -900,3 +900,16 @@ Traceback (most recent call last):
                ^^^^^^^^^^^^^^^^^^^^^^
 json.decoder.JSONDecodeError: Expecting property name enclosed in double quotes: line 5 column 4 (char 94)
 
+2026-12-02 02:02:55,606 INFO fetched 65 candidate stories
+2026-12-02 02:02:56,844 INFO story: GTA 6 Headliners Walkthrough for the Club VYB Launch Party (GTA BOOM – Latest Articles, 3485 chars)
+2026-12-02 02:04:47,507 INFO gemini gemini-flash-latest 503 – trying next
+2026-12-02 02:04:54,175 INFO used backup model gemini-flash-lite-latest
+2026-12-02 02:04:54,607 INFO gemini gemini-flash-latest 503 – trying next
+2026-12-02 02:05:05,961 INFO used backup model gemini-flash-lite-latest
+2026-12-02 02:05:06,046 INFO script: GTA 6's Club VYB Mission Features Jimmy De Santa Cameo (16 lines, 160 words)
+2026-12-02 02:05:06,046 INFO visuals: subject[Jason And Lucia], subject[Jason And Lucia], list, compare, stat, stat, article, stat, clip, subject[Jason And Lucia], subject[Jason And Lucia], warning, chart_down, trophy, stat, question
+2026-12-02 02:05:06,316 WARNING ElevenLabs error 401: {"detail":{"type":"invalid_request","code":"quota_exceeded","message":"This request exceeds your quota of 37742. You have 5 credits remaining, while 401 credits are required for this request.","status":"quota_exceeded","request_id":"6575ca8ea614c76ef48bc7d8e0e34019"}} – using free voice
+2026-12-02 02:05:25,865 INFO voice: Edge TTS (en-US-AndrewNeural)
+2026-12-02 02:08:19,951 INFO rendered 26 shots, 56.1s
+2026-12-02 02:08:23,931 INFO video ready: 20261202_020256.mp4 (56.1s)
+2026-12-02 02:18:36,778 INFO YouTube: https://youtube.com/shorts/WI_yWWxbpHs
