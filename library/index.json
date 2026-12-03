@@ -382,7 +382,7 @@
    "interior_home"
   ],
   "ok": true,
-  "uses": 1,
+  "uses": 2,
   "graphic": false
  },
  {
@@ -1241,7 +1241,7 @@
    "jason"
   ],
   "ok": true,
-  "uses": 1,
+  "uses": 2,
   "graphic": false
  },
  {
@@ -1362,7 +1362,7 @@
    "city_skyline"
   ],
   "ok": true,
-  "uses": 2,
+  "uses": 3,
   "graphic": false
  },
  {
@@ -2131,7 +2131,7 @@
    "car_driving"
   ],
   "ok": true,
-  "uses": 1,
+  "uses": 2,
   "graphic": false
  },
  {
@@ -2545,7 +2545,7 @@
    "car_driving"
   ],
   "ok": true,
-  "uses": 1,
+  "uses": 2,
   "graphic": false
  },
  {
@@ -2682,7 +2682,7 @@
    "any"
   ],
   "ok": true,
-  "uses": 12,
+  "uses": 13,
   "graphic": false
  },
  {
@@ -2901,7 +2901,7 @@
    "any"
   ],
   "ok": true,
-  "uses": 12,
+  "uses": 13,
   "graphic": false
  },
  {
@@ -2947,7 +2947,7 @@
    "any"
   ],
   "ok": true,
-  "uses": 12,
+  "uses": 13,
   "graphic": false
  },
  {
@@ -3029,7 +3029,7 @@
    "any"
   ],
   "ok": true,
-  "uses": 12,
+  "uses": 13,
   "graphic": false
  },
  {
@@ -3278,7 +3278,7 @@
    "any"
   ],
   "ok": true,
-  "uses": 12,
+  "uses": 13,
   "graphic": false
  },
  {
@@ -3668,7 +3668,7 @@
    "any"
   ],
   "ok": true,
-  "uses": 12,
+  "uses": 13,
   "graphic": false
  },
  {
@@ -3680,7 +3680,7 @@
    "any"
   ],
   "ok": true,
-  "uses": 12,
+  "uses": 13,
   "graphic": false
  },
  {
@@ -3703,7 +3703,7 @@
    "any"
   ],
   "ok": true,
-  "uses": 12,
+  "uses": 13,
   "graphic": false
  },
  {
@@ -3761,7 +3761,7 @@
    "any"
   ],
   "ok": true,
-  "uses": 12,
+  "uses": 13,
   "graphic": false
  },
  {
@@ -4205,7 +4205,7 @@
    "any"
   ],
   "ok": true,
-  "uses": 12,
+  "uses": 13,
   "graphic": false
  },
  {
@@ -4285,7 +4285,7 @@
    "any"
   ],
   "ok": true,
-  "uses": 12,
+  "uses": 13,
   "graphic": false
  },
  {
@@ -4296,7 +4296,7 @@
    "car_driving"
   ],
   "ok": true,
-  "uses": 1,
+  "uses": 2,
   "graphic": false
  },
  {
@@ -4341,7 +4341,7 @@
    "any"
   ],
   "ok": true,
-  "uses": 12,
+  "uses": 13,
   "graphic": false
  },
  {

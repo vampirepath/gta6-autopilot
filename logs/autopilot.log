@@ -913,3 +913,16 @@ json.decoder.JSONDecodeError: Expecting property name enclosed in double quotes:
 2026-12-02 02:08:19,951 INFO rendered 26 shots, 56.1s
 2026-12-02 02:08:23,931 INFO video ready: 20261202_020256.mp4 (56.1s)
 2026-12-02 02:18:36,778 INFO YouTube: https://youtube.com/shorts/WI_yWWxbpHs
+2026-12-03 00:17:47,890 INFO fetched 68 candidate stories
+2026-12-03 00:17:48,987 INFO story: GTA 6 Delivery Method Walkthrough and Where to Use the Flash Drive (GTA BOOM – Latest Articles, 2031 chars)
+2026-12-03 00:17:51,340 INFO gemini gemini-flash-latest 503 – trying next
+2026-12-03 00:17:58,019 INFO used backup model gemini-flash-lite-latest
+2026-12-03 00:18:01,383 INFO gemini gemini-flash-latest 503 – trying next
+2026-12-03 00:18:11,928 INFO used backup model gemini-flash-lite-latest
+2026-12-03 00:18:11,974 INFO script: How to Beat the GTA 6 Airport Heist Delivery Method Mission (15 lines, 160 words)
+2026-12-03 00:18:11,974 INFO visuals: subject[Jason And Lucia], article, subject[Jason And Lucia], subject[Vice City], clip, subject[Jason And Lucia], clip, subject[Leonida Keys], clip, subject[Lucia Caminos], stat, clip[Jason], subject[Jason Duval], clip, subject[Port Gellhorn]
+2026-12-03 00:18:12,191 WARNING ElevenLabs error 401: {"detail":{"type":"invalid_request","code":"quota_exceeded","message":"This request exceeds your quota of 37742. You have 5 credits remaining, while 363 credits are required for this request.","status":"quota_exceeded","request_id":"260884a06cfe60d591049479e1adbfca"}} – using free voice
+2026-12-03 00:18:42,610 INFO voice: Edge TTS (en-US-AndrewNeural)
+2026-12-03 00:20:06,344 INFO rendered 24 shots, 45.5s
+2026-12-03 00:20:08,878 INFO video ready: 20261203_001749.mp4 (45.5s)
+2026-12-03 00:30:22,618 INFO YouTube: https://youtube.com/shorts/1oNDy8-UPuE
