@@ -926,3 +926,64 @@ json.decoder.JSONDecodeError: Expecting property name enclosed in double quotes:
 2026-12-03 00:20:06,344 INFO rendered 24 shots, 45.5s
 2026-12-03 00:20:08,878 INFO video ready: 20261203_001749.mp4 (45.5s)
 2026-12-03 00:30:22,618 INFO YouTube: https://youtube.com/shorts/1oNDy8-UPuE
+2026-12-04 02:01:20,533 INFO fetched 66 candidate stories
+2026-12-04 02:01:23,594 INFO story: GTA 6 La Perle Trap House Guide to the Chromium SMG and Charred Toros (GTA BOOM – Latest Articles, 1552 chars)
+2026-12-04 02:04:57,903 INFO gemini gemini-flash-latest 503 – trying next
+2026-12-04 02:05:08,688 INFO used backup model gemini-flash-lite-latest
+2026-12-04 02:05:12,312 INFO gemini gemini-flash-latest 503 – trying next
+2026-12-04 02:05:22,026 INFO gemini gemini-flash-lite-latest 503 – trying next
+2026-12-04 02:05:28,227 INFO all models busy – waiting 60 s (round 1)
+2026-12-04 02:06:38,688 INFO gemini gemini-flash-latest 503 – trying next
+2026-12-04 02:06:52,184 INFO used backup model gemini-flash-lite-latest
+2026-12-04 02:06:52,226 INFO script: GTA 6 La Perle Trap House Robbery Guide: Chromium SMG & Toros (15 lines, 141 words)
+2026-12-04 02:06:52,226 INFO visuals: subject[Port Gellhorn], article, subject[Vice City], clip, subject[Leonida Map Poster], clip, clip, clip, subject[Jason Lucia Lock And Load], list, clip, subject[Jason And Lucia A], stat, stat, subject[Jason And Lucia Robbery]
+2026-12-04 02:06:52,464 WARNING ElevenLabs error 401: {"detail":{"type":"invalid_request","code":"quota_exceeded","message":"This request exceeds your quota of 37742. You have 5 credits remaining, while 315 credits are required for this request.","status":"quota_exceeded","request_id":"25a74e36b6fd3205a348a893ed85a074"}} – using free voice
+2026-12-04 02:07:16,539 INFO voice: Edge TTS (en-US-AndrewNeural)
+2026-12-04 02:07:51,598 WARNING visual subject failed (ffmpeg failed: [Parsed_crop_2 @ 0x760cdc010880] Invalid too big or non positive size for width '1080' or height '1920'
+[Parsed_crop_2 @ 0x760cdc010880] Failed to configure input pad on Parsed_crop_2
+[fc#0 @ 0x5b675ae1cec0] Error reinitializing filters!
+[fc#0 @ 0x5b675ae1cec0] Task finished with error code: -22 (Invalid argument)
+[fc#0 @ 0x5b675ae1cec0] Terminating thread with return code -22 (Invalid argument)
+[vost#0:0/libx264 @ 0x5b675ae36500] [enc:libx264 @ 0x5b675ae21b40] Could not open encoder before EOF
+[vost#0:0/libx264 @ 0x5b675ae36500] Task finished with error code: -22 (Invalid argument)
+[vost#0:0/libx264 @ 0x5b675ae36500] Terminating thread with return code -22 (Invalid argument)
+[out#0/mp4 @ 0x5b675ae2bf80] Nothing was written into output file, because at least one of its streams received no packets.
+) – using gameplay
+2026-12-04 02:08:03,442 WARNING visual subject failed (ffmpeg failed: [Parsed_crop_2 @ 0x7a0434010880] Invalid too big or non positive size for width '1080' or height '1920'
+[Parsed_crop_2 @ 0x7a0434010880] Failed to configure input pad on Parsed_crop_2
+[fc#0 @ 0x5891f19fcec0] Error reinitializing filters!
+[fc#0 @ 0x5891f19fcec0] Task finished with error code: -22 (Invalid argument)
+[fc#0 @ 0x5891f19fcec0] Terminating thread with return code -22 (Invalid argument)
+[vost#0:0/libx264 @ 0x5891f1a16500] [enc:libx264 @ 0x5891f1a01b40] Could not open encoder before EOF
+[vost#0:0/libx264 @ 0x5891f1a16500] Task finished with error code: -22 (Invalid argument)
+[vost#0:0/libx264 @ 0x5891f1a16500] Terminating thread with return code -22 (Invalid argument)
+[out#0/mp4 @ 0x5891f1a0bf80] Nothing was written into output file, because at least one of its streams received no packets.
+) – using gameplay
+2026-12-04 02:08:05,464 WARNING mascot overlay failed: ffmpeg failed: [mov,mp4,m4a,3gp,3g2,mj2 @ 0x633670075380] moov atom not found
+[in#0 @ 0x633670075240] Error opening input: Invalid data found when processing input
+Error opening input file /home/runner/work/gta6-autopilot/gta6-autopilot/output/work/20261204_020123/shot_023.mp4.
+Error opening input files: Invalid data found when processing input
+
+2026-12-04 02:08:08,399 ERROR failed on 'GTA 6 La Perle Trap House Guide to the Chromium SMG and Charred Toros': ffmpeg failed: [mov,mp4,m4a,3gp,3g2,mj2 @ 0x61bfe16e1480] moov atom not found
+[in#17 @ 0x61bfe2770b00] Error opening input: Invalid data found when processing input
+Error opening input file /home/runner/work/gta6-autopilot/gta6-autopilot/output/work/20261204_020123/shot_017.mp4.
+Error opening input files: Invalid data found when processing input
+
+Traceback (most recent call last):
+  File "/home/runner/work/gta6-autopilot/gta6-autopilot/autopilot/run.py", line 125, in main
+    out = make_one(s)
+          ^^^^^^^^^^^
+  File "/home/runner/work/gta6-autopilot/gta6-autopilot/autopilot/run.py", line 42, in make_one
+    render(data["lines"], words, voice_mp3, total, badge, out, work, article=article, photo=photo)
+  File "/home/runner/work/gta6-autopilot/gta6-autopilot/autopilot/render.py", line 505, in render
+    join_with_transitions(shots, line_starts, caps, video, total)
+  File "/home/runner/work/gta6-autopilot/gta6-autopilot/autopilot/render.py", line 261, in join_with_transitions
+    _run(cmd + ["-filter_complex", ";".join(fl), "-map", "[v]", "-c:v", "libx264", "-preset", "medium", "-crf", "19",
+  File "/home/runner/work/gta6-autopilot/gta6-autopilot/autopilot/render.py", line 27, in _run
+    raise RuntimeError(f"ffmpeg failed: {r.stderr[-1500:]}")
+RuntimeError: ffmpeg failed: [mov,mp4,m4a,3gp,3g2,mj2 @ 0x61bfe16e1480] moov atom not found
+[in#17 @ 0x61bfe2770b00] Error opening input: Invalid data found when processing input
+Error opening input file /home/runner/work/gta6-autopilot/gta6-autopilot/output/work/20261204_020123/shot_017.mp4.
+Error opening input files: Invalid data found when processing input
+
+
