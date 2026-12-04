@@ -987,3 +987,29 @@ Error opening input file /home/runner/work/gta6-autopilot/gta6-autopilot/output/
 Error opening input files: Invalid data found when processing input
 
 
+2026-12-04 13:37:06,732 INFO fetched 65 candidate stories
+2026-12-04 13:37:07,890 INFO story: GTA 6 Port Gellhorn Stash House Guide to the 556 Rifle and Safe (GTA BOOM – Latest Articles, 1340 chars)
+2026-12-04 13:37:13,814 INFO gemini gemini-flash-latest 503 – trying next
+2026-12-04 13:37:22,435 INFO used backup model gemini-flash-lite-latest
+2026-12-04 13:40:04,889 ERROR failed on 'GTA 6 Port Gellhorn Stash House Guide to the 556 Rifle and Safe': Expecting ',' delimiter: line 240 column 4 (char 5223)
+Traceback (most recent call last):
+  File "/home/runner/work/gta6-autopilot/gta6-autopilot/autopilot/run.py", line 125, in main
+    out = make_one(s)
+          ^^^^^^^^^^^
+  File "/home/runner/work/gta6-autopilot/gta6-autopilot/autopilot/run.py", line 31, in make_one
+    data = write_script(story, TAGS, lib_subjects(), has_photo=photo is not None)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/gta6-autopilot/gta6-autopilot/autopilot/writer.py", line 101, in write_script
+    data = json.loads(re.search(r"\{.*\}", raw, re.S).group(0))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/json/__init__.py", line 346, in loads
+    return _default_decoder.decode(s)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/json/decoder.py", line 338, in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/json/decoder.py", line 354, in raw_decode
+    obj, end = self.scan_once(s, idx)
+               ^^^^^^^^^^^^^^^^^^^^^^
+json.decoder.JSONDecodeError: Expecting ',' delimiter: line 240 column 4 (char 5223)
+
