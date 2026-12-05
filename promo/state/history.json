@@ -1,5 +1,5 @@
 {
- "n": 24,
+ "n": 25,
  "hooks": [
   "Bhai, ek clip edit karne mein do ghante lagte hain? Ab nahi.",
   "Tum so rahe ho, aur tumhare phone pe GTA 6 clips ban rahi hain.",
@@ -24,7 +24,8 @@
   "GTA 6 Shorts banane ka sabse easy tareeka, wo bhi mobile pe.",
   "Ye wo app hai jiske baare mein clip pages kisi ko nahi batate.",
   "Ek clip manually edit karo, ya 50 clips automatically banao. Choice tumhari.",
-  "GTA 6 aate hi har streamer live hoga, aur har stream mein viral moments."
+  "GTA 6 aate hi har streamer live hoga, aur har stream mein viral moments.",
+  "Stream ka koi bhi part clip karna ho, bas timestamp chuno."
  ],
  "themes": [
   "Toxic Green",
@@ -54,13 +55,14 @@
   15,
   16,
   17,
-  18
+  18,
+  19
  ],
  "skins": [
-  "Comic Pop",
   "Vice Sunset",
   "Terminal Green",
   "Neon Night",
+  "Violet Story",
   "Violet Story",
   "Violet Story",
   "Violet Story",
