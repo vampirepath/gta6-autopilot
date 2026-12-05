@@ -1065,3 +1065,14 @@ Traceback (most recent call last):
                ^^^^^^^^^^^^^^^^^^^^^^
 json.decoder.JSONDecodeError: Expecting ',' delimiter: line 166 column 4 (char 3574)
 
+2026-12-05 20:20:33,533 INFO fetched 67 candidate stories
+2026-12-05 20:20:34,454 INFO story: GTA 6 Taking Liberties Walkthrough and Giorgio Location (GTA BOOM – Latest Articles, 1393 chars)
+2026-12-05 20:22:45,466 INFO gemini gemini-flash-latest 503 – trying next
+2026-12-05 20:22:56,720 INFO used backup model gemini-flash-lite-latest
+2026-12-05 20:22:56,785 INFO script: Niko Bellic's Secret GTA 6 Cameo Just Leaked (16 lines, 132 words)
+2026-12-05 20:22:56,785 INFO visuals: subject[Jason And Lucia], article, subject[Jason And Lucia], list, subject[Vice City], clip, subject[Jason And Lucia Motel], person, clip, clip, clip, stat, blocks, phone, clip, subject[Vice City]
+2026-12-05 20:22:57,049 WARNING ElevenLabs error 401: {"detail":{"type":"invalid_request","code":"quota_exceeded","message":"This request exceeds your quota of 37742. You have 5 credits remaining, while 296 credits are required for this request.","status":"quota_exceeded","request_id":"b5caa1ee58b4ff5b04e9fc9a16d360a0"}} – using free voice
+2026-12-05 20:23:23,411 INFO voice: Edge TTS (en-US-AndrewNeural)
+2026-12-05 20:25:09,702 INFO rendered 21 shots, 40.3s
+2026-12-05 20:25:12,413 INFO video ready: 20261205_202034.mp4 (40.3s)
+2026-12-05 20:35:27,633 INFO YouTube: https://youtube.com/shorts/X-rGdbsGz48
