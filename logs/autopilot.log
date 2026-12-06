@@ -1076,3 +1076,12 @@ json.decoder.JSONDecodeError: Expecting ',' delimiter: line 166 column 4 (char 3
 2026-12-05 20:25:09,702 INFO rendered 21 shots, 40.3s
 2026-12-05 20:25:12,413 INFO video ready: 20261205_202034.mp4 (40.3s)
 2026-12-05 20:35:27,633 INFO YouTube: https://youtube.com/shorts/X-rGdbsGz48
+2026-12-06 10:13:34,615 INFO fetched 67 candidate stories
+2026-12-06 10:13:35,714 INFO story: GTA 6 Sisters of the Sea Walkthrough: Crystal and Orca Truck (GTA BOOM – Latest Articles, 1854 chars)
+2026-12-06 10:20:38,359 INFO script: GTA 6 Leaked Mission Lets You Steal an Orca?! (15 lines, 159 words)
+2026-12-06 10:20:38,359 INFO visuals: clip, article, quote, subject[Jason Duval], ai, subject[Jason And Lucia], blocks, clip, list, clip, stat, clip, clip, list, clip
+2026-12-06 10:20:38,496 WARNING ElevenLabs error 401: {"detail":{"type":"invalid_request","code":"quota_exceeded","message":"This request exceeds your quota of 37742. You have 5 credits remaining, while 401 credits are required for this request.","status":"quota_exceeded","request_id":"93685144561c8d59f8aa4f6d6d27aba4"}} – using free voice
+2026-12-06 10:20:51,754 INFO voice: Edge TTS (en-US-AndrewNeural)
+2026-12-06 10:23:43,059 INFO rendered 24 shots, 52.1s
+2026-12-06 10:23:46,984 INFO video ready: 20261206_101335.mp4 (52.1s)
+2026-12-06 10:34:03,164 INFO YouTube: https://youtube.com/shorts/-Tgt78PtRoc
