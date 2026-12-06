@@ -1,5 +1,5 @@
 {
- "n": 26,
+ "n": 27,
  "hooks": [
   "Bhai, ek clip edit karne mein do ghante lagte hain? Ab nahi.",
   "Tum so rahe ho, aur tumhare phone pe GTA 6 clips ban rahi hain.",
@@ -26,7 +26,8 @@
   "Ek clip manually edit karo, ya 50 clips automatically banao. Choice tumhari.",
   "GTA 6 aate hi har streamer live hoga, aur har stream mein viral moments.",
   "Stream ka koi bhi part clip karna ho, bas timestamp chuno.",
-  "Ek link, aur pachaas tak clips. Haan, sach mein."
+  "Ek link, aur pachaas tak clips. Haan, sach mein.",
+  "Jab live chat mein skull emojis ki baarish hoti hai, samajh jao kuch bada hua hai."
  ],
  "themes": [
   "Toxic Green",
@@ -58,11 +59,12 @@
   17,
   18,
   19,
-  20
+  20,
+  21
  ],
  "skins": [
-  "Terminal Green",
   "Neon Night",
+  "Violet Story",
   "Violet Story",
   "Violet Story",
   "Violet Story",
