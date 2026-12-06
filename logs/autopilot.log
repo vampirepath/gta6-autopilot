@@ -1085,3 +1085,12 @@ json.decoder.JSONDecodeError: Expecting ',' delimiter: line 166 column 4 (char 3
 2026-12-06 10:23:43,059 INFO rendered 24 shots, 52.1s
 2026-12-06 10:23:46,984 INFO video ready: 20261206_101335.mp4 (52.1s)
 2026-12-06 10:34:03,164 INFO YouTube: https://youtube.com/shorts/-Tgt78PtRoc
+2026-12-06 18:51:37,875 INFO fetched 65 candidate stories
+2026-12-06 18:51:39,045 INFO story: GTA 6 Bring Out the Chimp Walkthrough: Photos, Forklift and Escape (GTA BOOM – Latest Articles, 1741 chars)
+2026-12-06 18:55:53,633 INFO script: GTA 6 Leaked Heist Mission Sounds Completely Insane (15 lines, 149 words)
+2026-12-06 18:55:53,633 INFO visuals: clip, article, subject[Cover Art], subject[Jason Duval], clip, subject[Jason And Lucia], list, subject[Jason And Lucia], clip, quote, clip, clip, blocks, person, subject[Vice City]
+2026-12-06 18:55:53,859 WARNING ElevenLabs error 401: {"detail":{"type":"invalid_request","code":"quota_exceeded","message":"This request exceeds your quota of 37742. You have 5 credits remaining, while 349 credits are required for this request.","status":"quota_exceeded","request_id":"b27236e8591c8fa1e103dd07b13ab520"}} – using free voice
+2026-12-06 18:56:20,553 INFO voice: Edge TTS (en-US-AndrewNeural)
+2026-12-06 18:58:29,746 INFO rendered 21 shots, 47.2s
+2026-12-06 18:58:33,081 INFO video ready: 20261206_185139.mp4 (47.2s)
+2026-12-06 19:08:47,362 INFO YouTube: https://youtube.com/shorts/bo6Hys6FEBs
