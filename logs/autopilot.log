@@ -1094,3 +1094,16 @@ json.decoder.JSONDecodeError: Expecting ',' delimiter: line 166 column 4 (char 3
 2026-12-06 18:58:29,746 INFO rendered 21 shots, 47.2s
 2026-12-06 18:58:33,081 INFO video ready: 20261206_185139.mp4 (47.2s)
 2026-12-06 19:08:47,362 INFO YouTube: https://youtube.com/shorts/bo6Hys6FEBs
+2026-12-07 09:45:12,203 INFO fetched 65 candidate stories
+2026-12-07 09:45:13,490 INFO story: GTA 6 Twin Flames Walkthrough for the Alarm, Valves, Drill and Escape (GTA BOOM – Latest Articles, 2024 chars)
+2026-12-07 09:45:15,493 INFO gemini gemini-flash-latest 503 – trying next
+2026-12-07 09:45:22,151 INFO used backup model gemini-flash-lite-latest
+2026-12-07 09:45:40,453 INFO gemini gemini-flash-latest 503 – trying next
+2026-12-07 09:45:51,608 INFO used backup model gemini-flash-lite-latest
+2026-12-07 09:45:51,651 INFO script: How to Beat the Twin Flames Mission in GTA 6 (15 lines, 155 words)
+2026-12-07 09:45:51,651 INFO visuals: subject[Jason And Lucia], article, subject[Jason And Lucia], subject[Vice City], clip, subject[Jason And Lucia], clip, subject[Leonida Keys], clip, subject[Lucia Caminos], clip, subject[Jason Duval], clip, subject[Port Gellhorn], subject[Lucia Caminos]
+2026-12-07 09:45:51,918 WARNING ElevenLabs error 401: {"detail":{"type":"invalid_request","code":"quota_exceeded","message":"This request exceeds your quota of 37742. You have 5 credits remaining, while 340 credits are required for this request.","status":"quota_exceeded","request_id":"f116ef82cce15a905ec70fc494e8da12"}} – using free voice
+2026-12-07 09:46:08,784 INFO voice: Edge TTS (en-US-AndrewNeural)
+2026-12-07 09:47:27,211 INFO rendered 21 shots, 44.6s
+2026-12-07 09:47:29,682 INFO video ready: 20261207_094513.mp4 (44.6s)
+2026-12-07 09:57:43,664 INFO YouTube: https://youtube.com/shorts/JhjXeUHJELo
