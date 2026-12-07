@@ -1107,3 +1107,42 @@ json.decoder.JSONDecodeError: Expecting ',' delimiter: line 166 column 4 (char 3
 2026-12-07 09:47:27,211 INFO rendered 21 shots, 44.6s
 2026-12-07 09:47:29,682 INFO video ready: 20261207_094513.mp4 (44.6s)
 2026-12-07 09:57:43,664 INFO YouTube: https://youtube.com/shorts/JhjXeUHJELo
+2026-12-07 23:52:21,055 INFO fetched 62 candidate stories
+2026-12-07 23:52:21,666 INFO story: GTA 6 Passing the Torch Walkthrough: Pete’s Hangar Safe and Three Drops (GTA BOOM – Latest Articles, 2593 chars)
+2026-12-07 23:57:28,284 INFO script: Leaked GTA 6 Smuggling Mission Details Revealed (14 lines, 158 words)
+2026-12-07 23:57:28,284 INFO visuals: subject[Jason Duval], article, ai, subject[Vice City], ai, list, clip, clip, blocks, clip, clip, subject[Port Gellhorn], stat, subject[Cover Art]
+2026-12-07 23:57:28,469 WARNING ElevenLabs error 401: {"detail":{"type":"invalid_request","code":"quota_exceeded","message":"This request exceeds your quota of 37742. You have 5 credits remaining, while 376 credits are required for this request.","status":"quota_exceeded","request_id":"f4b9b00cb6f78ce2596c1a5e6b246a93"}} – using free voice
+2026-12-07 23:57:52,156 INFO voice: Edge TTS (en-US-AndrewNeural)
+2026-12-07 23:58:11,010 WARNING visual subject failed (ffmpeg failed: [Parsed_crop_2 @ 0x7e0058010a80] Invalid too big or non positive size for width '1080' or height '1920'
+[Parsed_crop_2 @ 0x7e0058010a80] Failed to configure input pad on Parsed_crop_2
+[fc#0 @ 0x5d0e1d956ec0] Error reinitializing filters!
+[fc#0 @ 0x5d0e1d956ec0] Task finished with error code: -22 (Invalid argument)
+[fc#0 @ 0x5d0e1d956ec0] Terminating thread with return code -22 (Invalid argument)
+[vost#0:0/libx264 @ 0x5d0e1d95af40] [enc:libx264 @ 0x5d0e1d95ec00] Could not open encoder before EOF
+[vost#0:0/libx264 @ 0x5d0e1d95af40] Task finished with error code: -22 (Invalid argument)
+[vost#0:0/libx264 @ 0x5d0e1d95af40] Terminating thread with return code -22 (Invalid argument)
+[out#0/mp4 @ 0x5d0e1d965f80] Nothing was written into output file, because at least one of its streams received no packets.
+) – using gameplay
+2026-12-07 23:58:47,856 ERROR failed on 'GTA 6 Passing the Torch Walkthrough: Pete’s Hangar Safe and Three Drops': ffmpeg failed: [mov,mp4,m4a,3gp,3g2,mj2 @ 0x61360e9ba040] moov atom not found
+[in#4 @ 0x61360e9a2900] Error opening input: Invalid data found when processing input
+Error opening input file /home/runner/work/gta6-autopilot/gta6-autopilot/output/work/20261207_235222/shot_004.mp4.
+Error opening input files: Invalid data found when processing input
+
+Traceback (most recent call last):
+  File "/home/runner/work/gta6-autopilot/gta6-autopilot/autopilot/run.py", line 125, in main
+    out = make_one(s)
+          ^^^^^^^^^^^
+  File "/home/runner/work/gta6-autopilot/gta6-autopilot/autopilot/run.py", line 42, in make_one
+    render(data["lines"], words, voice_mp3, total, badge, out, work, article=article, photo=photo)
+  File "/home/runner/work/gta6-autopilot/gta6-autopilot/autopilot/render.py", line 505, in render
+    join_with_transitions(shots, line_starts, caps, video, total)
+  File "/home/runner/work/gta6-autopilot/gta6-autopilot/autopilot/render.py", line 261, in join_with_transitions
+    _run(cmd + ["-filter_complex", ";".join(fl), "-map", "[v]", "-c:v", "libx264", "-preset", "medium", "-crf", "19",
+  File "/home/runner/work/gta6-autopilot/gta6-autopilot/autopilot/render.py", line 27, in _run
+    raise RuntimeError(f"ffmpeg failed: {r.stderr[-1500:]}")
+RuntimeError: ffmpeg failed: [mov,mp4,m4a,3gp,3g2,mj2 @ 0x61360e9ba040] moov atom not found
+[in#4 @ 0x61360e9a2900] Error opening input: Invalid data found when processing input
+Error opening input file /home/runner/work/gta6-autopilot/gta6-autopilot/output/work/20261207_235222/shot_004.mp4.
+Error opening input files: Invalid data found when processing input
+
+
