@@ -1146,3 +1146,16 @@ Error opening input file /home/runner/work/gta6-autopilot/gta6-autopilot/output/
 Error opening input files: Invalid data found when processing input
 
 
+2026-12-08 10:47:22,863 INFO fetched 63 candidate stories
+2026-12-08 10:47:23,821 INFO story: GTA 6 Dodo, Rise! Walkthrough: Egg, Vet and Yvonne's Drop-Off (GTA BOOM – Latest Articles, 2069 chars)
+2026-12-08 10:47:31,169 INFO gemini gemini-flash-latest 503 – trying next
+2026-12-08 10:47:51,974 INFO used backup model gemini-flash-lite-latest
+2026-12-08 10:52:00,193 INFO gemini gemini-flash-latest 503 – trying next
+2026-12-08 10:52:19,771 INFO used backup model gemini-flash-lite-latest
+2026-12-08 10:52:19,839 INFO script: GTA 6's Wild Dodo, Rise! Quest Walkthrough Explained (15 lines, 163 words)
+2026-12-08 10:52:19,839 INFO visuals: clip, article, subject[Jason And Lucia], subject[Vice City], clip, subject[Jason And Lucia], clip, subject[Leonida Keys], clip, subject[Lucia Caminos], clip, subject[Jason And Lucia], clip, stat, subject[Vice City]
+2026-12-08 10:52:20,094 WARNING ElevenLabs error 401: {"detail":{"type":"invalid_request","code":"quota_exceeded","message":"This request exceeds your quota of 37742. You have 5 credits remaining, while 365 credits are required for this request.","status":"quota_exceeded","request_id":"b0cba958a2776910af196adbde2a8e23"}} – using free voice
+2026-12-08 10:52:32,606 INFO voice: Edge TTS (en-US-AndrewNeural)
+2026-12-08 10:54:48,633 INFO rendered 23 shots, 49.6s
+2026-12-08 10:54:52,727 INFO video ready: 20261208_104723.mp4 (49.6s)
+2026-12-08 11:05:09,743 INFO YouTube: https://youtube.com/shorts/e8gFpKmmuHg
