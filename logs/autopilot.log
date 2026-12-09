@@ -1185,3 +1185,14 @@ Traceback (most recent call last):
                ^^^^^^^^^^^^^^^^^^^^^^
 json.decoder.JSONDecodeError: Expecting ',' delimiter: line 224 column 6 (char 5440)
 
+2026-12-09 07:04:04,526 INFO fetched 65 candidate stories
+2026-12-09 07:04:05,498 INFO story: GTA 6 Bumper to Bumper Walkthrough: Build Yago’s ’90 Elegy (GTA BOOM – Latest Articles, 1832 chars)
+2026-12-09 07:04:21,860 INFO gemini gemini-flash-latest 503 – trying next
+2026-12-09 07:04:29,347 INFO used backup model gemini-flash-lite-latest
+2026-12-09 07:06:06,805 INFO script: Leaked GTA 6 Mission Reveals Street Racing & Anime Cars (15 lines, 170 words)
+2026-12-09 07:06:06,806 INFO visuals: clip, article, subject[Jason Duval], ai, subject[Vice City], list, clip, ai, clip, photo, clip, clip, stat, clip, subject[Vice City]
+2026-12-09 07:06:06,941 WARNING ElevenLabs error 401: {"detail":{"type":"invalid_request","code":"quota_exceeded","message":"This request exceeds your quota of 37742. You have 5 credits remaining, while 402 credits are required for this request.","status":"quota_exceeded","request_id":"9908f1dc23b1dcb50dfbc42305911dae"}} – using free voice
+2026-12-09 07:06:23,934 INFO voice: Edge TTS (en-US-AndrewNeural)
+2026-12-09 07:08:33,408 INFO rendered 25 shots, 52.4s
+2026-12-09 07:08:36,981 INFO video ready: 20261209_070405.mp4 (52.4s)
+2026-12-09 07:19:02,330 INFO YouTube: https://youtube.com/shorts/y0RaoQDF0VU
