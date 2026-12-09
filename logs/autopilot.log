@@ -1196,3 +1196,27 @@ json.decoder.JSONDecodeError: Expecting ',' delimiter: line 224 column 6 (char 5
 2026-12-09 07:08:33,408 INFO rendered 25 shots, 52.4s
 2026-12-09 07:08:36,981 INFO video ready: 20261209_070405.mp4 (52.4s)
 2026-12-09 07:19:02,330 INFO YouTube: https://youtube.com/shorts/y0RaoQDF0VU
+2026-12-09 22:18:14,890 INFO fetched 69 candidate stories
+2026-12-09 22:18:17,962 INFO story: GTA 6 Stormy Weather Walkthrough for Pete’s Floatplane Deliveries (GTA BOOM – Latest Articles, 2832 chars)
+2026-12-09 22:20:53,453 ERROR failed on 'GTA 6 Stormy Weather Walkthrough for Pete’s Floatplane Deliveries': Expecting ',' delimiter: line 252 column 8 (char 6169)
+Traceback (most recent call last):
+  File "/home/runner/work/gta6-autopilot/gta6-autopilot/autopilot/run.py", line 125, in main
+    out = make_one(s)
+          ^^^^^^^^^^^
+  File "/home/runner/work/gta6-autopilot/gta6-autopilot/autopilot/run.py", line 31, in make_one
+    data = write_script(story, TAGS, lib_subjects(), has_photo=photo is not None)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/gta6-autopilot/gta6-autopilot/autopilot/writer.py", line 101, in write_script
+    data = json.loads(re.search(r"\{.*\}", raw, re.S).group(0))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/json/__init__.py", line 346, in loads
+    return _default_decoder.decode(s)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/json/decoder.py", line 338, in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/json/decoder.py", line 354, in raw_decode
+    obj, end = self.scan_once(s, idx)
+               ^^^^^^^^^^^^^^^^^^^^^^
+json.decoder.JSONDecodeError: Expecting ',' delimiter: line 252 column 8 (char 6169)
+
