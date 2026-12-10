@@ -1220,3 +1220,31 @@ Traceback (most recent call last):
                ^^^^^^^^^^^^^^^^^^^^^^
 json.decoder.JSONDecodeError: Expecting ',' delimiter: line 252 column 8 (char 6169)
 
+2026-12-10 10:44:46,365 INFO fetched 69 candidate stories
+2026-12-10 10:44:49,789 INFO story: GTA 6 Check Out McKittrick Farm Walkthrough: Kyle's Crop Dusting Job (GTA BOOM – Latest Articles, 4342 chars)
+2026-12-10 10:44:51,166 INFO gemini gemini-flash-latest 503 – trying next
+2026-12-10 10:44:59,000 INFO used backup model gemini-flash-lite-latest
+2026-12-10 10:44:59,421 INFO gemini gemini-flash-latest 503 – trying next
+2026-12-10 10:45:06,584 INFO gemini gemini-flash-lite-latest 503 – trying next
+2026-12-10 10:45:12,949 INFO all models busy – waiting 60 s (round 1)
+2026-12-10 10:46:13,402 INFO gemini gemini-flash-latest 503 – trying next
+2026-12-10 10:46:24,290 INFO used backup model gemini-flash-lite-latest
+2026-12-10 10:46:24,370 INFO script: GTA 6's Secret Crop Dusting Mission Pays 600 Dollars (15 lines, 167 words)
+2026-12-10 10:46:24,370 INFO visuals: subject[Port Gellhorn], subject[Port Gellhorn], article, subject[Leonida Map Poster], subject[Grassrivers], person, subject[Vice City], clip, subject[Jason And Lucia], clip, subject[Leonida Keys], clip, clip, stat, clip
+2026-12-10 10:46:24,569 WARNING ElevenLabs error 401: {"detail":{"type":"payment_required","code":"payment_issue","message":"Your subscription has a failed or incomplete payment. Complete the latest invoice to continue usage.","status":"payment_issue","request_id":"5ab56dbdbf04be3b30e88efec66eb67c"}} – using free voice
+2026-12-10 10:46:35,562 WARNING Edge TTS attempt 1 failed: The service closed the connection before sending any audio (close code 1006, received: turn.start, response). This is usually a temporary problem with the voice on the service side, or rate limiting or blocking of your IP address; try again later, or use a different voice or network. See https://github.com/rany2/edge-tts/blob/master/TROUBLESHOOTING.md
+2026-12-10 10:46:51,283 WARNING Edge TTS attempt 2 failed: The service closed the connection before sending any audio (close code 1006, received: turn.start, response). This is usually a temporary problem with the voice on the service side, or rate limiting or blocking of your IP address; try again later, or use a different voice or network. See https://github.com/rany2/edge-tts/blob/master/TROUBLESHOOTING.md
+2026-12-10 10:47:12,043 WARNING Edge TTS attempt 3 failed: The service closed the connection before sending any audio (close code 1006, received: turn.start, response). This is usually a temporary problem with the voice on the service side, or rate limiting or blocking of your IP address; try again later, or use a different voice or network. See https://github.com/rany2/edge-tts/blob/master/TROUBLESHOOTING.md
+2026-12-10 10:47:37,915 WARNING Edge TTS attempt 4 failed: The service closed the connection before sending any audio (close code 1006, received: turn.start, response). This is usually a temporary problem with the voice on the service side, or rate limiting or blocking of your IP address; try again later, or use a different voice or network. See https://github.com/rany2/edge-tts/blob/master/TROUBLESHOOTING.md
+2026-12-10 10:47:57,916 ERROR failed on 'GTA 6 Check Out McKittrick Farm Walkthrough: Kyle's Crop Dusting Job': voice returned no word timings
+Traceback (most recent call last):
+  File "/home/runner/work/gta6-autopilot/gta6-autopilot/autopilot/run.py", line 125, in main
+    out = make_one(s)
+          ^^^^^^^^^^^
+  File "/home/runner/work/gta6-autopilot/gta6-autopilot/autopilot/run.py", line 33, in make_one
+    words, total = make_voice(data["lines"], voice_mp3)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/gta6-autopilot/gta6-autopilot/autopilot/voice.py", line 104, in make_voice
+    raise RuntimeError("voice returned no word timings")
+RuntimeError: voice returned no word timings
+
