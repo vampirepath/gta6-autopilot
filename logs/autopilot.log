@@ -1248,3 +1248,12 @@ Traceback (most recent call last):
     raise RuntimeError("voice returned no word timings")
 RuntimeError: voice returned no word timings
 
+2026-12-11 04:19:32,800 INFO fetched 69 candidate stories
+2026-12-11 04:19:34,378 INFO story: GTA VI Wins Game of the Year At The Game Awards (RockstarINTEL, 1858 chars)
+2026-12-11 04:21:23,900 INFO script: GTA 6 Sweeps The Game Awards With Historic Record (15 lines, 165 words)
+2026-12-11 04:21:23,900 INFO visuals: subject[Cover Art], article, stat, clip, blocks, list, clip, ai, subject[Lucia Caminos], person, person, quote, subject[Real Dimez], stat, subject[Cover Art Poster]
+2026-12-11 04:21:24,133 WARNING ElevenLabs error 401: {"detail":{"type":"payment_required","code":"payment_issue","message":"Your subscription has a failed or incomplete payment. Complete the latest invoice to continue usage.","status":"payment_issue","request_id":"dbb1b5107241d32684eb80fd75091d43"}} – using free voice
+2026-12-11 04:21:49,262 INFO voice: Edge TTS (en-US-AndrewNeural)
+2026-12-11 04:24:36,668 INFO rendered 24 shots, 56.2s
+2026-12-11 04:24:40,603 INFO video ready: 20261211_041934.mp4 (56.2s)
+2026-12-11 04:34:55,022 INFO YouTube: https://youtube.com/shorts/umjnMb5_fL0
