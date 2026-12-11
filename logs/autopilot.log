@@ -1257,3 +1257,12 @@ RuntimeError: voice returned no word timings
 2026-12-11 04:24:36,668 INFO rendered 24 shots, 56.2s
 2026-12-11 04:24:40,603 INFO video ready: 20261211_041934.mp4 (56.2s)
 2026-12-11 04:34:55,022 INFO YouTube: https://youtube.com/shorts/umjnMb5_fL0
+2026-12-11 21:19:56,979 INFO fetched 69 candidate stories
+2026-12-11 21:19:57,855 INFO story: GTA 6 Wins Game of the Year and 7 More Awards at The Game Awards 2026 (GTA BOOM – Latest Articles, 5022 chars)
+2026-12-11 21:22:14,568 INFO script: GTA 6 Just Broke The Game Awards All-Time Record (15 lines, 167 words)
+2026-12-11 21:22:14,568 INFO visuals: clip, subject[Vice City], subject[Cover Art], ai, clip, list, blocks, subject[Lucia Caminos], clip, ai, stat, photo, person, stat, clip
+2026-12-11 21:22:14,750 WARNING ElevenLabs error 401: {"detail":{"type":"payment_required","code":"payment_issue","message":"Your subscription has a failed or incomplete payment. Complete the latest invoice to continue usage.","status":"payment_issue","request_id":"c897731f8367f6e137e8acdabc0f2e2e"}} – using free voice
+2026-12-11 21:22:32,631 INFO voice: Edge TTS (en-US-AndrewNeural)
+2026-12-11 21:24:32,427 INFO rendered 29 shots, 55.8s
+2026-12-11 21:24:35,757 INFO video ready: 20261211_211957.mp4 (55.8s)
+2026-12-11 21:35:01,674 INFO YouTube: https://youtube.com/shorts/_m_Nd4pnIVY
