@@ -1266,3 +1266,27 @@ RuntimeError: voice returned no word timings
 2026-12-11 21:24:32,427 INFO rendered 29 shots, 55.8s
 2026-12-11 21:24:35,757 INFO video ready: 20261211_211957.mp4 (55.8s)
 2026-12-11 21:35:01,674 INFO YouTube: https://youtube.com/shorts/_m_Nd4pnIVY
+2026-12-12 11:27:25,647 INFO fetched 68 candidate stories
+2026-12-12 11:27:26,922 INFO story: GTA 6 Hazardous Materials Walkthrough and How to Get the Stamina Upgrade (GTA BOOM – Latest Articles, 5648 chars)
+2026-12-12 11:28:24,124 ERROR failed on 'GTA 6 Hazardous Materials Walkthrough and How to Get the Stamina Upgrade': Expecting ',' delimiter: line 187 column 6 (char 4563)
+Traceback (most recent call last):
+  File "/home/runner/work/gta6-autopilot/gta6-autopilot/autopilot/run.py", line 125, in main
+    out = make_one(s)
+          ^^^^^^^^^^^
+  File "/home/runner/work/gta6-autopilot/gta6-autopilot/autopilot/run.py", line 31, in make_one
+    data = write_script(story, TAGS, lib_subjects(), has_photo=photo is not None)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/gta6-autopilot/gta6-autopilot/autopilot/writer.py", line 101, in write_script
+    data = json.loads(re.search(r"\{.*\}", raw, re.S).group(0))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/json/__init__.py", line 346, in loads
+    return _default_decoder.decode(s)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/json/decoder.py", line 338, in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/json/decoder.py", line 354, in raw_decode
+    obj, end = self.scan_once(s, idx)
+               ^^^^^^^^^^^^^^^^^^^^^^
+json.decoder.JSONDecodeError: Expecting ',' delimiter: line 187 column 6 (char 4563)
+
