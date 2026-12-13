@@ -96,7 +96,7 @@
    "any"
   ],
   "ok": true,
-  "uses": 19,
+  "uses": 20,
   "graphic": false
  },
  {
@@ -1196,7 +1196,7 @@
    "any"
   ],
   "ok": true,
-  "uses": 19,
+  "uses": 20,
   "graphic": false
  },
  {
@@ -1312,7 +1312,7 @@
    "city_skyline"
   ],
   "ok": true,
-  "uses": 3,
+  "uses": 4,
   "graphic": false
  },
  {
@@ -1444,7 +1444,7 @@
    "robbery_action"
   ],
   "ok": true,
-  "uses": 2,
+  "uses": 3,
   "graphic": false
  },
  {
@@ -2323,7 +2323,7 @@
    "car_driving"
   ],
   "ok": true,
-  "uses": 2,
+  "uses": 3,
   "graphic": false
  },
  {
@@ -2416,7 +2416,7 @@
    "car_driving"
   ],
   "ok": true,
-  "uses": 2,
+  "uses": 3,
   "graphic": false
  },
  {
@@ -2522,7 +2522,7 @@
    "robbery_action"
   ],
   "ok": true,
-  "uses": 3,
+  "uses": 4,
   "graphic": false
  },
  {
@@ -2624,7 +2624,7 @@
    "car_driving"
   ],
   "ok": true,
-  "uses": 2,
+  "uses": 3,
   "graphic": false
  },
  {
@@ -2821,7 +2821,7 @@
    "city_skyline"
   ],
   "ok": true,
-  "uses": 3,
+  "uses": 4,
   "graphic": false
  },
  {
@@ -2901,7 +2901,7 @@
    "any"
   ],
   "ok": true,
-  "uses": 18,
+  "uses": 19,
   "graphic": false
  },
  {
@@ -2959,7 +2959,7 @@
    "car_driving"
   ],
   "ok": true,
-  "uses": 2,
+  "uses": 3,
   "graphic": false
  },
  {
@@ -3668,7 +3668,7 @@
    "any"
   ],
   "ok": true,
-  "uses": 19,
+  "uses": 20,
   "graphic": false
  },
  {
@@ -3969,7 +3969,7 @@
    "any"
   ],
   "ok": true,
-  "uses": 19,
+  "uses": 20,
   "graphic": true
  },
  {
@@ -4183,7 +4183,7 @@
    "robbery_action"
   ],
   "ok": true,
-  "uses": 2,
+  "uses": 3,
   "graphic": true
  },
  {
@@ -4252,7 +4252,7 @@
    "boat_water"
   ],
   "ok": true,
-  "uses": 3,
+  "uses": 4,
   "graphic": false
  },
  {
@@ -4341,7 +4341,7 @@
    "any"
   ],
   "ok": true,
-  "uses": 19,
+  "uses": 20,
   "graphic": false
  },
  {

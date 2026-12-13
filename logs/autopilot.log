@@ -1299,3 +1299,44 @@ json.decoder.JSONDecodeError: Expecting ',' delimiter: line 187 column 6 (char 4
 2026-12-13 03:17:12,316 INFO rendered 22 shots, 50.1s
 2026-12-13 03:17:15,363 INFO video ready: 20261213_031411.mp4 (50.1s)
 2026-12-13 03:27:28,220 INFO YouTube: https://youtube.com/shorts/h09_yOIHjoo
+2026-12-13 18:21:04,690 INFO fetched 64 candidate stories
+2026-12-13 18:21:05,532 INFO story: GTA 6 Mansion Thrax Walkthrough: How to Steal the Truffade Thrax (GTA BOOM – Latest Articles, 6000 chars)
+2026-12-13 18:22:47,257 INFO gemini gemini-flash-latest 503 – trying next
+2026-12-13 18:22:57,874 INFO used backup model gemini-flash-lite-latest
+2026-12-13 18:22:57,928 INFO script: How to Steal the Truffade Thrax in GTA 6 Mansion Thrax (16 lines, 138 words)
+2026-12-13 18:22:57,928 INFO visuals: clip, article, subject[Jason And Lucia], subject[Jason Duval], subject[Vice City], clip, list, subject[Jason And Lucia Motel], clip, stat, clip, clip, stat, clip, subject[Jason And Lucia Motel], subject[Jason And Lucia]
+2026-12-13 18:22:58,074 WARNING ElevenLabs error 401: {"detail":{"type":"payment_required","code":"payment_issue","message":"Your subscription has a failed or incomplete payment. Complete the latest invoice to continue usage.","status":"payment_issue","request_id":"1e0b1bdd5169c91e7cd320170b407cfd"}} – using free voice
+2026-12-13 18:23:35,557 INFO voice: Edge TTS (en-US-AndrewNeural)
+2026-12-13 18:23:50,050 WARNING visual subject failed (ffmpeg failed: [Parsed_crop_2 @ 0x797f00010880] Invalid too big or non positive size for width '1080' or height '1920'
+[Parsed_crop_2 @ 0x797f00010880] Failed to configure input pad on Parsed_crop_2
+[fc#0 @ 0x6234ed2bcec0] Error reinitializing filters!
+[fc#0 @ 0x6234ed2bcec0] Task finished with error code: -22 (Invalid argument)
+[fc#0 @ 0x6234ed2bcec0] Terminating thread with return code -22 (Invalid argument)
+[vost#0:0/libx264 @ 0x6234ed2d6500] [enc:libx264 @ 0x6234ed2d6840] Could not open encoder before EOF
+[vost#0:0/libx264 @ 0x6234ed2d6500] Task finished with error code: -22 (Invalid argument)
+[vost#0:0/libx264 @ 0x6234ed2d6500] Terminating thread with return code -22 (Invalid argument)
+[out#0/mp4 @ 0x6234ed2cbf80] Nothing was written into output file, because at least one of its streams received no packets.
+) – using gameplay
+2026-12-13 18:24:27,842 ERROR failed on 'GTA 6 Mansion Thrax Walkthrough: How to Steal the Truffade Thrax': ffmpeg failed: [mov,mp4,m4a,3gp,3g2,mj2 @ 0x6151a825ba40] moov atom not found
+[in#2 @ 0x6151a8242480] Error opening input: Invalid data found when processing input
+Error opening input file /home/runner/work/gta6-autopilot/gta6-autopilot/output/work/20261213_182105/shot_002.mp4.
+Error opening input files: Invalid data found when processing input
+
+Traceback (most recent call last):
+  File "/home/runner/work/gta6-autopilot/gta6-autopilot/autopilot/run.py", line 125, in main
+    out = make_one(s)
+          ^^^^^^^^^^^
+  File "/home/runner/work/gta6-autopilot/gta6-autopilot/autopilot/run.py", line 42, in make_one
+    render(data["lines"], words, voice_mp3, total, badge, out, work, article=article, photo=photo)
+  File "/home/runner/work/gta6-autopilot/gta6-autopilot/autopilot/render.py", line 505, in render
+    join_with_transitions(shots, line_starts, caps, video, total)
+  File "/home/runner/work/gta6-autopilot/gta6-autopilot/autopilot/render.py", line 261, in join_with_transitions
+    _run(cmd + ["-filter_complex", ";".join(fl), "-map", "[v]", "-c:v", "libx264", "-preset", "medium", "-crf", "19",
+  File "/home/runner/work/gta6-autopilot/gta6-autopilot/autopilot/render.py", line 27, in _run
+    raise RuntimeError(f"ffmpeg failed: {r.stderr[-1500:]}")
+RuntimeError: ffmpeg failed: [mov,mp4,m4a,3gp,3g2,mj2 @ 0x6151a825ba40] moov atom not found
+[in#2 @ 0x6151a8242480] Error opening input: Invalid data found when processing input
+Error opening input file /home/runner/work/gta6-autopilot/gta6-autopilot/output/work/20261213_182105/shot_002.mp4.
+Error opening input files: Invalid data found when processing input
+
+
