@@ -1290,3 +1290,12 @@ Traceback (most recent call last):
                ^^^^^^^^^^^^^^^^^^^^^^
 json.decoder.JSONDecodeError: Expecting ',' delimiter: line 187 column 6 (char 4563)
 
+2026-12-13 03:14:08,107 INFO fetched 50 candidate stories
+2026-12-13 03:14:11,240 INFO story: GTA 6 Check On Kyle Walkthrough for the Hazmat Suit and Focus Buff (GTA BOOM – Latest Articles, 5373 chars)
+2026-12-13 03:15:01,497 INFO script: GTA 6 Has a Secret Red Hulk Easter Egg Mission (14 lines, 167 words)
+2026-12-13 03:15:01,497 INFO visuals: clip, article, subject[Jason And Lucia], photo, subject[Ambrosia], list, ai, subject[Vice City], clip, subject[Jason And Lucia], stat, clip, clip, clip
+2026-12-13 03:15:01,766 WARNING ElevenLabs error 401: {"detail":{"type":"payment_required","code":"payment_issue","message":"Your subscription has a failed or incomplete payment. Complete the latest invoice to continue usage.","status":"payment_issue","request_id":"67501a037b54b62fc1bb1d9d2e67e580"}} – using free voice
+2026-12-13 03:15:15,737 INFO voice: Edge TTS (en-US-AndrewNeural)
+2026-12-13 03:17:12,316 INFO rendered 22 shots, 50.1s
+2026-12-13 03:17:15,363 INFO video ready: 20261213_031411.mp4 (50.1s)
+2026-12-13 03:27:28,220 INFO YouTube: https://youtube.com/shorts/h09_yOIHjoo
