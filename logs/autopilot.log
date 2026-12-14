@@ -1340,3 +1340,12 @@ Error opening input file /home/runner/work/gta6-autopilot/gta6-autopilot/output/
 Error opening input files: Invalid data found when processing input
 
 
+2026-12-14 08:13:07,500 INFO fetched 60 candidate stories
+2026-12-14 08:13:11,805 INFO story: GTA 6 Russo Bunker Easter Egg Part 1: Find Jose Bermudez and His Apartment (GTA BOOM – Latest Articles, 4376 chars)
+2026-12-14 08:15:28,108 INFO script: GTA 6 Players Discovered a Secret Presidential Bunker Mystery (15 lines, 157 words)
+2026-12-14 08:15:28,108 INFO visuals: clip, article, subject[Vice City], ai, photo, subject[Jason Duval], ai, clip, clip, stat, clip, list, clip, blocks, clip
+2026-12-14 08:15:28,349 WARNING ElevenLabs error 401: {"detail":{"type":"payment_required","code":"payment_issue","message":"Your subscription has a failed or incomplete payment. Complete the latest invoice to continue usage.","status":"payment_issue","request_id":"043a21b36fb8f185ac144246a56be79d"}} – using free voice
+2026-12-14 08:15:57,690 INFO voice: Edge TTS (en-US-AndrewNeural)
+2026-12-14 08:18:53,630 INFO rendered 27 shots, 54.0s
+2026-12-14 08:18:58,270 INFO video ready: 20261214_081311.mp4 (54.0s)
+2026-12-14 08:29:29,743 INFO YouTube: https://youtube.com/shorts/q_6hX4_smC4
