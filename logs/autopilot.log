@@ -1349,3 +1349,16 @@ Error opening input files: Invalid data found when processing input
 2026-12-14 08:18:53,630 INFO rendered 27 shots, 54.0s
 2026-12-14 08:18:58,270 INFO video ready: 20261214_081311.mp4 (54.0s)
 2026-12-14 08:29:29,743 INFO YouTube: https://youtube.com/shorts/q_6hX4_smC4
+2026-12-15 05:35:43,965 INFO fetched 70 candidate stories
+2026-12-15 05:35:45,558 INFO story: GTA VI Players May Have Discovered the Lost City of Atlantis (RockstarINTEL, 2626 chars)
+2026-12-15 05:35:51,620 INFO gemini gemini-flash-latest 503 – trying next
+2026-12-15 05:35:58,441 INFO used backup model gemini-flash-lite-latest
+2026-12-15 05:36:29,167 INFO gemini gemini-flash-latest 503 – trying next
+2026-12-15 05:36:41,389 INFO used backup model gemini-flash-lite-latest
+2026-12-15 05:36:41,456 INFO script: GTA 6 Players Found The Lost City Of Atlantis? (15 lines, 155 words)
+2026-12-15 05:36:41,456 INFO visuals: clip, article, subject[Vice City], clip, subject[Jason And Lucia], clip, subject[Leonida Keys], list, subject[Leonida Keys], clip, subject[Lucia Caminos], subject[Leonida Keys], clip, subject[Jason Duval], clip
+2026-12-15 05:36:41,568 WARNING ElevenLabs error 401: {"detail":{"type":"payment_required","code":"payment_issue","message":"Your subscription has a failed or incomplete payment. Complete the latest invoice to continue usage.","status":"payment_issue","request_id":"8d38f7a53cbb0c5d05a473e478d6447f"}} – using free voice
+2026-12-15 05:36:55,942 INFO voice: Edge TTS (en-US-AndrewNeural)
+2026-12-15 05:39:05,541 INFO rendered 22 shots, 51.7s
+2026-12-15 05:39:08,779 INFO video ready: 20261215_053545.mp4 (51.7s)
+2026-12-15 05:49:23,136 INFO YouTube: https://youtube.com/shorts/rGXWybJir_Q
