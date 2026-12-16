@@ -1362,3 +1362,12 @@ Error opening input files: Invalid data found when processing input
 2026-12-15 05:39:05,541 INFO rendered 22 shots, 51.7s
 2026-12-15 05:39:08,779 INFO video ready: 20261215_053545.mp4 (51.7s)
 2026-12-15 05:49:23,136 INFO YouTube: https://youtube.com/shorts/rGXWybJir_Q
+2026-12-16 01:30:22,620 INFO fetched 70 candidate stories
+2026-12-16 01:30:27,014 INFO story: GTA 6 Car Locations for Free Cars, Unique Vehicles and Randy’s Wish List (GTA BOOM – Latest Articles, 4974 chars)
+2026-12-16 01:32:31,976 INFO script: GTA 6 Hidden Free Car Locations Revealed (14 lines, 157 words)
+2026-12-16 01:32:31,976 INFO visuals: clip, article, blocks, subject[Vice City], ai, stat, clip, clip, list, photo, stat, clip, stat, clip
+2026-12-16 01:32:32,145 WARNING ElevenLabs error 401: {"detail":{"type":"payment_required","code":"payment_issue","message":"Your subscription has a failed or incomplete payment. Complete the latest invoice to continue usage.","status":"payment_issue","request_id":"5ef8cdc9dd323418f776e3b41fadce7a"}} – using free voice
+2026-12-16 01:32:50,327 INFO voice: Edge TTS (en-US-AndrewNeural)
+2026-12-16 01:35:06,559 INFO rendered 24 shots, 52.2s
+2026-12-16 01:35:09,925 INFO video ready: 20261216_013027.mp4 (52.2s)
+2026-12-16 01:45:31,314 INFO YouTube: https://youtube.com/shorts/eUDUEcLnuaU
