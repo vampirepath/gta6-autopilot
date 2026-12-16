@@ -1380,3 +1380,19 @@ Error opening input files: Invalid data found when processing input
 2026-12-16 12:57:28,940 INFO rendered 27 shots, 54.1s
 2026-12-16 12:57:32,661 INFO video ready: 20261216_125151.mp4 (54.1s)
 2026-12-16 13:07:47,233 INFO YouTube: https://youtube.com/shorts/8gFrqRVQvNk
+2026-12-16 21:39:36,968 INFO fetched 63 candidate stories
+2026-12-16 21:39:42,841 INFO story: GTA 6 Fighting Moves Guide: How to Suplex, Dropkick and Grapple (GTA BOOM – Latest Articles, 6000 chars)
+2026-12-16 21:39:45,060 INFO gemini gemini-flash-latest 503 – trying next
+2026-12-16 21:39:54,459 INFO used backup model gemini-flash-lite-latest
+2026-12-16 21:43:01,307 INFO gemini gemini-flash-latest 503 – trying next
+2026-12-16 21:43:08,433 INFO gemini gemini-flash-lite-latest 503 – trying next
+2026-12-16 21:43:14,590 INFO all models busy – waiting 60 s (round 1)
+2026-12-16 21:44:15,203 INFO gemini gemini-flash-latest 503 – trying next
+2026-12-16 21:44:30,742 INFO used backup model gemini-flash-lite-latest
+2026-12-16 21:44:30,827 INFO script: GTA 6's Hidden Wrestling Moves Nobody Is Talking About (15 lines, 138 words)
+2026-12-16 21:44:30,827 INFO visuals: subject[Jason And Lucia], subject[Vice City], article, clip, subject[Jason And Lucia], list, clip, clip, clip, subject[Jason And Lucia], subject[Lucia Caminos], subject[Jason And Lucia], clip, subject[Jason Lucia Lock And Load], subject[Vice City]
+2026-12-16 21:44:30,935 WARNING ElevenLabs error 401: {"detail":{"type":"payment_required","code":"payment_issue","message":"Your subscription has a failed or incomplete payment. Complete the latest invoice to continue usage.","status":"payment_issue","request_id":"21c0fdfe34ce3b36fba26ea0ae8e73d9"}} – using free voice
+2026-12-16 21:45:03,912 INFO voice: Edge TTS (en-US-AndrewNeural)
+2026-12-16 21:47:03,242 INFO rendered 20 shots, 42.8s
+2026-12-16 21:47:06,379 INFO video ready: 20261216_213942.mp4 (42.8s)
+2026-12-16 21:57:17,601 INFO YouTube: https://youtube.com/shorts/T_ZJmkZ0KMc
