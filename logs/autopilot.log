@@ -1424,3 +1424,14 @@ Traceback (most recent call last):
                ^^^^^^^^^^^^^^^^^^^^^^
 json.decoder.JSONDecodeError: Expecting property name enclosed in double quotes: line 63 column 4 (char 1322)
 
+2026-12-17 15:45:03,906 INFO fetched 66 candidate stories
+2026-12-17 15:45:05,180 INFO story: Where to Find the Unpacked Comshot 12 in GTA 6 Chapter 1 (GTA BOOM – Latest Articles, 1407 chars)
+2026-12-17 15:51:01,766 INFO gemini gemini-flash-latest 503 – trying next
+2026-12-17 15:51:20,668 INFO used backup model gemini-flash-lite-latest
+2026-12-17 15:51:20,756 INFO script: Secret GTA 6 Item Location Revealed for Chapter 1 (16 lines, 156 words)
+2026-12-17 15:51:20,756 INFO visuals: subject[Leonida Keys], article, subject[Vice City], clip, subject[Port Gellhorn], subject[Jason And Lucia], clip, subject[Leonida Keys], clip, list, subject[Lucia Caminos], clip, ai, subject[Jason Duval], clip, subject[Leonida Keys]
+2026-12-17 15:51:20,978 WARNING ElevenLabs error 401: {"detail":{"type":"payment_required","code":"payment_issue","message":"Your subscription has a failed or incomplete payment. Complete the latest invoice to continue usage.","status":"payment_issue","request_id":"3cf2a864cd1d6c12f5edaa8a1eb43f09"}} – using free voice
+2026-12-17 15:51:37,761 INFO voice: Edge TTS (en-US-AndrewNeural)
+2026-12-17 15:53:45,543 INFO rendered 21 shots, 42.7s
+2026-12-17 15:53:48,794 INFO video ready: 20261217_154505.mp4 (42.7s)
+2026-12-17 16:04:02,934 INFO YouTube: https://youtube.com/shorts/ZVVJtiWPCqQ
