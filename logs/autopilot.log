@@ -1435,3 +1435,14 @@ json.decoder.JSONDecodeError: Expecting property name enclosed in double quotes:
 2026-12-17 15:53:45,543 INFO rendered 21 shots, 42.7s
 2026-12-17 15:53:48,794 INFO video ready: 20261217_154505.mp4 (42.7s)
 2026-12-17 16:04:02,934 INFO YouTube: https://youtube.com/shorts/ZVVJtiWPCqQ
+2026-12-17 20:29:32,314 INFO fetched 62 candidate stories
+2026-12-17 20:29:35,738 INFO story: Where to Find the Buckingham Jubilee for Randy’s Wish List in GTA 6 (GTA BOOM – Latest Articles, 1255 chars)
+2026-12-17 20:31:32,995 INFO gemini gemini-flash-latest 503 – trying next
+2026-12-17 20:31:50,248 INFO used backup model gemini-flash-lite-latest
+2026-12-17 20:31:50,359 INFO script: Where to Find the Buckingham Jubilee in GTA 6 (13 lines, 158 words)
+2026-12-17 20:31:50,359 INFO visuals: subject[Leonida Keys], subject[Vice City], clip, subject[Jason And Lucia], clip, subject[Leonida Keys], clip, stat, subject[Lucia Caminos], clip, map, stat, compare
+2026-12-17 20:31:50,488 WARNING ElevenLabs error 401: {"detail":{"type":"payment_required","code":"payment_issue","message":"Your subscription has a failed or incomplete payment. Complete the latest invoice to continue usage.","status":"payment_issue","request_id":"ad5f9cf2212d068ff4a61fa9d56fe72e"}} – using free voice
+2026-12-17 20:31:56,796 INFO voice: Edge TTS (en-US-AndrewNeural)
+2026-12-17 20:33:39,821 INFO rendered 25 shots, 50.7s
+2026-12-17 20:33:42,985 INFO video ready: 20261217_202935.mp4 (50.7s)
+2026-12-17 20:44:07,366 INFO YouTube: https://youtube.com/shorts/4zmP6pKa5CI
