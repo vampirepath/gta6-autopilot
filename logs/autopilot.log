@@ -1446,3 +1446,16 @@ json.decoder.JSONDecodeError: Expecting property name enclosed in double quotes:
 2026-12-17 20:33:39,821 INFO rendered 25 shots, 50.7s
 2026-12-17 20:33:42,985 INFO video ready: 20261217_202935.mp4 (50.7s)
 2026-12-17 20:44:07,366 INFO YouTube: https://youtube.com/shorts/4zmP6pKa5CI
+2026-12-18 05:01:15,025 INFO fetched 60 candidate stories
+2026-12-18 05:01:18,555 INFO story: Where to Find the Pegassi Toros for Randy’s Wish List in GTA 6 (GTA BOOM – Latest Articles, 1500 chars)
+2026-12-18 05:01:29,782 INFO gemini gemini-flash-latest 503 – trying next
+2026-12-18 05:01:36,715 INFO used backup model gemini-flash-lite-latest
+2026-12-18 05:01:39,582 INFO gemini gemini-flash-latest 503 – trying next
+2026-12-18 05:01:50,713 INFO used backup model gemini-flash-lite-latest
+2026-12-18 05:01:50,774 INFO script: How to Find the Pegassi Toros for Randy in GTA 6 (15 lines, 170 words)
+2026-12-18 05:01:50,774 INFO visuals: clip, article, subject[Vice City], subject[Vice City], clip, subject[Jason And Lucia], clip, subject[Leonida Keys], clip, subject[Lucia Caminos], subject[Leonida Keys], clip, stat, stat, clip
+2026-12-18 05:01:50,911 WARNING ElevenLabs error 401: {"detail":{"type":"payment_required","code":"payment_issue","message":"Your subscription has a failed or incomplete payment. Complete the latest invoice to continue usage.","status":"payment_issue","request_id":"3e28b24b9e147748b5c37c851011b579"}} – using free voice
+2026-12-18 05:02:23,410 INFO voice: Edge TTS (en-US-AndrewNeural)
+2026-12-18 05:04:25,734 INFO rendered 23 shots, 50.5s
+2026-12-18 05:04:28,933 INFO video ready: 20261218_050118.mp4 (50.5s)
+2026-12-18 05:14:44,918 INFO YouTube: https://youtube.com/shorts/i32zIsIMSq0
