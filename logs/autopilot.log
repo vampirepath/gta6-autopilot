@@ -1459,3 +1459,14 @@ json.decoder.JSONDecodeError: Expecting property name enclosed in double quotes:
 2026-12-18 05:04:25,734 INFO rendered 23 shots, 50.5s
 2026-12-18 05:04:28,933 INFO video ready: 20261218_050118.mp4 (50.5s)
 2026-12-18 05:14:44,918 INFO YouTube: https://youtube.com/shorts/i32zIsIMSq0
+2026-12-18 11:07:11,488 INFO fetched 62 candidate stories
+2026-12-18 11:07:18,223 INFO story: Where to Find DWNPLY’s Schutzen in GTA 6 After Headliners (GTA BOOM – Latest Articles, 1356 chars)
+2026-12-18 11:16:12,867 INFO gemini gemini-flash-lite-latest 503 – trying next
+2026-12-18 11:16:19,003 INFO all models busy – waiting 60 s (round 1)
+2026-12-18 11:18:33,532 INFO script: Secret Pink Supercar Location Found in GTA 6! (15 lines, 155 words)
+2026-12-18 11:18:33,533 INFO visuals: clip, subject[Real Dimez], subject[Lucia Caminos], article, ai, clip, quote, ai, clip, list, clip, stat, clip, compare, clip
+2026-12-18 11:18:33,703 WARNING ElevenLabs error 401: {"detail":{"type":"payment_required","code":"payment_issue","message":"Your subscription has a failed or incomplete payment. Complete the latest invoice to continue usage.","status":"payment_issue","request_id":"3792d2e657e0d8ae45da408470d7d085"}} – using free voice
+2026-12-18 11:18:42,657 INFO voice: Edge TTS (en-US-AndrewNeural)
+2026-12-18 11:21:12,019 INFO rendered 22 shots, 49.2s
+2026-12-18 11:21:15,578 INFO video ready: 20261218_110718.mp4 (49.2s)
+2026-12-18 11:31:27,987 INFO YouTube: https://youtube.com/shorts/UbMgozQ9K0Q
