@@ -1470,3 +1470,27 @@ json.decoder.JSONDecodeError: Expecting property name enclosed in double quotes:
 2026-12-18 11:21:12,019 INFO rendered 22 shots, 49.2s
 2026-12-18 11:21:15,578 INFO video ready: 20261218_110718.mp4 (49.2s)
 2026-12-18 11:31:27,987 INFO YouTube: https://youtube.com/shorts/UbMgozQ9K0Q
+2026-12-18 16:45:12,761 INFO fetched 62 candidate stories
+2026-12-18 16:45:18,409 INFO story: GTA 6: Where to Find the Gallivanter Baller ST-D for Randy’s Wish List (GTA BOOM – Latest Articles, 1289 chars)
+2026-12-18 16:49:33,962 ERROR failed on 'GTA 6: Where to Find the Gallivanter Baller ST-D for Randy’s Wish List': Expecting ',' delimiter: line 134 column 8 (char 3288)
+Traceback (most recent call last):
+  File "/home/runner/work/gta6-autopilot/gta6-autopilot/autopilot/run.py", line 125, in main
+    out = make_one(s)
+          ^^^^^^^^^^^
+  File "/home/runner/work/gta6-autopilot/gta6-autopilot/autopilot/run.py", line 31, in make_one
+    data = write_script(story, TAGS, lib_subjects(), has_photo=photo is not None)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/gta6-autopilot/gta6-autopilot/autopilot/writer.py", line 101, in write_script
+    data = json.loads(re.search(r"\{.*\}", raw, re.S).group(0))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/json/__init__.py", line 346, in loads
+    return _default_decoder.decode(s)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/json/decoder.py", line 338, in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/json/decoder.py", line 354, in raw_decode
+    obj, end = self.scan_once(s, idx)
+               ^^^^^^^^^^^^^^^^^^^^^^
+json.decoder.JSONDecodeError: Expecting ',' delimiter: line 134 column 8 (char 3288)
+
