@@ -1554,3 +1554,48 @@ json.decoder.JSONDecodeError: Expecting ',' delimiter: line 41 column 6 (char 97
 2026-12-19 11:55:48,384 WARNING telegram sendVideo failed: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
 2026-12-19 11:55:48,385 WARNING telegram sendVideo failed: {}
 2026-12-19 11:55:50,617 INFO YouTube: https://youtube.com/shorts/3w29SkRWD08
+2026-12-19 16:55:02,526 INFO fetched 57 candidate stories
+2026-12-19 16:55:03,695 INFO story: Where to Find Donnie’s Knife and Cap After Swamped in GTA 6 (GTA BOOM – Latest Articles, 1909 chars)
+2026-12-19 16:58:40,696 INFO script: How to Find GTA 6's Secret Legendary Knife and Cap (15 lines, 153 words)
+2026-12-19 16:58:40,696 INFO visuals: clip, article, list, subject[Grassrivers], subject[Leonida Map Poster], photo, blocks, clip, stat, clip, clip, clip, clip, compare, subject[Jason And Lucia]
+2026-12-19 16:58:40,822 WARNING ElevenLabs error 401: {"detail":{"type":"payment_required","code":"payment_issue","message":"Your subscription has a failed or incomplete payment. Complete the latest invoice to continue usage.","status":"payment_issue","request_id":"8b636daa7f05d904b55e2dcab37f2d2c"}} – using free voice
+2026-12-19 16:58:49,417 INFO voice: Edge TTS (en-US-AndrewNeural)
+2026-12-19 17:00:06,171 WARNING visual subject failed (ffmpeg failed: [Parsed_crop_2 @ 0x7f5b4c010a80] Invalid too big or non positive size for width '1080' or height '1920'
+[Parsed_crop_2 @ 0x7f5b4c010a80] Failed to configure input pad on Parsed_crop_2
+[fc#0 @ 0x5626b1f48ec0] Error reinitializing filters!
+[fc#0 @ 0x5626b1f48ec0] Task finished with error code: -22 (Invalid argument)
+[fc#0 @ 0x5626b1f48ec0] Terminating thread with return code -22 (Invalid argument)
+[vost#0:0/libx264 @ 0x5626b1f62500] [enc:libx264 @ 0x5626b1f62900] Could not open encoder before EOF
+[vost#0:0/libx264 @ 0x5626b1f62500] Task finished with error code: -22 (Invalid argument)
+[vost#0:0/libx264 @ 0x5626b1f62500] Terminating thread with return code -22 (Invalid argument)
+[out#0/mp4 @ 0x5626b1f57f80] Nothing was written into output file, because at least one of its streams received no packets.
+) – using gameplay
+2026-12-19 17:00:09,973 WARNING mascot overlay failed: ffmpeg failed: [mov,mp4,m4a,3gp,3g2,mj2 @ 0x5605804b2380] moov atom not found
+[in#0 @ 0x5605804b2240] Error opening input: Invalid data found when processing input
+Error opening input file /home/runner/work/gta6-autopilot/gta6-autopilot/output/work/20261219_165503/shot_020.mp4.
+Error opening input files: Invalid data found when processing input
+
+2026-12-19 17:00:14,778 ERROR failed on 'Where to Find Donnie’s Knife and Cap After Swamped in GTA 6': ffmpeg failed: [mov,mp4,m4a,3gp,3g2,mj2 @ 0x56417bd4bf40] moov atom not found
+[in#20 @ 0x56417c6e0880] Error opening input: Invalid data found when processing input
+Error opening input file /home/runner/work/gta6-autopilot/gta6-autopilot/output/work/20261219_165503/shot_020.mp4.
+Error opening input files: Invalid data found when processing input
+
+Traceback (most recent call last):
+  File "/home/runner/work/gta6-autopilot/gta6-autopilot/autopilot/run.py", line 125, in main
+    out = make_one(s)
+          ^^^^^^^^^^^
+  File "/home/runner/work/gta6-autopilot/gta6-autopilot/autopilot/run.py", line 42, in make_one
+    render(data["lines"], words, voice_mp3, total, badge, out, work, article=article, photo=photo)
+  File "/home/runner/work/gta6-autopilot/gta6-autopilot/autopilot/render.py", line 505, in render
+    join_with_transitions(shots, line_starts, caps, video, total)
+  File "/home/runner/work/gta6-autopilot/gta6-autopilot/autopilot/render.py", line 261, in join_with_transitions
+    _run(cmd + ["-filter_complex", ";".join(fl), "-map", "[v]", "-c:v", "libx264", "-preset", "medium", "-crf", "19",
+  File "/home/runner/work/gta6-autopilot/gta6-autopilot/autopilot/render.py", line 27, in _run
+    raise RuntimeError(f"ffmpeg failed: {r.stderr[-1500:]}")
+RuntimeError: ffmpeg failed: [mov,mp4,m4a,3gp,3g2,mj2 @ 0x56417bd4bf40] moov atom not found
+[in#20 @ 0x56417c6e0880] Error opening input: Invalid data found when processing input
+Error opening input file /home/runner/work/gta6-autopilot/gta6-autopilot/output/work/20261219_165503/shot_020.mp4.
+Error opening input files: Invalid data found when processing input
+
+
+2026-12-19 17:00:15,192 WARNING telegram failed: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
