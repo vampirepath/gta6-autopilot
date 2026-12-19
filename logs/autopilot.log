@@ -1542,3 +1542,15 @@ Traceback (most recent call last):
                ^^^^^^^^^^^^^^^^^^^^^^
 json.decoder.JSONDecodeError: Expecting ',' delimiter: line 41 column 6 (char 978)
 
+2026-12-19 11:51:05,262 INFO fetched 58 candidate stories
+2026-12-19 11:51:05,875 INFO story: Where to Find Dante’s Vitello on Starfish Island in GTA 6 (GTA BOOM – Latest Articles, 2952 chars)
+2026-12-19 11:53:24,906 INFO script: How to Find Dante's Secret Supercar in GTA 6 (15 lines, 163 words)
+2026-12-19 11:53:24,906 INFO visuals: clip, article, subject[Vice City], photo, ai, clip, list, clip, stat, ai, clip, person, clip, subject[Cover Art], clip
+2026-12-19 11:53:25,242 WARNING ElevenLabs error 401: {"detail":{"type":"payment_required","code":"payment_issue","message":"Your subscription has a failed or incomplete payment. Complete the latest invoice to continue usage.","status":"payment_issue","request_id":"2483edbced3380c54f07db436b0bbaa4"}} – using free voice
+2026-12-19 11:53:46,845 INFO voice: Edge TTS (en-US-AndrewNeural)
+2026-12-19 11:55:32,303 INFO rendered 23 shots, 53.4s
+2026-12-19 11:55:35,349 INFO video ready: 20261219_115105.mp4 (53.4s)
+2026-12-19 11:55:35,896 WARNING telegram getUpdates failed: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+2026-12-19 11:55:48,384 WARNING telegram sendVideo failed: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+2026-12-19 11:55:48,385 WARNING telegram sendVideo failed: {}
+2026-12-19 11:55:50,617 INFO YouTube: https://youtube.com/shorts/3w29SkRWD08
