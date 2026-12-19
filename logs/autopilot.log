@@ -1599,3 +1599,12 @@ Error opening input files: Invalid data found when processing input
 
 
 2026-12-19 17:00:15,192 WARNING telegram failed: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+2026-12-19 20:12:24,694 INFO fetched 57 candidate stories
+2026-12-19 20:12:27,401 INFO story: GTA 6 Soldier’s Combat Knife Location in the Rusted Tank on Bobcat Key (GTA BOOM – Latest Articles, 1753 chars)
+2026-12-19 20:14:52,631 INFO script: Secret Soldier's Combat Knife Location in GTA 6 (16 lines, 157 words)
+2026-12-19 20:14:52,631 INFO visuals: clip, article, subject[Leonida Map Poster], subject[Leonida Keys], ai, clip, clip, subject[Cal Hampton], quote, clip, ai, blocks, clip, list, clip, subject[Jason Duval]
+2026-12-19 20:14:52,814 WARNING ElevenLabs error 401: {"detail":{"type":"payment_required","code":"payment_issue","message":"Your subscription has a failed or incomplete payment. Complete the latest invoice to continue usage.","status":"payment_issue","request_id":"aff7edbd24a9b6459ffff7bec983b6d8"}} – using free voice
+2026-12-19 20:15:09,470 INFO voice: Edge TTS (en-US-AndrewNeural)
+2026-12-19 20:17:12,062 INFO rendered 24 shots, 46.8s
+2026-12-19 20:17:14,885 INFO video ready: 20261219_201227.mp4 (46.8s)
+2026-12-19 20:27:31,143 INFO YouTube: https://youtube.com/shorts/ZvFZ-tM8LlQ
