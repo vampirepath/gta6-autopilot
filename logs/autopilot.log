@@ -1630,3 +1630,13 @@ Error opening input files: Invalid data found when processing input
 2026-12-20 15:19:03,944 INFO rendered 22 shots, 54.6s
 2026-12-20 15:19:07,874 INFO video ready: 20261220_151229.mp4 (54.6s)
 2026-12-20 15:29:20,761 INFO YouTube: https://youtube.com/shorts/oTaYNQUthgw
+2026-12-20 19:32:42,651 INFO fetched 57 candidate stories
+2026-12-20 19:32:43,856 INFO story: Official GTA VI Collectible Figures Are Coming From Sideshow and Rockstar (RockstarINTEL, 2543 chars)
+2026-12-20 19:34:23,387 INFO article photo rejected: {'game': True, 'real_person': False, 'text_heavy': True}
+2026-12-20 19:35:15,246 INFO script: Official GTA 6 Collectible Figures Just Got Announced (15 lines, 160 words)
+2026-12-20 19:35:15,246 INFO visuals: subject[Cover Art Poster], person, clip, ai, stat, subject[Jason And Lucia], list, article, ai, person, clip, quote, clip, stat, subject[Lucia Caminos]
+2026-12-20 19:35:15,358 WARNING ElevenLabs error 401: {"detail":{"type":"payment_required","code":"payment_issue","message":"Your subscription has a failed or incomplete payment. Complete the latest invoice to continue usage.","status":"payment_issue","request_id":"10287a8229c088cc2efc81a068086d41"}} – using free voice
+2026-12-20 19:35:56,829 INFO voice: Edge TTS (en-US-AndrewNeural)
+2026-12-20 19:38:55,028 INFO rendered 26 shots, 56.6s
+2026-12-20 19:38:59,326 INFO video ready: 20261220_193243.mp4 (56.6s)
+2026-12-20 19:49:10,322 INFO YouTube: https://youtube.com/shorts/cHxvncxt4WM
