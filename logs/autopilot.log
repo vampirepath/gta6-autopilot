@@ -1621,3 +1621,12 @@ Error opening input files: Invalid data found when processing input
 2026-12-20 08:45:11,126 INFO rendered 23 shots, 47.3s
 2026-12-20 08:45:13,718 INFO video ready: 20261220_084230.mp4 (47.3s)
 2026-12-20 08:55:24,896 INFO YouTube: https://youtube.com/shorts/W_Sght-FLmQ
+2026-12-20 15:12:28,430 INFO fetched 57 candidate stories
+2026-12-20 15:12:29,302 INFO story: Official GTA 6 Merch Keeps On Selling Out While PC and Online Stay Silent (GTA BOOM – Latest Articles, 6000 chars)
+2026-12-20 15:16:12,516 INFO script: GTA 6 Merch Keeps Selling Out While PC Stays Silent (15 lines, 155 words)
+2026-12-20 15:16:12,516 INFO visuals: subject[Jason And Lucia], article, stat, blocks, clip, map, ai, stat, person, subject[Lucia Caminos], quote, subject[Vice City], clip, compare, subject[Cover Art]
+2026-12-20 15:16:12,794 WARNING ElevenLabs error 401: {"detail":{"type":"payment_required","code":"payment_issue","message":"Your subscription has a failed or incomplete payment. Complete the latest invoice to continue usage.","status":"payment_issue","request_id":"d10d5707a6b6381de77c8122449d36c5"}} – using free voice
+2026-12-20 15:16:20,431 INFO voice: Edge TTS (en-US-AndrewNeural)
+2026-12-20 15:19:03,944 INFO rendered 22 shots, 54.6s
+2026-12-20 15:19:07,874 INFO video ready: 20261220_151229.mp4 (54.6s)
+2026-12-20 15:29:20,761 INFO YouTube: https://youtube.com/shorts/oTaYNQUthgw
