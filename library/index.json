@@ -130,7 +130,7 @@
    "interior_home"
   ],
   "ok": true,
-  "uses": 1,
+  "uses": 2,
   "graphic": false
  },
  {
@@ -164,7 +164,7 @@
    "lucia"
   ],
   "ok": true,
-  "uses": 1,
+  "uses": 2,
   "graphic": false
  },
  {
@@ -256,7 +256,7 @@
    "any"
   ],
   "ok": true,
-  "uses": 25,
+  "uses": 26,
   "graphic": false
  },
  {
@@ -1152,7 +1152,7 @@
    "swamp_wildlife"
   ],
   "ok": true,
-  "uses": 2,
+  "uses": 3,
   "graphic": false
  },
  {
@@ -1174,7 +1174,7 @@
    "swamp_wildlife"
   ],
   "ok": true,
-  "uses": 2,
+  "uses": 3,
   "graphic": false
  },
  {
@@ -1185,7 +1185,7 @@
    "swamp_wildlife"
   ],
   "ok": true,
-  "uses": 3,
+  "uses": 4,
   "graphic": false
  },
  {
@@ -1196,7 +1196,7 @@
    "any"
   ],
   "ok": true,
-  "uses": 26,
+  "uses": 27,
   "graphic": false
  },
  {
@@ -1677,7 +1677,7 @@
    "any"
   ],
   "ok": true,
-  "uses": 25,
+  "uses": 26,
   "graphic": false
  },
  {
@@ -1688,7 +1688,7 @@
    "sunset"
   ],
   "ok": true,
-  "uses": 3,
+  "uses": 4,
   "graphic": false
  },
  {
@@ -1996,7 +1996,7 @@
    "city_skyline"
   ],
   "ok": true,
-  "uses": 4,
+  "uses": 5,
   "graphic": false
  },
  {
@@ -2229,7 +2229,7 @@
    "robbery_action"
   ],
   "ok": true,
-  "uses": 4,
+  "uses": 5,
   "graphic": false
  },
  {
@@ -2522,7 +2522,7 @@
    "robbery_action"
   ],
   "ok": true,
-  "uses": 4,
+  "uses": 5,
   "graphic": false
  },
  {
@@ -2751,7 +2751,7 @@
    "any"
   ],
   "ok": true,
-  "uses": 24,
+  "uses": 25,
   "graphic": false
  },
  {
@@ -3066,7 +3066,7 @@
    "police_chase"
   ],
   "ok": true,
-  "uses": 4,
+  "uses": 5,
   "graphic": false
  },
  {
@@ -3691,7 +3691,7 @@
    "interior_home"
   ],
   "ok": true,
-  "uses": 1,
+  "uses": 2,
   "graphic": false
  },
  {
@@ -3761,7 +3761,7 @@
    "any"
   ],
   "ok": true,
-  "uses": 25,
+  "uses": 26,
   "graphic": false
  },
  {
@@ -3865,7 +3865,7 @@
    "interior_home"
   ],
   "ok": true,
-  "uses": 1,
+  "uses": 2,
   "graphic": false
  },
  {
@@ -4341,7 +4341,7 @@
    "any"
   ],
   "ok": true,
-  "uses": 25,
+  "uses": 26,
   "graphic": false
  },
  {
