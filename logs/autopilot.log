@@ -1654,3 +1654,19 @@ Error opening input files: Invalid data found when processing input
 2026-12-21 08:47:06,005 INFO rendered 24 shots, 46.4s
 2026-12-21 08:47:08,648 INFO video ready: 20261221_084433.mp4 (46.4s)
 2026-12-21 08:57:21,118 INFO YouTube: https://youtube.com/shorts/VAfuofeifog
+2026-12-21 18:52:02,514 INFO fetched 56 candidate stories
+2026-12-21 18:52:03,094 INFO story: Where to Find the Double Cross Vatra SMG and the $12,800 Yacht Stash in GTA 6 (GTA BOOM – Latest Articles, 1855 chars)
+2026-12-21 18:52:05,417 INFO gemini gemini-flash-latest 503 – trying next
+2026-12-21 18:52:12,587 INFO used backup model gemini-flash-lite-latest
+2026-12-21 18:52:34,169 INFO gemini gemini-flash-latest 503 – trying next
+2026-12-21 18:52:42,938 INFO gemini gemini-flash-lite-latest 503 – trying next
+2026-12-21 18:52:49,123 INFO all models busy – waiting 60 s (round 1)
+2026-12-21 18:53:50,601 INFO gemini gemini-flash-latest 503 – trying next
+2026-12-21 18:54:01,659 INFO used backup model gemini-flash-lite-latest
+2026-12-21 18:54:01,710 INFO script: Find This Secret $12,800 Yacht Stash in GTA 6 (15 lines, 166 words)
+2026-12-21 18:54:01,710 INFO visuals: clip, subject[Vice City], clip, subject[Jason And Lucia], clip, subject[Leonida Keys], clip, subject[Lucia Caminos], list, clip, subject[Jason Duval], stat, clip, stat, subject[Port Gellhorn]
+2026-12-21 18:54:01,911 WARNING ElevenLabs error 401: {"detail":{"type":"payment_required","code":"payment_issue","message":"Your subscription has a failed or incomplete payment. Complete the latest invoice to continue usage.","status":"payment_issue","request_id":"6ff6ad8b7fc8d78b20e573acbd7b2f92"}} – using free voice
+2026-12-21 18:54:38,606 INFO voice: Edge TTS (en-US-AndrewNeural)
+2026-12-21 18:56:10,379 INFO rendered 22 shots, 44.2s
+2026-12-21 18:56:13,012 INFO video ready: 20261221_185203.mp4 (44.2s)
+2026-12-21 19:06:30,652 INFO YouTube: https://youtube.com/shorts/8vmWkj-rG_s
