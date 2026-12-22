@@ -74,7 +74,7 @@
    "interior_home"
   ],
   "ok": true,
-  "uses": 1,
+  "uses": 2,
   "graphic": false
  },
  {
@@ -256,7 +256,7 @@
    "any"
   ],
   "ok": true,
-  "uses": 26,
+  "uses": 27,
   "graphic": false
  },
  {
@@ -325,7 +325,7 @@
    "interior_home"
   ],
   "ok": true,
-  "uses": 1,
+  "uses": 2,
   "graphic": false
  },
  {
@@ -531,7 +531,7 @@
    "any"
   ],
   "ok": true,
-  "uses": 26,
+  "uses": 27,
   "graphic": false
  },
  {
@@ -793,7 +793,7 @@
    "interior_home"
   ],
   "ok": true,
-  "uses": 1,
+  "uses": 2,
   "graphic": false
  },
  {
@@ -1037,7 +1037,7 @@
    "interior_home"
   ],
   "ok": true,
-  "uses": 1,
+  "uses": 2,
   "graphic": false
  },
  {
@@ -1118,7 +1118,7 @@
    "any"
   ],
   "ok": true,
-  "uses": 26,
+  "uses": 27,
   "graphic": false
  },
  {
@@ -1608,7 +1608,7 @@
    "jason"
   ],
   "ok": true,
-  "uses": 1,
+  "uses": 2,
   "graphic": false
  },
  {
@@ -1772,7 +1772,7 @@
    "city_skyline"
   ],
   "ok": true,
-  "uses": 4,
+  "uses": 5,
   "graphic": false
  },
  {
@@ -1840,7 +1840,7 @@
    "interior_home"
   ],
   "ok": true,
-  "uses": 1,
+  "uses": 2,
   "graphic": false
  },
  {
@@ -2901,7 +2901,7 @@
    "any"
   ],
   "ok": true,
-  "uses": 26,
+  "uses": 27,
   "graphic": false
  },
  {
@@ -2947,7 +2947,7 @@
    "any"
   ],
   "ok": true,
-  "uses": 26,
+  "uses": 27,
   "graphic": false
  },
  {
@@ -3278,7 +3278,7 @@
    "any"
   ],
   "ok": true,
-  "uses": 26,
+  "uses": 27,
   "graphic": false
  },
  {
@@ -3900,7 +3900,7 @@
    "interior_home"
   ],
   "ok": true,
-  "uses": 1,
+  "uses": 2,
   "graphic": true
  },
  {
@@ -3969,7 +3969,7 @@
    "any"
   ],
   "ok": true,
-  "uses": 26,
+  "uses": 27,
   "graphic": true
  },
  {
@@ -4205,7 +4205,7 @@
    "any"
   ],
   "ok": true,
-  "uses": 26,
+  "uses": 27,
   "graphic": false
  },
  {

@@ -1711,3 +1711,16 @@ Error opening input file /home/runner/work/gta6-autopilot/gta6-autopilot/output/
 Error opening input files: Invalid data found when processing input
 
 
+2026-12-22 15:45:48,409 INFO fetched 58 candidate stories
+2026-12-22 15:45:49,177 INFO story: Where to Find the Stoner K17 MCD and the Big Day Motel Safe Code in GTA 6 (GTA BOOM – Latest Articles, 3496 chars)
+2026-12-22 15:45:51,510 INFO gemini gemini-flash-latest 503 – trying next
+2026-12-22 15:45:58,750 INFO used backup model gemini-flash-lite-latest
+2026-12-22 15:46:05,380 INFO gemini gemini-flash-latest 503 – trying next
+2026-12-22 15:46:16,202 INFO used backup model gemini-flash-lite-latest
+2026-12-22 15:46:16,250 INFO script: How to Find the Secret Stoner K17 Pistol in GTA 6 (15 lines, 159 words)
+2026-12-22 15:46:16,250 INFO visuals: subject[Ambrosia], article, subject[Ambrosia], subject[Vice City], clip, subject[Jason And Lucia], subject[Jason Duval], clip, stat, subject[Leonida Keys], clip, stat, stat, clip, clip
+2026-12-22 15:46:16,450 WARNING ElevenLabs error 401: {"detail":{"type":"payment_required","code":"payment_issue","message":"Your subscription has a failed or incomplete payment. Complete the latest invoice to continue usage.","status":"payment_issue","request_id":"d88ad1377ba6c1b73cf308107d78255d"}} – using free voice
+2026-12-22 15:46:37,721 INFO voice: Edge TTS (en-US-AndrewNeural)
+2026-12-22 15:48:12,153 INFO rendered 21 shots, 44.3s
+2026-12-22 15:48:14,740 INFO video ready: 20261222_154549.mp4 (44.3s)
+2026-12-22 15:58:27,703 INFO YouTube: https://youtube.com/shorts/36notggfaDo
