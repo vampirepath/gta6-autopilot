@@ -96,7 +96,7 @@
    "any"
   ],
   "ok": true,
-  "uses": 26,
+  "uses": 27,
   "graphic": false
  },
  {
@@ -509,7 +509,7 @@
    "any"
   ],
   "ok": true,
-  "uses": 26,
+  "uses": 27,
   "graphic": false
  },
  {
@@ -840,7 +840,7 @@
    "any"
   ],
   "ok": true,
-  "uses": 26,
+  "uses": 27,
   "graphic": false
  },
  {
@@ -1265,7 +1265,7 @@
    "car_driving"
   ],
   "ok": true,
-  "uses": 2,
+  "uses": 3,
   "graphic": false
  },
  {
@@ -1299,7 +1299,7 @@
    "car_driving"
   ],
   "ok": true,
-  "uses": 2,
+  "uses": 3,
   "graphic": false
  },
  {
@@ -1385,7 +1385,7 @@
    "any"
   ],
   "ok": true,
-  "uses": 25,
+  "uses": 26,
   "graphic": false
  },
  {
@@ -1852,7 +1852,7 @@
    "robbery_action"
   ],
   "ok": true,
-  "uses": 2,
+  "uses": 3,
   "graphic": false
  },
  {
@@ -2265,7 +2265,7 @@
    "car_driving"
   ],
   "ok": true,
-  "uses": 4,
+  "uses": 5,
   "graphic": false
  },
  {
@@ -2289,7 +2289,7 @@
    "robbery_action"
   ],
   "ok": true,
-  "uses": 4,
+  "uses": 5,
   "graphic": false
  },
  {
@@ -2534,7 +2534,7 @@
    "car_driving"
   ],
   "ok": true,
-  "uses": 4,
+  "uses": 5,
   "graphic": false
  },
  {
@@ -2995,7 +2995,7 @@
    "city_skyline"
   ],
   "ok": true,
-  "uses": 4,
+  "uses": 5,
   "graphic": false
  },
  {
@@ -3029,7 +3029,7 @@
    "any"
   ],
   "ok": true,
-  "uses": 26,
+  "uses": 27,
   "graphic": false
  },
  {
@@ -3091,7 +3091,7 @@
    "aerial_view"
   ],
   "ok": true,
-  "uses": 3,
+  "uses": 4,
   "graphic": false
  },
  {
@@ -3115,7 +3115,7 @@
    "aerial_view"
   ],
   "ok": true,
-  "uses": 3,
+  "uses": 4,
   "graphic": false
  },
  {
@@ -3668,7 +3668,7 @@
    "any"
   ],
   "ok": true,
-  "uses": 26,
+  "uses": 27,
   "graphic": false
  },
  {
@@ -3680,7 +3680,7 @@
    "any"
   ],
   "ok": true,
-  "uses": 26,
+  "uses": 27,
   "graphic": false
  },
  {
@@ -3703,7 +3703,7 @@
    "any"
   ],
   "ok": true,
-  "uses": 26,
+  "uses": 27,
   "graphic": false
  },
  {
@@ -3842,7 +3842,7 @@
    "robbery_action"
   ],
   "ok": true,
-  "uses": 2,
+  "uses": 3,
   "graphic": true
  },
  {
@@ -4205,7 +4205,7 @@
    "any"
   ],
   "ok": true,
-  "uses": 25,
+  "uses": 26,
   "graphic": false
  },
  {
@@ -4341,7 +4341,7 @@
    "any"
   ],
   "ok": true,
-  "uses": 26,
+  "uses": 27,
   "graphic": false
  },
  {
