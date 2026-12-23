@@ -1746,3 +1746,20 @@ Error opening input files: Invalid data found when processing input
 2026-12-23 08:42:53,013 INFO rendered 20 shots, 41.5s
 2026-12-23 08:42:55,867 INFO video ready: 20261223_084038.mp4 (41.5s)
 2026-12-23 08:53:08,763 INFO YouTube: https://youtube.com/shorts/Vt0JKeuiWBM
+2026-12-23 16:35:51,430 INFO fetched 59 candidate stories
+2026-12-23 16:35:52,172 INFO story: How to Get Lyle’s H&L.38 Revolver for Free in GTA 6 (GTA BOOM – Latest Articles, 2604 chars)
+2026-12-23 16:36:01,514 INFO gemini gemini-flash-latest 503 – trying next
+2026-12-23 16:36:08,507 INFO gemini gemini-flash-lite-latest 503 – trying next
+2026-12-23 16:36:14,774 WARNING article photo failed: Gemini failed: gemma-3-12b-it can't see images
+2026-12-23 16:36:16,593 INFO gemini gemini-flash-latest 503 – trying next
+2026-12-23 16:36:23,370 INFO gemini gemini-flash-lite-latest 503 – trying next
+2026-12-23 16:36:29,557 INFO all models busy – waiting 60 s (round 1)
+2026-12-23 16:37:30,048 INFO gemini gemini-flash-latest 503 – trying next
+2026-12-23 16:37:40,586 INFO used backup model gemini-flash-lite-latest
+2026-12-23 16:37:40,706 INFO script: How to Find Lyle’s Secret .38 Revolver in GTA 6 (14 lines, 154 words)
+2026-12-23 16:37:40,706 INFO visuals: subject[Jason And Lucia], article, map, subject[Vice City], clip, subject[Jason And Lucia], clip, subject[Leonida Keys], clip, subject[Jason Lucia Lock And Load], subject[Lucia Caminos], clip, stat, subject[Jason Duval]
+2026-12-23 16:37:40,870 WARNING ElevenLabs error 401: {"detail":{"type":"payment_required","code":"payment_issue","message":"Your subscription has a failed or incomplete payment. Complete the latest invoice to continue usage.","status":"payment_issue","request_id":"8108ac427460e1b318ad1f4bb5882089"}} – using free voice
+2026-12-23 16:38:06,193 INFO voice: Edge TTS (en-US-AndrewNeural)
+2026-12-23 16:39:36,584 INFO rendered 24 shots, 44.9s
+2026-12-23 16:39:39,282 INFO video ready: 20261223_163552.mp4 (44.9s)
+2026-12-23 16:49:59,677 INFO YouTube: https://youtube.com/shorts/kShFwBOL4v8
