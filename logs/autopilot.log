@@ -1733,3 +1733,16 @@ Error opening input files: Invalid data found when processing input
 2026-12-22 21:28:16,432 INFO rendered 24 shots, 47.7s
 2026-12-22 21:28:19,064 INFO video ready: 20261222_212324.mp4 (47.7s)
 2026-12-22 21:38:31,883 INFO YouTube: https://youtube.com/shorts/3Qx8spgb4nI
+2026-12-23 08:40:37,897 INFO fetched 58 candidate stories
+2026-12-23 08:40:38,718 INFO story: Where to Find Martha’s Vamos in GTA 6 and How to Make It Spawn (GTA BOOM – Latest Articles, 2291 chars)
+2026-12-23 08:40:40,010 INFO gemini gemini-flash-latest 503 – trying next
+2026-12-23 08:40:47,117 INFO used backup model gemini-flash-lite-latest
+2026-12-23 08:40:47,467 INFO gemini gemini-flash-latest 503 – trying next
+2026-12-23 08:40:57,980 INFO used backup model gemini-flash-lite-latest
+2026-12-23 08:40:58,039 INFO script: Secret Free Muscle Car And Revolver Hidden In GTA 6 (14 lines, 146 words)
+2026-12-23 08:40:58,039 INFO visuals: subject[Leonida Keys], article, subject[Vice City], clip, subject[Jason And Lucia], clip, subject[Leonida Keys], subject[Jason Lucia Lock And Load], clip, subject[Lucia Caminos], stat, clip, subject[Jason Duval], subject[Jason And Lucia]
+2026-12-23 08:40:58,172 WARNING ElevenLabs error 401: {"detail":{"type":"payment_required","code":"payment_issue","message":"Your subscription has a failed or incomplete payment. Complete the latest invoice to continue usage.","status":"payment_issue","request_id":"280172ee00e02064d3d5f55a9f877299"}} – using free voice
+2026-12-23 08:41:15,549 INFO voice: Edge TTS (en-US-AndrewNeural)
+2026-12-23 08:42:53,013 INFO rendered 20 shots, 41.5s
+2026-12-23 08:42:55,867 INFO video ready: 20261223_084038.mp4 (41.5s)
+2026-12-23 08:53:08,763 INFO YouTube: https://youtube.com/shorts/Vt0JKeuiWBM
