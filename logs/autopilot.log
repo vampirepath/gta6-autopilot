@@ -1763,3 +1763,49 @@ Error opening input files: Invalid data found when processing input
 2026-12-23 16:39:36,584 INFO rendered 24 shots, 44.9s
 2026-12-23 16:39:39,282 INFO video ready: 20261223_163552.mp4 (44.9s)
 2026-12-23 16:49:59,677 INFO YouTube: https://youtube.com/shorts/kShFwBOL4v8
+2026-12-23 21:29:36,826 INFO fetched 60 candidate stories
+2026-12-23 21:29:37,661 INFO story: How to Shoot One-Handed in GTA 6 (GTA BOOM – Latest Articles, 2758 chars)
+2026-12-23 21:29:43,146 INFO gemini gemini-flash-latest 503 – trying next
+2026-12-23 21:29:54,045 INFO used backup model gemini-flash-lite-latest
+2026-12-23 21:30:14,028 INFO gemini gemini-flash-latest 503 – trying next
+2026-12-23 21:30:20,639 INFO gemini gemini-flash-lite-latest 503 – trying next
+2026-12-23 21:30:26,813 INFO all models busy – waiting 60 s (round 1)
+2026-12-23 21:32:08,052 INFO script: How to Shoot One-Handed in GTA 6 (Tested) (15 lines, 167 words)
+2026-12-23 21:32:08,052 INFO visuals: photo, article, subject[Jason And Lucia Robbery], list, clip, ai, subject[Jason And Lucia Robbery], subject[Lucia Caminos], clip, clip, subject[Jason Duval], clip, ai, stat, subject[Cover Art]
+2026-12-23 21:32:08,250 WARNING ElevenLabs error 401: {"detail":{"type":"payment_required","code":"payment_issue","message":"Your subscription has a failed or incomplete payment. Complete the latest invoice to continue usage.","status":"payment_issue","request_id":"ba348266f99aa287210c86312e79979b"}} – using free voice
+2026-12-23 21:32:18,540 WARNING Edge TTS attempt 1 failed: The service closed the connection before sending any audio (close code 1006, received: turn.start, response). This is usually a temporary problem with the voice on the service side, or rate limiting or blocking of your IP address; try again later, or use a different voice or network. See https://github.com/rany2/edge-tts/blob/master/TROUBLESHOOTING.md
+2026-12-23 21:32:33,915 WARNING Edge TTS attempt 2 failed: The service closed the connection before sending any audio (close code 1006, received: turn.start, response). This is usually a temporary problem with the voice on the service side, or rate limiting or blocking of your IP address; try again later, or use a different voice or network. See https://github.com/rany2/edge-tts/blob/master/TROUBLESHOOTING.md
+2026-12-23 21:33:21,319 INFO voice: Edge TTS (en-US-AndrewNeural)
+2026-12-23 21:33:54,422 WARNING visual subject failed (ffmpeg failed: [Parsed_crop_2 @ 0x7fb268010880] Invalid too big or non positive size for width '1080' or height '1920'
+[Parsed_crop_2 @ 0x7fb268010880] Failed to configure input pad on Parsed_crop_2
+[fc#0 @ 0x560c53016ec0] Error reinitializing filters!
+[fc#0 @ 0x560c53016ec0] Task finished with error code: -22 (Invalid argument)
+[fc#0 @ 0x560c53016ec0] Terminating thread with return code -22 (Invalid argument)
+[vost#0:0/libx264 @ 0x560c53025500] [enc:libx264 @ 0x560c5302fd40] Could not open encoder before EOF
+[vost#0:0/libx264 @ 0x560c53025500] Task finished with error code: -22 (Invalid argument)
+[vost#0:0/libx264 @ 0x560c53025500] Terminating thread with return code -22 (Invalid argument)
+[out#0/mp4 @ 0x560c53025f80] Nothing was written into output file, because at least one of its streams received no packets.
+) – using gameplay
+2026-12-23 21:34:26,435 ERROR failed on 'How to Shoot One-Handed in GTA 6': ffmpeg failed: [mov,mp4,m4a,3gp,3g2,mj2 @ 0x55fbf61cb340] moov atom not found
+[in#10 @ 0x55fbf5fcde80] Error opening input: Invalid data found when processing input
+Error opening input file /home/runner/work/gta6-autopilot/gta6-autopilot/output/work/20261223_212937/shot_010.mp4.
+Error opening input files: Invalid data found when processing input
+
+Traceback (most recent call last):
+  File "/home/runner/work/gta6-autopilot/gta6-autopilot/autopilot/run.py", line 125, in main
+    out = make_one(s)
+          ^^^^^^^^^^^
+  File "/home/runner/work/gta6-autopilot/gta6-autopilot/autopilot/run.py", line 42, in make_one
+    render(data["lines"], words, voice_mp3, total, badge, out, work, article=article, photo=photo)
+  File "/home/runner/work/gta6-autopilot/gta6-autopilot/autopilot/render.py", line 505, in render
+    join_with_transitions(shots, line_starts, caps, video, total)
+  File "/home/runner/work/gta6-autopilot/gta6-autopilot/autopilot/render.py", line 261, in join_with_transitions
+    _run(cmd + ["-filter_complex", ";".join(fl), "-map", "[v]", "-c:v", "libx264", "-preset", "medium", "-crf", "19",
+  File "/home/runner/work/gta6-autopilot/gta6-autopilot/autopilot/render.py", line 27, in _run
+    raise RuntimeError(f"ffmpeg failed: {r.stderr[-1500:]}")
+RuntimeError: ffmpeg failed: [mov,mp4,m4a,3gp,3g2,mj2 @ 0x55fbf61cb340] moov atom not found
+[in#10 @ 0x55fbf5fcde80] Error opening input: Invalid data found when processing input
+Error opening input file /home/runner/work/gta6-autopilot/gta6-autopilot/output/work/20261223_212937/shot_010.mp4.
+Error opening input files: Invalid data found when processing input
+
+

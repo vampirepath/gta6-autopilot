@@ -176,7 +176,7 @@
    "any"
   ],
   "ok": true,
-  "uses": 28,
+  "uses": 29,
   "graphic": false
  },
  {
@@ -370,7 +370,7 @@
    "robbery_action"
   ],
   "ok": true,
-  "uses": 3,
+  "uses": 4,
   "graphic": false
  },
  {
@@ -394,7 +394,7 @@
    "robbery_action"
   ],
   "ok": true,
-  "uses": 3,
+  "uses": 4,
   "graphic": false
  },
  {
@@ -531,7 +531,7 @@
    "any"
   ],
   "ok": true,
-  "uses": 27,
+  "uses": 28,
   "graphic": false
  },
  {
@@ -1196,7 +1196,7 @@
    "any"
   ],
   "ok": true,
-  "uses": 28,
+  "uses": 29,
   "graphic": false
  },
  {
@@ -1374,7 +1374,7 @@
    "robbery_action"
   ],
   "ok": true,
-  "uses": 3,
+  "uses": 4,
   "graphic": false
  },
  {
@@ -1385,7 +1385,7 @@
    "any"
   ],
   "ok": true,
-  "uses": 28,
+  "uses": 29,
   "graphic": false
  },
  {
@@ -1397,7 +1397,7 @@
    "city_skyline"
   ],
   "ok": true,
-  "uses": 3,
+  "uses": 4,
   "graphic": false
  },
  {
@@ -1619,7 +1619,7 @@
    "lucia"
   ],
   "ok": true,
-  "uses": 1,
+  "uses": 2,
   "graphic": false
  },
  {
@@ -1677,7 +1677,7 @@
    "any"
   ],
   "ok": true,
-  "uses": 27,
+  "uses": 28,
   "graphic": false
  },
  {
@@ -1937,7 +1937,7 @@
    "robbery_action"
   ],
   "ok": true,
-  "uses": 3,
+  "uses": 4,
   "graphic": true
  },
  {
@@ -1960,7 +1960,7 @@
    "robbery_action"
   ],
   "ok": true,
-  "uses": 3,
+  "uses": 4,
   "graphic": true
  },
  {
@@ -2659,7 +2659,7 @@
    "city_skyline"
   ],
   "ok": true,
-  "uses": 4,
+  "uses": 5,
   "graphic": false
  },
  {
@@ -3029,7 +3029,7 @@
    "any"
   ],
   "ok": true,
-  "uses": 27,
+  "uses": 28,
   "graphic": false
  },
  {
@@ -3184,7 +3184,7 @@
    "lucia"
   ],
   "ok": true,
-  "uses": 1,
+  "uses": 2,
   "graphic": false
  },
  {
@@ -3516,7 +3516,7 @@
    "lucia"
   ],
   "ok": true,
-  "uses": 1,
+  "uses": 2,
   "graphic": false
  },
  {
@@ -3703,7 +3703,7 @@
    "any"
   ],
   "ok": true,
-  "uses": 27,
+  "uses": 28,
   "graphic": false
  },
  {
@@ -3761,7 +3761,7 @@
    "any"
   ],
   "ok": true,
-  "uses": 27,
+  "uses": 28,
   "graphic": false
  },
  {
@@ -4068,7 +4068,7 @@
    "any"
   ],
   "ok": true,
-  "uses": 27,
+  "uses": 28,
   "graphic": false
  },
  {
@@ -4241,7 +4241,7 @@
    "aerial_view"
   ],
   "ok": true,
-  "uses": 3,
+  "uses": 4,
   "graphic": false
  },
  {
