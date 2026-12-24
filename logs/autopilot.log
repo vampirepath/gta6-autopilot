@@ -1827,3 +1827,15 @@ Error opening input files: Invalid data found when processing input
 2026-12-24 16:28:36,479 INFO rendered 24 shots, 53.6s
 2026-12-24 16:28:40,646 INFO video ready: 20261224_162103.mp4 (53.6s)
 2026-12-24 16:39:12,292 INFO YouTube: https://youtube.com/shorts/QDgp-V8kz_M
+2026-12-24 21:27:10,930 INFO fetched 59 candidate stories
+2026-12-24 21:27:11,705 INFO story: Where to Find All 23 GTA 6 WAiNK Scans in Kelly and Leonard Counties (GTA BOOM – Latest Articles, 6000 chars)
+2026-12-24 21:33:22,767 INFO used backup model gemini-flash-lite-latest
+2026-12-24 21:33:31,118 INFO gemini gemini-flash-latest 503 – trying next
+2026-12-24 21:33:41,917 INFO used backup model gemini-flash-lite-latest
+2026-12-24 21:33:41,966 INFO script: GTA 6 Hidden WAiNK Scans: Kelly & Leonard Counties Guide (14 lines, 155 words)
+2026-12-24 21:33:41,966 INFO visuals: clip, subject[Vice City], list, clip, subject[Jason And Lucia], clip, subject[Ambrosia], subject[Leonida Keys], clip, subject[Lucia Caminos], ai, clip, stat, subject[Jason Duval]
+2026-12-24 21:33:42,126 WARNING ElevenLabs error 401: {"detail":{"type":"payment_required","code":"payment_issue","message":"Your subscription has a failed or incomplete payment. Complete the latest invoice to continue usage.","status":"payment_issue","request_id":"08a69b0ac73f20b9ab27681463fdfa71"}} – using free voice
+2026-12-24 21:34:10,174 INFO voice: Edge TTS (en-US-AndrewNeural)
+2026-12-24 21:35:54,716 INFO rendered 24 shots, 49.9s
+2026-12-24 21:35:57,700 INFO video ready: 20261224_212711.mp4 (49.9s)
+2026-12-24 21:46:14,044 INFO YouTube: https://youtube.com/shorts/zzedcyEMWYU
