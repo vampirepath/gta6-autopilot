@@ -1809,3 +1809,12 @@ Error opening input file /home/runner/work/gta6-autopilot/gta6-autopilot/output/
 Error opening input files: Invalid data found when processing input
 
 
+2026-12-24 08:41:00,001 INFO fetched 61 candidate stories
+2026-12-24 08:41:00,789 INFO story: How to Get the Mercenary LMG 6 and Cargo H&L.38 Revolver in GTA 6 (GTA BOOM – Latest Articles, 2529 chars)
+2026-12-24 08:41:42,370 INFO script: Secret GTA 6 Weapons Hidden in Port Vice City! (15 lines, 162 words)
+2026-12-24 08:41:42,370 INFO visuals: clip, article, subject[Brian Heder], list, clip, subject[Vice City], subject[Jason Lucia Lock And Load], stat, ai, clip, clip, subject[Jason Lucia Lock And Load], compare, clip, subject[Lucia Caminos]
+2026-12-24 08:41:42,681 WARNING ElevenLabs error 401: {"detail":{"type":"payment_required","code":"payment_issue","message":"Your subscription has a failed or incomplete payment. Complete the latest invoice to continue usage.","status":"payment_issue","request_id":"a01730780c830fc561fbf3a53cef81fd"}} – using free voice
+2026-12-24 08:42:07,367 INFO voice: Edge TTS (en-US-AndrewNeural)
+2026-12-24 08:44:14,786 INFO rendered 23 shots, 52.1s
+2026-12-24 08:44:18,222 INFO video ready: 20261224_084101.mp4 (52.1s)
+2026-12-24 08:54:35,160 INFO YouTube: https://youtube.com/shorts/-oRdmWg_w-w
