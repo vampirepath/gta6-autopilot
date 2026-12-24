@@ -85,7 +85,7 @@
    "crowd_people"
   ],
   "ok": true,
-  "uses": 2,
+  "uses": 3,
   "graphic": false
  },
  {
@@ -96,7 +96,7 @@
    "any"
   ],
   "ok": true,
-  "uses": 28,
+  "uses": 29,
   "graphic": false
  },
  {
@@ -840,7 +840,7 @@
    "any"
   ],
   "ok": true,
-  "uses": 28,
+  "uses": 29,
   "graphic": false
  },
  {
@@ -1013,7 +1013,7 @@
    "nightlife_party"
   ],
   "ok": true,
-  "uses": 1,
+  "uses": 2,
   "graphic": false
  },
  {
@@ -1118,7 +1118,7 @@
    "any"
   ],
   "ok": true,
-  "uses": 28,
+  "uses": 29,
   "graphic": false
  },
  {
@@ -1456,7 +1456,7 @@
    "crowd_people"
   ],
   "ok": true,
-  "uses": 3,
+  "uses": 4,
   "graphic": false
  },
  {
@@ -1817,7 +1817,7 @@
    "sunset"
   ],
   "ok": true,
-  "uses": 3,
+  "uses": 4,
   "graphic": false
  },
  {
@@ -2405,7 +2405,7 @@
    "car_driving"
   ],
   "ok": true,
-  "uses": 3,
+  "uses": 4,
   "graphic": false
  },
  {
@@ -2671,7 +2671,7 @@
    "city_skyline"
   ],
   "ok": true,
-  "uses": 3,
+  "uses": 4,
   "graphic": false
  },
  {
@@ -2971,7 +2971,7 @@
    "city_skyline"
   ],
   "ok": true,
-  "uses": 3,
+  "uses": 4,
   "graphic": false
  },
  {
@@ -3029,7 +3029,7 @@
    "any"
   ],
   "ok": true,
-  "uses": 28,
+  "uses": 29,
   "graphic": false
  },
  {
@@ -3104,7 +3104,7 @@
    "aerial_view"
   ],
   "ok": true,
-  "uses": 4,
+  "uses": 5,
   "graphic": false
  },
  {
@@ -3334,7 +3334,7 @@
    "city_skyline"
   ],
   "ok": true,
-  "uses": 3,
+  "uses": 4,
   "graphic": false
  },
  {
@@ -3368,7 +3368,7 @@
    "nightlife_party"
   ],
   "ok": true,
-  "uses": 1,
+  "uses": 2,
   "graphic": false
  },
  {
@@ -3391,7 +3391,7 @@
    "crowd_people"
   ],
   "ok": true,
-  "uses": 2,
+  "uses": 3,
   "graphic": false
  },
  {
@@ -3403,7 +3403,7 @@
    "city_skyline"
   ],
   "ok": true,
-  "uses": 4,
+  "uses": 5,
   "graphic": false
  },
  {
@@ -3668,7 +3668,7 @@
    "any"
   ],
   "ok": true,
-  "uses": 28,
+  "uses": 29,
   "graphic": false
  },
  {
@@ -3680,7 +3680,7 @@
    "any"
   ],
   "ok": true,
-  "uses": 28,
+  "uses": 29,
   "graphic": false
  },
  {
@@ -3784,7 +3784,7 @@
    "nightlife_party"
   ],
   "ok": true,
-  "uses": 1,
+  "uses": 2,
   "graphic": false
  },
  {

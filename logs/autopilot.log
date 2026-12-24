@@ -1818,3 +1818,12 @@ Error opening input files: Invalid data found when processing input
 2026-12-24 08:44:14,786 INFO rendered 23 shots, 52.1s
 2026-12-24 08:44:18,222 INFO video ready: 20261224_084101.mp4 (52.1s)
 2026-12-24 08:54:35,160 INFO YouTube: https://youtube.com/shorts/-oRdmWg_w-w
+2026-12-24 16:21:02,469 INFO fetched 62 candidate stories
+2026-12-24 16:21:03,433 INFO story: All 26 GTA 6 WAiNK Locations in Mariana County (GTA BOOM – Latest Articles, 6000 chars)
+2026-12-24 16:25:38,005 INFO script: GTA 6's Bizarre Secret Collectible Hunt Revealed (15 lines, 164 words)
+2026-12-24 16:25:38,006 INFO visuals: clip, subject[Leonida Map Poster], subject[Leonida Keys], subject[Vice City], list, blocks, clip, subject[Jason And Lucia], clip, clip, subject[Leonida Map Poster Printable], stat, clip, clip, subject[Cover Art]
+2026-12-24 16:25:38,163 WARNING ElevenLabs error 401: {"detail":{"type":"payment_required","code":"payment_issue","message":"Your subscription has a failed or incomplete payment. Complete the latest invoice to continue usage.","status":"payment_issue","request_id":"6382681d34a177c0dc19785757873c8e"}} – using free voice
+2026-12-24 16:26:15,708 INFO voice: Edge TTS (en-US-AndrewNeural)
+2026-12-24 16:28:36,479 INFO rendered 24 shots, 53.6s
+2026-12-24 16:28:40,646 INFO video ready: 20261224_162103.mp4 (53.6s)
+2026-12-24 16:39:12,292 INFO YouTube: https://youtube.com/shorts/QDgp-V8kz_M
