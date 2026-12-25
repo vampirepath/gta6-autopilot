@@ -1839,3 +1839,16 @@ Error opening input files: Invalid data found when processing input
 2026-12-24 21:35:54,716 INFO rendered 24 shots, 49.9s
 2026-12-24 21:35:57,700 INFO video ready: 20261224_212711.mp4 (49.9s)
 2026-12-24 21:46:14,044 INFO YouTube: https://youtube.com/shorts/zzedcyEMWYU
+2026-12-25 08:53:27,929 INFO fetched 54 candidate stories
+2026-12-25 08:53:30,367 INFO story: GTA 6 WAiNK Locations in Lummox County for Stops 88 to 108 (GTA BOOM – Latest Articles, 6000 chars)
+2026-12-25 08:56:39,278 INFO gemini gemini-flash-latest 503 – trying next
+2026-12-25 08:56:47,140 INFO used backup model gemini-flash-lite-latest
+2026-12-25 08:56:47,670 INFO gemini gemini-flash-latest 503 – trying next
+2026-12-25 08:56:59,593 INFO used backup model gemini-flash-lite-latest
+2026-12-25 08:56:59,659 INFO script: GTA 6 Lummox County WAiNK Locations and Secret Trophy Revealed (16 lines, 160 words)
+2026-12-25 08:56:59,660 INFO visuals: clip, stat, subject[Vice City], clip, list, subject[Jason And Lucia], stat, subject[Mount Kalaga National Park], subject[Mount Kalaga National Park], clip, subject[Leonida Keys], clip, subject[Lucia Caminos], stat, clip, clip
+2026-12-25 08:56:59,822 WARNING ElevenLabs error 401: {"detail":{"type":"payment_required","code":"payment_issue","message":"Your subscription has a failed or incomplete payment. Complete the latest invoice to continue usage.","status":"payment_issue","request_id":"8ef41e4087ac071b035df220d9905408"}} – using free voice
+2026-12-25 08:57:31,753 INFO voice: Edge TTS (en-US-AndrewNeural)
+2026-12-25 08:59:31,879 INFO rendered 24 shots, 54.3s
+2026-12-25 08:59:35,237 INFO video ready: 20261225_085330.mp4 (54.3s)
+2026-12-25 09:10:00,133 INFO YouTube: https://youtube.com/shorts/LtTwymNpkDY
