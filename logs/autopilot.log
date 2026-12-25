@@ -1852,3 +1852,17 @@ Error opening input files: Invalid data found when processing input
 2026-12-25 08:59:31,879 INFO rendered 24 shots, 54.3s
 2026-12-25 08:59:35,237 INFO video ready: 20261225_085330.mp4 (54.3s)
 2026-12-25 09:10:00,133 INFO YouTube: https://youtube.com/shorts/LtTwymNpkDY
+2026-12-25 16:27:29,293 INFO fetched 50 candidate stories
+2026-12-25 16:27:29,882 INFO story: GTA 6 WAiNK Locations in Vice-Dale County: Stops 27 to 64 (GTA BOOM – Latest Articles, 6000 chars)
+2026-12-25 16:28:59,870 INFO gemini gemini-flash-latest 503 – trying next
+2026-12-25 16:29:06,661 INFO gemini gemini-flash-lite-latest 503 – trying next
+2026-12-25 16:29:12,910 WARNING article photo failed: Gemini failed: gemma-3-12b-it can't see images
+2026-12-25 16:30:31,903 INFO script: GTA 6 Has a Crazy Secret 'You WAiNKer' Trophy (15 lines, 163 words)
+2026-12-25 16:30:31,904 INFO visuals: clip, subject[Vice City], article, clip, list, ai, blocks, clip, list, subject[Vice City], ai, clip, clip, stat, clip
+2026-12-25 16:30:32,196 WARNING ElevenLabs error 401: {"detail":{"type":"payment_required","code":"payment_issue","message":"Your subscription has a failed or incomplete payment. Complete the latest invoice to continue usage.","status":"payment_issue","request_id":"3c575d9dea5e06d01d8e139cd86d5811"}} – using free voice
+2026-12-25 16:30:42,989 WARNING Edge TTS attempt 1 failed: The service closed the connection before sending any audio (close code 1006, received: turn.start, response). This is usually a temporary problem with the voice on the service side, or rate limiting or blocking of your IP address; try again later, or use a different voice or network. See https://github.com/rany2/edge-tts/blob/master/TROUBLESHOOTING.md
+2026-12-25 16:30:58,992 WARNING Edge TTS attempt 2 failed: The service closed the connection before sending any audio (close code 1006, received: turn.start, response). This is usually a temporary problem with the voice on the service side, or rate limiting or blocking of your IP address; try again later, or use a different voice or network. See https://github.com/rany2/edge-tts/blob/master/TROUBLESHOOTING.md
+2026-12-25 16:31:42,470 INFO voice: Edge TTS (en-US-AndrewNeural)
+2026-12-25 16:33:26,352 INFO rendered 25 shots, 53.9s
+2026-12-25 16:33:29,081 INFO video ready: 20261225_162729.mp4 (53.9s)
+2026-12-25 16:43:48,851 INFO YouTube: https://youtube.com/shorts/WQXkZQ8kPnM
