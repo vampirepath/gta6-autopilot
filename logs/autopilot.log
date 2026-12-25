@@ -1866,3 +1866,13 @@ Error opening input files: Invalid data found when processing input
 2026-12-25 16:33:26,352 INFO rendered 25 shots, 53.9s
 2026-12-25 16:33:29,081 INFO video ready: 20261225_162729.mp4 (53.9s)
 2026-12-25 16:43:48,851 INFO YouTube: https://youtube.com/shorts/WQXkZQ8kPnM
+2026-12-25 21:31:19,352 INFO fetched 50 candidate stories
+2026-12-25 21:31:19,929 INFO story: Akamai Says It Delivered Nearly 2 Exabytes of GTA 6 While Blocking Dozens of DDoS Attacks at Launch (GTA BOOM – Latest Articles, 4629 chars)
+2026-12-25 21:33:16,201 INFO article photo rejected: {'game': False, 'real_person': True, 'text_heavy': False}
+2026-12-25 21:36:51,759 INFO script: GTA 6 Survived 2 Exabytes and Cyberattacks (15 lines, 167 words)
+2026-12-25 21:36:51,759 INFO visuals: clip, person, stat, article, subject[Cover Art Poster], map, stat, clip, ai, stat, clip, blocks, quote, clip, subject[Jason And Lucia]
+2026-12-25 21:36:51,920 WARNING ElevenLabs error 401: {"detail":{"type":"payment_required","code":"payment_issue","message":"Your subscription has a failed or incomplete payment. Complete the latest invoice to continue usage.","status":"payment_issue","request_id":"0d62e2817de41b2b9fb710c199746266"}} – using free voice
+2026-12-25 21:37:14,099 INFO voice: Edge TTS (en-US-AndrewNeural)
+2026-12-25 21:39:32,861 INFO rendered 32 shots, 64.4s
+2026-12-25 21:39:35,959 INFO video ready: 20261225_213119.mp4 (64.4s)
+2026-12-25 21:49:52,871 INFO YouTube: https://youtube.com/shorts/1Hbx1jNLZEw
