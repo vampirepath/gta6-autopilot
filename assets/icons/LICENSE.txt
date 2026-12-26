@@ -1,2 +1,0 @@
-Icons: Microsoft Fluent Emoji 3D (MIT licence) via @lobehub/fluent-emoji-3d.
-https://github.com/microsoft/fluentui-emoji
