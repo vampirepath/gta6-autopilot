@@ -1876,3 +1876,17 @@ Error opening input files: Invalid data found when processing input
 2026-12-25 21:39:32,861 INFO rendered 32 shots, 64.4s
 2026-12-25 21:39:35,959 INFO video ready: 20261225_213119.mp4 (64.4s)
 2026-12-25 21:49:52,871 INFO YouTube: https://youtube.com/shorts/1Hbx1jNLZEw
+2026-12-26 07:46:38,299 INFO fetched 46 candidate stories
+2026-12-26 07:46:39,342 INFO story: Rockstar Trademarks GTA VI Online Launcher ‘SixM’ (RockstarINTEL, 2526 chars)
+2026-12-26 07:46:44,373 INFO gemini gemini-flash-latest 503 – trying next
+2026-12-26 07:46:51,068 INFO used backup model gemini-flash-lite-latest
+2026-12-26 07:47:00,311 INFO gemini gemini-flash-latest 503 – trying next
+2026-12-26 07:47:10,743 INFO used backup model gemini-flash-lite-latest
+2026-12-26 07:47:10,829 INFO script: Take-Two Just Trademarked SixM for GTA 6 (15 lines, 143 words)
+2026-12-26 07:47:10,829 INFO visuals: clip, stat, stat, subject[Vice City], clip, subject[Jason And Lucia], person, subject[Jason And Lucia], clip, subject[Leonida Keys], stat, article, clip, clip, clip
+2026-12-26 07:47:11,090 WARNING ElevenLabs error 401: {"detail":{"type":"payment_required","code":"payment_issue","message":"Your subscription has a failed or incomplete payment. Complete the latest invoice to continue usage.","status":"payment_issue","request_id":"55e42ec6f7c6bc917fcffca64138b1a6"}} – using free voice
+2026-12-26 07:47:21,383 WARNING Edge TTS attempt 1 failed: The service closed the connection before sending any audio (close code 1006, received: turn.start, response). This is usually a temporary problem with the voice on the service side, or rate limiting or blocking of your IP address; try again later, or use a different voice or network. See https://github.com/rany2/edge-tts/blob/master/TROUBLESHOOTING.md
+2026-12-26 07:47:59,170 INFO voice: Edge TTS (en-US-AndrewNeural)
+2026-12-26 07:50:40,374 INFO rendered 25 shots, 53.6s
+2026-12-26 07:50:44,276 INFO video ready: 20261226_074639.mp4 (53.6s)
+2026-12-26 08:00:55,903 INFO YouTube: https://youtube.com/shorts/HWTP8OGV88U
