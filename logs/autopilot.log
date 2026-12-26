@@ -1907,3 +1907,16 @@ Error opening input files: Invalid data found when processing input
 2026-12-26 15:02:27,635 INFO rendered 24 shots, 52.3s
 2026-12-26 15:02:31,566 INFO video ready: 20261226_145104.mp4 (52.3s)
 2026-12-26 15:12:54,766 INFO YouTube: https://youtube.com/shorts/dng3_pgxFCE
+2026-12-26 19:22:33,769 INFO fetched 43 candidate stories
+2026-12-26 19:22:34,768 INFO story: Hidden GTA VI Setting Revealed, Rockstar To Fix A Major Complaint (RockstarINTEL, 2443 chars)
+2026-12-26 19:23:29,384 INFO gemini gemini-flash-latest 503 – trying next
+2026-12-26 19:23:36,526 INFO used backup model gemini-flash-lite-latest
+2026-12-26 19:23:38,798 INFO gemini gemini-flash-latest 503 – trying next
+2026-12-26 19:23:49,298 INFO used backup model gemini-flash-lite-latest
+2026-12-26 19:23:49,379 INFO script: Rockstar Just Hid A Secret Setting In GTA 6 Files (14 lines, 152 words)
+2026-12-26 19:23:49,379 INFO visuals: clip, subject[Vice City], article, clip, person, article, quote, ai, subject[Jason And Lucia], clip, person, subject[Leonida Keys], clip, clip
+2026-12-26 19:23:49,508 WARNING ElevenLabs error 401: {"detail":{"type":"payment_required","code":"payment_issue","message":"Your subscription has a failed or incomplete payment. Complete the latest invoice to continue usage.","status":"payment_issue","request_id":"10aceab3cf586be31f909331d4820b1d"}} – using free voice
+2026-12-26 19:24:23,674 INFO voice: Edge TTS (en-US-AndrewNeural)
+2026-12-26 19:26:48,135 INFO rendered 22 shots, 46.9s
+2026-12-26 19:26:51,414 INFO video ready: 20261226_192235.mp4 (46.9s)
+2026-12-26 19:37:02,993 INFO YouTube: https://youtube.com/shorts/HS3F1bRQgg8
