@@ -1,0 +1,85 @@
+# ================================================================
+#  GTA 6 AUTOPILOT – settings you can change (no coding needed)
+# ================================================================
+
+channel_name: "GTA 6 Daily"          # used in descriptions
+
+# ---- How many Shorts per run --------------------------------------
+# The cron job runs the system 3 times a day. Each run makes this many.
+videos_per_run: 1
+
+# ---- Language of the voiceover: "en" (English) or "hi" (Hindi) ------
+# On-screen labels always stay in English (like the reference channel).
+language: "en"
+
+# ---- ElevenLabs voice (best quality) --------------------------------
+# Used when the ELEVENLABS_API_KEY secret is set. When credits run out it
+# automatically falls back to the free Edge voice below.
+elevenlabs:
+  voice_id: "duTgFVzDLeGav17YDHYo"   # "Ben" (your pick). Change to any ElevenLabs voice ID
+  model: "eleven_multilingual_v2"    # also speaks Hindi. "eleven_flash_v2_5" = half the credits, slightly lower quality
+  stability: 0.4
+  similarity: 0.8
+  style: 0.35
+  speed: 1.08
+
+# ---- Free fallback voice (Microsoft Edge voices) --------------------
+# English: en-US-AndrewNeural / en-US-GuyNeural   Hindi: hi-IN-MadhurNeural
+# Good English options:  en-US-AndrewNeural (deep, YouTuber style)
+#                        en-US-GuyNeural    (energetic news)
+#                        en-US-ChristopherNeural (serious)
+#                        en-GB-RyanNeural   (British)
+voice: "en-US-AndrewNeural"
+voice_rate: "+12%"                    # faster = more retention
+voice_pitch: "-2Hz"
+
+# ---- Script (free Google Gemini API) ---------------------------------
+# Tried in order; if Google retires a name, the next one is used.
+gemini_models: ["gemini-flash-latest", "gemini-flash-lite-latest", "gemma-3-27b-it", "gemma-3-12b-it"]
+target_words: 145                     # about 55-60 seconds of voice
+
+# ---- Background music ---------------------------------------------
+# Put royalty-free .mp3 files in the  music/  folder (a random one is used per video).
+# If the folder is empty, a copyright-free beat is generated automatically.
+music_style: "synthwave"             # "synthwave" = 80s Vice City vibe, "trap" = dark trap beat
+music_volume: 0.22                    # 0.0 – 1.0 (voice is 1.0). Music ducks while the voice talks.
+
+# ---- Captions ------------------------------------------------------
+caption_color: "&H00FFFFFF"           # white  (ASS colour format &HAABBGGRR)
+caption_highlight: "&H0000E5FF"       # GTA yellow-orange for the spoken word
+caption_words_per_line: 3
+word_captions: true
+label_icons: true                     # 3D icon on top of each label
+mascot: true                          # cartoon flamingo mascot reacts on key lines
+mascot_pick: 2                        # which of the 4 generated mascot candidates to use (0-3)
+
+# ---- Uploading -----------------------------------------------------
+# YouTube auto-upload stays OFF until Google approves the API audit (before that, API uploads
+# are locked to Private forever). Videos come to Telegram instead. After approval: set to true.
+upload_youtube: true            # Google confirmed API uploads are not forced to private
+upload_instagram: true
+upload_facebook: true
+youtube_privacy: "public"             # public / unlisted / private
+youtube_category: "20"                # 20 = Gaming
+
+# REVIEW MODE: each video is sent to your Telegram first with ✅ Post / 🗑 Skip buttons.
+review_mode: true
+review_timeout_minutes: 10      # how long to wait for your tap
+on_timeout: "post"              # "post" = keeps running while you sleep, "skip" = only post what you approve
+
+# ---- News sources --------------------------------------------------
+feeds:
+  - https://news.google.com/rss/search?q=%22GTA+6%22+OR+%22GTA+VI%22+when:2d&hl=en-US&gl=US&ceid=US:en
+  - https://www.reddit.com/r/GTA6/hot/.rss?limit=25
+  - https://www.reddit.com/r/GTAVI/hot/.rss?limit=25
+  - https://www.rockstargames.com/newswire/rss
+  - https://rockstarintel.com/feed
+  - https://www.gtaboom.com/rss
+
+# A story must mention one of these to be used
+must_contain_any: ["gta 6", "gta vi", "gta6", "grand theft auto vi", "grand theft auto 6", "vice city", "leonida", "jason", "lucia"]
+# Stories containing these are skipped
+skip_if_contains: ["giveaway", "free download", "apk", "crack", "mod menu"]
+
+# when to post (India time). The robot checks every 30 min and posts once per time below.
+post_times: ["09:13", "12:43", "16:13", "19:43", "21:43", "23:43"]

@@ -1,0 +1,10 @@
+.env
+secrets/
+library/clips/
+library/sources/
+library/inbox/*.mp4
+output/
+__pycache__/
+.venv/
+library/stills/
+promo/assets/_*.html

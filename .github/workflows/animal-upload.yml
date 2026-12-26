@@ -1,0 +1,33 @@
+name: Animal Short upload
+on:
+  push:
+    branches: [animal-queue]
+    paths: [video.mp4]
+permissions:
+  contents: write
+concurrency:
+  group: animal-upload
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+      YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+      YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q google-api-python-client google-auth
+      - run: |
+          if [ -f result.json ]; then echo "already uploaded"; exit 1; fi
+          python upload.py 2>&1 | tee log.txt; exit ${PIPESTATUS[0]}
+      - name: Save the result
+        if: always()
+        run: |
+          git config user.name "autopilot-bot"; git config user.email "autopilot-bot@users.noreply.github.com"
+          tail -c 1500 log.txt > status.txt 2>/dev/null || echo "no log" > status.txt
+          git add status.txt; [ -f result.json ] && git add result.json
+          git commit -qm "upload result" && git push -q
