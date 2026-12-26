@@ -1890,3 +1890,20 @@ Error opening input files: Invalid data found when processing input
 2026-12-26 07:50:40,374 INFO rendered 25 shots, 53.6s
 2026-12-26 07:50:44,276 INFO video ready: 20261226_074639.mp4 (53.6s)
 2026-12-26 08:00:55,903 INFO YouTube: https://youtube.com/shorts/HWTP8OGV88U
+2026-12-26 14:51:03,722 INFO fetched 46 candidate stories
+2026-12-26 14:51:04,564 INFO story: GTA 6 WAiNK Locations: All 108 Scans and Trophy Guide (GTA BOOM – Latest Articles, 6000 chars)
+2026-12-26 14:57:16,937 INFO used backup model gemini-flash-lite-latest
+2026-12-26 14:57:48,188 INFO gemini gemini-flash-latest 503 – trying next
+2026-12-26 14:57:57,591 INFO gemini gemini-flash-lite-latest 503 – trying next
+2026-12-26 14:58:03,735 INFO all models busy – waiting 60 s (round 1)
+2026-12-26 14:59:04,837 INFO gemini gemini-flash-latest 503 – trying next
+2026-12-26 14:59:16,547 INFO used backup model gemini-flash-lite-latest
+2026-12-26 14:59:16,631 INFO trimmed long line: But here's the twist: billboards will not scan until you sta
+2026-12-26 14:59:16,631 INFO trimmed long line: Cal sets it up on Jason's phone after you finish Gone Fishin
+2026-12-26 14:59:16,639 INFO script: GTA 6 Has 108 Secret WAiNK Scans Across Leonida (14 lines, 162 words)
+2026-12-26 14:59:16,639 INFO visuals: subject[Jason And Lucia], article, subject[Vice City], list, stat, stat, subject[Leonida Keys], clip, clip, clip, clip, stat, stat, subject[Vice City]
+2026-12-26 14:59:16,834 WARNING ElevenLabs error 401: {"detail":{"type":"payment_required","code":"payment_issue","message":"Your subscription has a failed or incomplete payment. Complete the latest invoice to continue usage.","status":"payment_issue","request_id":"c5f99302d75a16a9b805b4a7630cfacc"}} – using free voice
+2026-12-26 14:59:50,529 INFO voice: Edge TTS (en-US-AndrewNeural)
+2026-12-26 15:02:27,635 INFO rendered 24 shots, 52.3s
+2026-12-26 15:02:31,566 INFO video ready: 20261226_145104.mp4 (52.3s)
+2026-12-26 15:12:54,766 INFO YouTube: https://youtube.com/shorts/dng3_pgxFCE
