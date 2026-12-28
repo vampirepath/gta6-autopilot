@@ -106,29 +106,32 @@ def bad_script(s,facts):
             out.append([t,c,p])
         s['beats']=out;return '' if not BAD.search(s['title']) and not re.search(r'\d{3,}|<',s['title']) else 'title'
     except Exception as e: return 'format '+type(e).__name__
+IDEAS=['customer compares MRP of two shops on the phone before leaving home','new pharmacist joined: what to change on the website the same day','shop name on the board and on the website must match','old customer moved to another area, still finds the shop number on the website','what an elderly customer can read: big text and Hindi button','one Excel sheet of medicines becomes the stock list','medicine is low in stock: the website shows it as low','why a paper stock list on the wall gets old quickly','a customer wants to know if a medicine needs a prescription: the Rx mark','the shop is closed today: timing and phone number on the website','a photo of the owner on the website builds trust','what happens in the first 30 seconds after someone scans the QR','a relative buys medicine for a patient from another city','why the website should open fast on a cheap phone','three things to keep ready before you call us','shop has two counters: put a QR on both','evening rush: ten customers ask for stock at once','how to tell customers that your shop has a website','the QR poster is torn or faded: print it again','a customer searches by salt name and not by brand name']
 def learn(bank,st):
     """Once a day: write a few new scripts, modelled on what got views."""
     day=datetime.now(IST).strftime('%F')
     done=[p for p in st['posted'] if 'views' in p and time.time()-p['t']>86400]
     if st.get('learnt')==day or len(done)<4: return ''
     done.sort(key=lambda p:-p['views'])
+    left=[i for i in IDEAS if i not in bank.setdefault('ideas_used',[])] or IDEAS;ideas=random.Random(day).sample(left,min(4,len(left)))
     show=lambda L:'\n'.join(f"- {p['views']} views | {p['kind']} | {p['title']} | hook: {p['hook']}" for p in L)
     ex=json.dumps([{'kind':s['kind'],'title':s['title'],'beats':[{'say':b[0],'scene':b[1],'p':b[2]} for b in s['beats']]} for s in bank['scripts'] if s['id'] in('d1','s1','c1','m1')],ensure_ascii=False)
     prompt=f"""You write 25-second Hindi YouTube Shorts for owners of medical stores in Uttar Pradesh. They sell a website for the store (licence page, pharmacist page, weekly stock search, Hindi/English, QR poster).
 BEST videos so far:\n{show(done[:5])}\nWEAKEST:\n{show(done[-5:])}
-Write 4 NEW scripts. Learn from the best hooks (what they promise, how short they are) and avoid what the weakest do. Every script needs a different idea from all of these titles:\n{chr(10).join(s['title'] for s in bank['scripts'])}
+Write 4 NEW scripts, one for each of these ideas, with your own new title and words:\n{chr(10).join('- '+i for i in ideas)}\nLearn from the best hooks (what they promise, how short they are) and avoid what the weakest do. The examples below only show the format: never reuse their titles, hooks or sentences.
 Rules: spoken text ("say") only in Devanagari, simple everyday Hindi, 150-300 characters in total. No price, no phone number, no ending: these are added later. No news, no claims about licences, punishment, government or numbers of stores: if you want news use a beat {{"fact":"rampur"}} or "amroha","lko","notice","h149" (one at most). Promise nothing the website does not do. Headings max 40 characters, one *highlight*.
 Same JSON format and the same scenes as these examples, icons only lic ph med qr ok x rs cal: {ex}
 Reply with a JSON list of 4 scripts."""
     try:
         sys.path.insert(0,str(ROOT));from autopilot.llm import ask
         new=json.loads(re.sub(r'^```\w*|```$','',ask(prompt,json_out=True,max_tokens=12000,retries=6).strip()))
-        st['learnt']=day;ok=0;titles={s['title'] for s in bank['scripts']}
+        ok=0;titles={s['title'] for s in bank['scripts']};hooks={s['beats'][0][0] for s in bank['scripts']}
         for s in new if isinstance(new,list) else new.get('scripts',[]):
-            why='duplicate' if s.get('title') in titles else bad_script(s,bank['facts'])
+            why='duplicate' if s.get('title') in titles or str((s.get('beats') or [{}])[0].get('say')) in hooks else bad_script(s,bank['facts'])
             print('new script:',why or 'accepted',str(s.get('title'))[:70])
             if not why: bank['scripts'].append({'id':f"g{day.replace('-','')}{ok}",'kind':s['kind'],'title':s['title'],'beats':s['beats']});ok+=1
-        return f'{ok} naye script likhe'
+        if ok: st['learnt']=day;bank['ideas_used']+=ideas
+        return f'{ok} naye script likhe' if ok else ''
     except Exception as e: print('learn failed',type(e).__name__,str(e)[:200]);return ''
 
 # ---------- voice ----------
