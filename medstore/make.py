@@ -115,7 +115,7 @@ def learn(bank,st):
     done.sort(key=lambda p:-p['views'])
     left=[i for i in IDEAS if i not in bank.setdefault('ideas_used',[])] or IDEAS;ideas=random.Random(day).sample(left,min(4,len(left)))
     show=lambda L:'\n'.join(f"- {p['views']} views | {p['kind']} | {p['title']} | hook: {p['hook']}" for p in L)
-    ex=json.dumps([{'kind':s['kind'],'title':s['title'],'beats':[{'say':b[0],'scene':b[1],'p':b[2]} for b in s['beats']]} for s in bank['scripts'] if s['id'] in('d1','s1','c1','m1')],ensure_ascii=False)
+    ex=json.dumps([{'kind':s['kind'],'title':s['title'],'beats':[{'say':b[0],'scene':b[1],'p':{k:v for k,v in b[2].items() if v is not None and k!='fs'}} for b in s['beats']]} for s in bank['scripts'] if s['id'] in('d1','s1','c1','m1')],ensure_ascii=False)
     prompt=f"""You write 25-second Hindi YouTube Shorts for owners of medical stores in Uttar Pradesh. They sell a website for the store (licence page, pharmacist page, weekly stock search, Hindi/English, QR poster).
 BEST videos so far:\n{show(done[:5])}\nWEAKEST:\n{show(done[-5:])}
 Write 4 NEW scripts, one for each of these ideas, with your own new title and words:\n{chr(10).join('- '+i for i in ideas)}\nLearn from the best hooks (what they promise, how short they are) and avoid what the weakest do. The examples below only show the format: never reuse their titles, hooks or sentences.
@@ -127,8 +127,12 @@ Reply with a JSON list of 4 scripts."""
         new=json.loads(re.sub(r'^```\w*|```$','',ask(prompt,json_out=True,max_tokens=12000,retries=6).strip()))
         ok=0;titles={s['title'] for s in bank['scripts']};hooks={s['beats'][0][0] for s in bank['scripts']}
         for s in new if isinstance(new,list) else new.get('scripts',[]):
+            if not isinstance(s,dict): continue
+            s['beats']=[b if isinstance(b,dict) else dict(zip(('say','scene','p'),b)) for b in s.get('beats') or [{}]]
+            for b in s['beats']:
+                if b.get('scene')!='cmp' and isinstance(b.get('p'),dict): b['p']={k:v for k,v in b['p'].items() if v is not None and k!='fs'}
             why='duplicate' if s.get('title') in titles or str((s.get('beats') or [{}])[0].get('say')) in hooks else bad_script(s,bank['facts'])
-            print('new script:',why or 'accepted',str(s.get('title'))[:70])
+            print('new script:',why or 'accepted',str(s.get('title'))[:70],'' if not why else json.dumps(s['beats'],ensure_ascii=False)[:500])
             if not why: bank['scripts'].append({'id':f"g{day.replace('-','')}{ok}",'kind':s['kind'],'title':s['title'],'beats':s['beats']});ok+=1
         if ok: st['learnt']=day;bank['ideas_used']+=ideas
         return f'{ok} naye script likhe' if ok else ''
