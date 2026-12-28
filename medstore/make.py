@@ -1,0 +1,243 @@
+"""Medical store website promo Shorts: one video per run.
+
+pick a script -> Viraj voice (ElevenLabs) -> film -> Telegram (Post / Skip, posts by itself after 10 min) -> YouTube (Bricks Clips)
+Learns: view counts of posted videos decide which kind of script comes next, and once a day new scripts are written like the best ones.
+MED_MODE: post (normal) | test (Telegram only, nothing goes to YouTube) | local (no voice, for checking the picture)
+"""
+import base64, json, math, os, random, re, subprocess, sys, time
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+import numpy as np, requests
+HERE=Path(__file__).resolve().parent;ROOT=HERE.parent;STATE=HERE/'state';STATE.mkdir(exist_ok=True)
+IST=timezone(timedelta(hours=5,minutes=30));MODE=os.getenv('MED_MODE','post')
+env=lambda k,d='':(os.getenv(k) or d).strip()
+SITES=['dukaan','parcha','strip','pramaan','board','chehra','capsule','dabba','sidebar','akhbaar','raat']
+VOICE='P1bg08DkjqiVEzOn76yG'   # ElevenLabs "Viraj - Rich and Soft"
+WAIT_MIN=10
+def load(p,d): return json.loads(p.read_text()) if p.exists() else d
+def save(p,x): p.write_text(json.dumps(x,ensure_ascii=False,indent=1))
+
+# ---------- telegram ----------
+def tg(m,**kw):
+    try: return requests.post(f"https://api.telegram.org/bot{env('TELEGRAM_BOT_TOKEN')}/{m}",timeout=180,**kw).json()
+    except Exception as e: print('telegram',m,type(e).__name__);return {}
+def say(t): tg('sendMessage',data={'chat_id':env('TELEGRAM_CHAT_ID'),'text':t,'disable_web_page_preview':'true'})
+def review(video,cap,key):
+    """'post', 'skip', or 'unsent' when Telegram never showed him the video."""
+    chat=env('TELEGRAM_CHAT_ID');u=tg('getUpdates',data={'offset':-1,'timeout':0}).get('result',[]);off=u[-1]['update_id']+1 if u else 0
+    d={'chat_id':chat,'caption':cap[:1000],'supports_streaming':'true'}
+    if MODE=='post': d['reply_markup']=json.dumps({'inline_keyboard':[[{'text':'✅ Abhi post karo','callback_data':'mp:'+key},{'text':'🗑 Mat daalo','callback_data':'ms:'+key}]]})
+    with open(video,'rb') as f: r=tg('sendVideo',data=d,files={'video':f})
+    if not r.get('ok'): print('sendVideo failed',str(r)[:200]);return 'unsent'
+    if MODE!='post': return 'skip'
+    end=time.time()+WAIT_MIN*60
+    while time.time()<end:
+        for u in tg('getUpdates',data={'offset':off,'timeout':40,'allowed_updates':'["callback_query"]'}).get('result',[]):
+            off=u['update_id']+1;c=u.get('callback_query')
+            if c and str(c['message']['chat']['id'])==chat and c.get('data','')[3:]==key:
+                ok=c['data'][:2]=='mp';tg('answerCallbackQuery',data={'callback_query_id':c['id'],'text':'Post ho raha hai' if ok else 'Nahi daala'});return 'post' if ok else 'skip'
+        time.sleep(1)
+    return 'post'
+
+# ---------- youtube ----------
+def yt(tok):
+    from google.oauth2.credentials import Credentials
+    from googleapiclient.discovery import build
+    return build('youtube','v3',cache_discovery=False,credentials=Credentials(None,refresh_token=env(tok),token_uri='https://oauth2.googleapis.com/token',client_id=env('YT_CLIENT_ID'),client_secret=env('YT_CLIENT_SECRET')))
+def upload(video,title,desc,tags):
+    from googleapiclient.http import MediaFileUpload
+    q=yt('YT_REFRESH_TOKEN').videos().insert(part='snippet,status',media_body=MediaFileUpload(str(video),chunksize=-1,resumable=True),body={
+        'snippet':{'title':title[:100],'description':desc,'tags':tags,'categoryId':'22','defaultLanguage':'hi','defaultAudioLanguage':'hi'},
+        'status':{'privacyStatus':'public','selfDeclaredMadeForKids':False,'containsSyntheticMedia':True}})
+    r=None
+    while r is None: _,r=q.next_chunk()
+    return r['id'],r['snippet'].get('channelTitle',''),r['status']['privacyStatus']
+def refresh_views(posted):
+    ids=[p['yt'] for p in posted if p.get('yt')][-50:]
+    if not ids: return ''
+    for tok in ('PROMO_YT_REFRESH_TOKEN','YT_REFRESH_TOKEN'):
+        if not env(tok): continue
+        try:
+            S={i['id']:i['statistics'] for i in yt(tok).videos().list(part='statistics',id=','.join(ids)).execute()['items']}
+            for p in posted:
+                if p.get('yt') in S: p['views']=int(S[p['yt']].get('viewCount',0));p['likes']=int(S[p['yt']].get('likeCount',0))
+            return 'ok'
+        except Exception as e: print('views via',tok,'failed:',type(e).__name__)
+    return 'no access'
+
+# ---------- scripts ----------
+def rate(posted):
+    """average log views per kind, only from videos at least a day old"""
+    k={}
+    for p in posted:
+        if 'views' in p and time.time()-p['t']>86400: k.setdefault(p['kind'],[]).append(math.log1p(p['views']))
+    return {a:sum(b)/len(b) for a,b in k.items()}
+def pick(bank,st,seed):
+    used={p['id'] for p in st['posted']}|set(st.get('skipped',[]));left=[s for s in bank['scripts'] if s['id'] not in used]
+    if not left: return None,0
+    recent=[p['kind'] for p in st['posted'][-2:]];pool=[s for s in left if s['kind'] not in recent] or left
+    r=rate(st['posted']);mid=sum(r.values())/len(r) if r else 0;rng=random.Random(seed)
+    w=[math.exp(.8*(r.get(s['kind'],mid)-mid)) for s in pool]
+    if not r: return pool[0],len(left)-1        # nothing learnt yet: go in the written order
+    return rng.choices(pool,w)[0],len(left)-1
+BAD=re.compile(r'लाइसेंस\s*(रद्द|निरस्त|कैंसल|सस्पेंड|जाएगा|छिन)|रद्द|निरस्त|कैंसल|सस्पेंड|जेल|जुर्मान|सील|छाप|पुलिस|सरकार|गारंटी|फ़्री|मुफ़्त|पक्का|अधिकृत|FSDA|एफ\s*एस|सबका|सभी मेडिकल|लखनऊ|अमरोहा|रामपुर|मौत|इलाज|नंबर वन|नंबर 1|लाख|करोड़|प्रतिशत|%')
+def bad_script(s,facts):
+    """Returns why a machine-written script is not allowed, or ''. News may only come from the checked facts."""
+    try:
+        if s['kind'] not in('faq','story','howto','demo','myth','check') or not 10<len(s['title'])<95: return 'kind/title'
+        if not 3<=len(s['beats'])<=5: return 'beats'
+        if not 130<=sum(len(b['say']) for b in s['beats'] if 'say' in b)<=330: return 'length'
+        out=[]
+        for i,b in enumerate(s['beats']):
+            if 'fact' in b:
+                if b['fact'] not in facts: return 'fact'
+                out.append(facts[b['fact']]);continue
+            c,p,t=b['scene'],b['p'],b['say']
+            if (i==0)!=(c=='hook'): return 'hook first'
+            allowed={'hook':{'h','art','tag'},'rows':{'h','i','num'},'cmp':{'h','l','r'},'chat':{'h','m'},'big':{'h'},'demo':{'h','v'},'spot':{'h','art'},'qr':{'h'}}
+            if c not in allowed or set(p)-allowed[c]: return 'scene '+c
+            txt=json.dumps(p,ensure_ascii=False)+t
+            if BAD.search(txt) or re.search(r'<|http|\d{3,}|₹',txt): return 'words'
+            if len(p['h'])>42 or p['h'].count('*')%2 or re.search('[A-Za-z]{4,}',t): return 'heading'
+            if 'art' in p and p['art'] not in('counter','team','consult','night','day','doctor'): return 'art'
+            if c=='hook' and 'art' not in p: return 'art'
+            if c=='rows' and not(2<=len(p['i'])<=5 and all(len(x)==2 and x[0] in('lic','ph','med','qr','ok','x','rs','cal','') and 0<len(x[1])<=27 for x in p['i'])): return 'rows'
+            if c=='cmp' and not all(len(p[k])==4 and all(len(x)<=19 for x in p[k]) for k in 'lr'): return 'cmp'
+            if c=='chat' and not(2<=len(p['m'])<=4 and all(x[0] in(0,1) and len(x[1])<=44 for x in p['m'])): return 'chat'
+            if c=='demo' and not(p['v'] and set(p['v'])<={'home','lic','ph','stock','find','visit'}): return 'demo'
+            out.append([t,c,p])
+        s['beats']=out;return '' if not BAD.search(s['title']) and not re.search(r'\d{3,}|<',s['title']) else 'title'
+    except Exception as e: return 'format '+type(e).__name__
+def learn(bank,st):
+    """Once a day: write a few new scripts, modelled on what got views."""
+    day=datetime.now(IST).strftime('%F')
+    done=[p for p in st['posted'] if 'views' in p and time.time()-p['t']>86400]
+    if st.get('learnt')==day or len(done)<4: return ''
+    st['learnt']=day;done.sort(key=lambda p:-p['views'])
+    show=lambda L:'\n'.join(f"- {p['views']} views | {p['kind']} | {p['title']} | hook: {p['hook']}" for p in L)
+    ex=json.dumps([{'kind':s['kind'],'title':s['title'],'beats':[{'say':b[0],'scene':b[1],'p':b[2]} for b in s['beats']]} for s in bank['scripts'] if s['id'] in('d1','s1','c1','m1')],ensure_ascii=False)
+    prompt=f"""You write 25-second Hindi YouTube Shorts for owners of medical stores in Uttar Pradesh. They sell a website for the store (licence page, pharmacist page, weekly stock search, Hindi/English, QR poster).
+BEST videos so far:\n{show(done[:5])}\nWEAKEST:\n{show(done[-5:])}
+Write 4 NEW scripts. Learn from the best hooks (what they promise, how short they are) and avoid what the weakest do. Every script needs a different idea from all of these titles:\n{chr(10).join(s['title'] for s in bank['scripts'])}
+Rules: spoken text ("say") only in Devanagari, simple everyday Hindi, 150-300 characters in total. No price, no phone number, no ending: these are added later. No news, no claims about licences, punishment, government or numbers of stores: if you want news use a beat {{"fact":"rampur"}} or "amroha","lko","notice","h149" (one at most). Promise nothing the website does not do. Headings max 40 characters, one *highlight*.
+Same JSON format and the same scenes as these examples, icons only lic ph med qr ok x rs cal: {ex}
+Reply with a JSON list of 4 scripts."""
+    try:
+        sys.path.insert(0,str(ROOT));from autopilot.llm import ask
+        new=json.loads(re.sub(r'^```\w*|```$','',ask(prompt,json_out=True,max_tokens=12000,retries=2).strip()))
+        ok=0;titles={s['title'] for s in bank['scripts']}
+        for s in new if isinstance(new,list) else new.get('scripts',[]):
+            why='duplicate' if s.get('title') in titles else bad_script(s,bank['facts'])
+            print('new script:',why or 'accepted',str(s.get('title'))[:70])
+            if not why: bank['scripts'].append({'id':f"g{day.replace('-','')}{ok}",'kind':s['kind'],'title':s['title'],'beats':s['beats']});ok+=1
+        return f'{ok} naye script likhe'
+    except Exception as e: print('learn failed',type(e).__name__,str(e)[:200]);return ''
+
+# ---------- voice ----------
+def voice(text,work):
+    """-> [[word,start,end,char index]] and vo.wav; pauses shortened a little"""
+    if MODE=='local':
+        W=[];t=.05
+        for m in re.finditer(r'\S+',text): d=.085*len(m[0]);W.append([m[0],t,t+d,m.start()]);t+=d+(.25 if m[0][-1] in '।?!' else .04)
+        subprocess.run(['ffmpeg','-y','-loglevel','error','-f','lavfi','-i',f'sine=220:d={t}','-ar','48000','-ac','1',str(work/'vo.wav')],check=True);return W,t
+    why='koi key nahi'
+    for k in dict.fromkeys(x for x in (env('PROMO_ELEVENLABS_API_KEY'),env('ELEVENLABS_API_KEY')) if x):
+        r=requests.post(f'https://api.elevenlabs.io/v1/text-to-speech/{VOICE}/with-timestamps',params={'output_format':'mp3_44100_128'},headers={'xi-api-key':k},timeout=240,
+            json={'text':text,'model_id':'eleven_v4','voice_settings':{'stability':.5,'similarity_boost':.75,'use_speaker_boost':True}})
+        if r.status_code==200: break
+        try: why=str(r.json()['detail'].get('status') or r.json()['detail'].get('message'))
+        except Exception: why=str(r.status_code)
+        print('ElevenLabs',r.status_code,why)
+    else: raise RuntimeError('Viraj ki awaaz nahi bani: '+why)
+    J=r.json();(work/'raw.mp3').write_bytes(base64.b64decode(J['audio_base64']));a=J['alignment'];C,s,e=a['characters'],a['character_start_times_seconds'],a['character_end_times_seconds']
+    if ''.join(C)!=text: print('note: alignment text differs',len(''.join(C)),len(text))
+    subprocess.run(['ffmpeg','-y','-loglevel','error','-i',str(work/'raw.mp3'),'-ac','1','-ar','48000','-f','s16le',str(work/'raw.pcm')],check=True)
+    x=np.fromfile(work/'raw.pcm','<i2');W=[]
+    for m in re.finditer(r'\S+',''.join(C)): W.append([m[0],s[m.start()],e[m.end()-1],m.start()])
+    # shorten silent pauses to .2 s, found in the sound itself
+    h=480;lv=np.array([np.abs(x[i:i+h].astype(float)).mean() for i in range(0,len(x)-h,h)]);quiet=lv<max(60,lv.max()*.012);cuts=[];i=0
+    while i<len(quiet):
+        j=i
+        while j<len(quiet) and quiet[j]: j+=1
+        if j-i>28: cuts.append((i*h+4800,j*h-4800))      # keeps .1 s on both sides
+        i=max(j,i+1)
+    keep=np.ones(len(x),bool)
+    for p,q in cuts: keep[p:q]=False
+    cum=np.concatenate([[0],np.cumsum(keep)]);mp=lambda t:float(cum[min(len(x),max(0,int(t*48000)))])/48000
+    x[keep].tofile(work/'cut.pcm');T=1.06
+    subprocess.run(['ffmpeg','-y','-loglevel','error','-f','s16le','-ar','48000','-ac','1','-i',str(work/'cut.pcm'),'-af',f'atempo={T}','-ar','48000',str(work/'vo.wav')],check=True)
+    return [[w,mp(a)/T,mp(b)/T,c] for w,a,b,c in W],keep.sum()/48000/T
+SHOW=[('क्यू आर','QR'),('ओ टी पी','OTP'),('तेईस सौ निन्यानवे रुपये','₹2,399'),('दो हज़ार तीन सौ निन्यानवे','₹2,399'),('एक सौ उनचास','149'),('पैंतालीस','45'),('बत्तीस','32'),('बारह घंटे','12 घंटे')]
+def captions(W):
+    out=[];i=0
+    while i<len(W):                       # spoken words -> what is written on screen
+        for k,v in SHOW:
+            n=len(k.split());got=' '.join(w[0] for w in W[i:i+n]);tail=re.sub(r'.*?([,।?!]*)$',r'\1',got)
+            if got.rstrip(',।?!')==k: 
+                v+=tail;parts=v.split(' ');a,b=W[i][1],W[i+n-1][2]
+                out+=[[p,a+(b-a)*q/len(parts),a+(b-a)*(q+1)/len(parts)] for q,p in enumerate(parts)];i+=n;break
+        else: out.append(W[i][:3]);i+=1
+    caps=[];cur=[]
+    for w in out:
+        if cur and (len(' '.join(c[0] for c in cur))+len(w[0])>21 or len(cur)>=4 or cur[-1][0][-1] in '।?!,' and len(cur)>1 or cur[-1][0][-1] in '।?!'): caps.append(cur);cur=[]
+        cur.append(w)
+    if cur: caps.append(cur)
+    return [{'s':c[0][1],'e':min(caps[i+1][0][1] if i+1<len(caps) else 1e9,c[-1][2]+.6),'w':c} for i,c in enumerate(caps)]
+
+# ---------- film ----------
+def film(script,n,bank,work):
+    work.mkdir(parents=True,exist_ok=True);cta=bank['cta'][n%len(bank['cta'])]
+    B=script['beats']+[[bank['price'][n%len(bank['price'])],'price',{}],[cta[0],'cta',{'h':cta[1],'art':['consult','team','doctor','counter'][n%4]}]]
+    if script['kind']=='offer': B=script['beats']+[['लाइफ़टाइम एक्सेस के साथ, बारह घंटे में तैयार।','price',{}],B[-1]]
+    text='';at=[]
+    for b in B: at.append(len(text));text+=b[0]+' '
+    text=text.strip();W,_=voice(text,work);st=[]
+    for c in at: st.append(next(w[1] for w in W if w[3]>=c))
+    st=[0]+[max(0,s-.08) for s in st[1:]];T=round(max(W[-1][2]+1.6,st[-1]+6.5),2);D=[b-a for a,b in zip(st,st[1:]+[T])]
+    now=datetime.now(IST).replace(hour=11,minute=0,second=0,microsecond=0)
+    (HERE/'site_now.html').write_text((HERE/'sites'/(SITES[n%len(SITES)]+'.html')).read_text().replace('2026-12-28',now.strftime('%F')))
+    save(work/'plan.json',{'beats':[{'scene':b[1],'p':b[2],'start':s,'dur':d} for b,s,d in zip(B,st,D)],'caps':captions(W),'theme':n*3%7,'seed':n,'now':now.isoformat()})
+    N=int(T*30);H=N//2;t0=time.time()
+    P=[subprocess.Popen([sys.executable,str(HERE/'render.py'),str(work),str(a),str(z),str(9701+i)]) for i,(a,z) in enumerate(((0,H),(H,N)))]
+    if any([p.wait() for p in P]): raise RuntimeError('render failed')
+    from medstore.music import make
+    make(work/'music.wav',N/30,st,[b[1] for b in B],1000+n)
+    (work/'l.txt').write_text(f'file p00000.mp4\nfile p{H:05d}.mp4\n');out=work/f"medical-{script['id']}.mp4"
+    subprocess.run(['ffmpeg','-y','-loglevel','error','-f','concat','-i',str(work/'l.txt'),'-i',str(work/'music.wav'),'-i',str(work/'vo.wav'),'-filter_complex',
+        '[2:a]highpass=f=75,loudnorm=I=-16:TP=-2,aresample=48000,apad,asplit[v][k];[1:a]volume=0.42[m];[m][k]sidechaincompress=threshold=0.03:ratio=6:attack=20:release=350[d];[v][d]amix=inputs=2:duration=first:normalize=0,loudnorm=I=-14:TP=-1.5,aresample=48000[a]',
+        '-map','0:v','-map','[a]','-c:v','copy','-c:a','aac','-b:a','160k','-t',f'{N/30:.3f}','-movflags','+faststart',str(out)],check=True)
+    print(f'{out.name} {N/30:.1f}s, {len(text)} characters, rendered in {time.time()-t0:.0f}s');return out,len(text)
+DESC="""{t}
+
+मेडिकल स्टोर की पूरी वेबसाइट और QR पोस्टर: ₹2,399, लाइफटाइम एक्सेस।
+लाइसेंस, फार्मासिस्ट और स्टॉक की पूरी जानकारी मिलने के 12 घंटे में तैयार।
+कॉल या WhatsApp: 86966 40407
+
+निजी सेवा, सरकार या FSDA से जुड़ी नहीं। आपकी दुकान पर कौन सा नियम लागू है, अपने औषधि निरीक्षक से जाँचें। आवाज़ कंप्यूटर से बनी है।
+{src}
+{tags}"""
+TAGS=['#medicalstore','#pharmacy','#chemist','#UPFSDA','#uttarpradesh','#qrcode','#pharmacist','#medicalshop','#website','#lucknow','#noida','#smallbusiness']
+def main():
+    bank=load(HERE/'scripts.json',{});st=load(STATE/'state.json',{'n':0,'posted':[],'skipped':[]});n=st['n']
+    if MODE=='local': s=next(x for x in bank['scripts'] if x['id']==sys.argv[1]);return print(film(s,int(sys.argv[2]),bank,Path(sys.argv[3])))
+    stats=refresh_views(st['posted']);note=learn(bank,st) if MODE=='post' else '';save(HERE/'scripts.json',bank)
+    s,left=pick(bank,st,n)
+    if not s: say('📭 Medical store Shorts: saare script khatam. Claude se naye script likhwao.');save(STATE/'state.json',st);return
+    try: video,chars=film(s,n,bank,ROOT/'output'/'medstore'/s['id'])
+    except Exception as e:
+        t=str(e);say('⚠️ Medical store Short nahi bana: '+t[:300]+('\nElevenLabs ke credits ya plan check karo. Agle slot par phir koshish hogi.' if 'Viraj' in t else ''));save(STATE/'state.json',st);raise
+    title=s['title']+(' #shorts' if len(s['title'])<90 else '');src=sorted({b[2]['src'] for b in s['beats'] if b[2].get('src')})
+    tags=random.Random(n).sample(TAGS,6);desc=DESC.format(t=s['title'],src=('ख़बर: '+'; '.join(src)+'\n') if src else '',tags=' '.join(tags))
+    tested=[p for p in st['posted'] if 'views' in p];top=max(tested,key=lambda p:p['views'],default=None)
+    cap=f"💊 {title}\n\n"+(f'{WAIT_MIN} minute mein jawab nahi diya to YouTube par chala jayega.' if MODE=='post' else 'TEST: ye YouTube par NAHI jayega.')+f'\nScript bache: {left} | awaaz: {chars} characters'+(f'\nAb tak sabse zyada: {top["views"]} views, {top["title"][:50]}' if top else '')+(f'\n{note}' if note else '')
+    ans=review(video,cap,f"{s['id']}{n}")
+    if MODE!='post': print('test sent:',ans);return
+    st['n']=n+1
+    if ans=='post':
+        vid,ch,priv=upload(video,title,desc,[t[1:] for t in tags]+['मेडिकल स्टोर','QR कोड'])
+        st['posted'].append({'id':s['id'],'kind':s['kind'],'title':s['title'],'hook':s['beats'][0][0],'yt':vid,'t':time.time()});save(STATE/'state.json',st)
+        print('posted',vid,ch,priv);say(f"✅ {ch} par post ho gaya{'' if priv=='public' else ' ('+priv+')'}:\nhttps://youtube.com/shorts/{vid}")
+    elif ans=='skip': st['skipped'].append(s['id'])
+    else: print('not posted: the video never reached Telegram')
+    save(STATE/'state.json',st)
+if __name__=='__main__': main()

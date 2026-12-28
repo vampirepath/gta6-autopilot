@@ -8,3 +8,5 @@ __pycache__/
 .venv/
 library/stills/
 promo/assets/_*.html
+
+medstore/site_now.html
