@@ -51,6 +51,7 @@ jobs:
                git add medstore/state/last_slot.txt; git commit -qm "medstore: slot $SLOT"; git pull -q --rebase && git push -q;;
           esac
           echo "mode=$MODE" >> $GITHUB_OUTPUT
+          echo "id=$(sed -n 2p medstore/test_request.txt | grep -xE '[a-z0-9]+' || true)" >> $GITHUB_OUTPUT
       - uses: actions/setup-python@v5
         if: steps.gate.outputs.mode
         with: { python-version: "3.12" }
@@ -59,11 +60,12 @@ jobs:
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
           pip install -q numpy scipy requests pyyaml python-dotenv playwright google-api-python-client google-auth kokoro-onnx soundfile
-          python -m playwright install --with-deps chromium > /dev/null
+          [ -x /usr/bin/google-chrome ] || python -m playwright install --with-deps chromium > /dev/null
       - name: Make, show on Telegram, post
         if: steps.gate.outputs.mode
         env:
           MED_MODE: ${{ steps.gate.outputs.mode == 'kokoro' && 'test' || steps.gate.outputs.mode }}
+          MED_ID: ${{ steps.gate.outputs.id }}
           MED_VOICE: ${{ steps.gate.outputs.mode == 'kokoro' && 'kokoro' || '' }}
         run: python -m medstore.make
       - name: Keep the video for 7 days
@@ -74,7 +76,7 @@ jobs:
         if: steps.gate.outputs.mode == 'test'
         run: |
           V=$(find output/medstore -name 'medical-*.mp4' | head -1); [ -n "$V" ] || exit 0
-          D=$(mktemp -d); cp "$V" $D/; cd $D && git init -q -b medstore-preview && git config user.name medstore-bot && git config user.email medstore-bot@users.noreply.github.com
+          D=$(mktemp -d); cp "$V" $D/; cp "$(dirname "$V")/vo.wav" "$(dirname "$V")/plan.json" $D/ || true; cd $D && git init -q -b medstore-preview && git config user.name medstore-bot && git config user.email medstore-bot@users.noreply.github.com
           git add . && git commit -qm preview && git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" medstore-preview
       - name: Remember what was posted
         if: always() && steps.gate.outputs.mode == 'post'

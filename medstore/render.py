@@ -9,7 +9,7 @@ def main(still,work,a,z,port):
     work=Path(work);threading.Thread(target=http.server.ThreadingHTTPServer(('127.0.0.1',port),functools.partial(Q,directory=str(HERE))).serve_forever,daemon=True).start()
     D=json.loads((work/'plan.json').read_text())
     with sync_playwright() as p:
-        b=p.chromium.launch();g=b.new_page(viewport={'width':1080,'height':1920},timezone_id='Asia/Kolkata');err=[]
+        b=p.chromium.launch(channel='chrome') if Path('/usr/bin/google-chrome').exists() else p.chromium.launch();g=b.new_page(viewport={'width':1080,'height':1920},timezone_id='Asia/Kolkata');err=[]
         g.on('pageerror',lambda e:err.append(str(e)));g.route('**/fonts.g*/**',lambda r:r.abort())
         g.clock.set_fixed_time(D['now']);g.goto(f'http://127.0.0.1:{port}/film.html');wide=g.evaluate('d=>boot(d)',D)
         if wide: print('WIDE',wide)

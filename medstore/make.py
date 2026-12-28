@@ -224,10 +224,10 @@ def film(script,n,bank,work):
     for b in B: at.append(len(text));text+=b[0]+' '
     text=text.strip();W,_=voice(text,work);st=[]
     for c in at: st.append(next(w[1] for w in W if w[3]>=c))
-    st=[0]+[max(0,s-.08) for s in st[1:]];T=round(max(W[-1][2]+1.0,st[-1]+(4.2 if B[-1][2].get('soft') else 6.5)),2);D=[b-a for a,b in zip(st,st[1:]+[T])]
+    st=[0]+[max(0,s-.08) for s in st[1:]];T=round(max(W[-1][2]+1.0,st[-1]+(4.2 if B[-1][2].get('soft') else 5.2)),2);D=[b-a for a,b in zip(st,st[1:]+[T])]
     now=datetime.now(IST).replace(hour=11,minute=0,second=0,microsecond=0)
     (HERE/'site_now.html').write_text((HERE/'sites'/(SITES[n%len(SITES)]+'.html')).read_text().replace('2026-12-28',now.strftime('%F')))
-    save(work/'plan.json',{'beats':[{'scene':b[1],'p':b[2],'start':s,'dur':d} for b,s,d in zip(B,st,D)],'caps':captions(W),'theme':n*3%7,'seed':n,'now':now.isoformat()})
+    save(work/'plan.json',{'beats':[{'scene':b[1],'p':b[2],'start':s,'dur':d} for b,s,d in zip(B,st,D)],'caps':captions(W),'theme':n*3%7,'style':env('MED_STYLE') or script.get('style') or bank.get('style',''),'seed':n,'now':now.isoformat()})
     N=int(T*30);H=N//2;t0=time.time()
     P=[subprocess.Popen([sys.executable,str(HERE/'render.py'),str(work),str(a),str(z),str(9701+i)]) for i,(a,z) in enumerate(((0,H),(H,N)))]
     if any([p.wait() for p in P]): raise RuntimeError('render failed')
@@ -272,6 +272,7 @@ def main():
     stats=refresh_views(st);print('views:',stats);note=learn(bank,st) if MODE=='post' else '';save(HERE/'scripts.json',bank)
     s,left=pick(bank,st,n)
     if left<=3 and s: say(f'📝 Medical store Shorts: sirf {left} script bache hain. Claude ka roz wala kaam check karo.')
+    if MODE=='test' and env('MED_ID'): s=next(x for x in bank['scripts'] if x['id']==env('MED_ID'))
     if not s: say('📭 Medical store Shorts: saare script khatam. Claude se naye script likhwao.');save(STATE/'state.json',st);return
     try: video,chars=film(s,n,bank,ROOT/'output'/'medstore'/s['id'])
     except Exception as e:
