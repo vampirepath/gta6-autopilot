@@ -141,8 +141,28 @@ Reply with a JSON list of 4 scripts."""
     except Exception as e: print('learn failed',type(e).__name__,str(e)[:200]);return ''
 
 # ---------- voice ----------
+KOKORO='hm_omega'               # free backup voice (Hindi, male); the other one is hm_psi
+KFILES='https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/'
+USED={'voice':'Viraj'}
+def kokoro(text,work):
+    """Free voice for when ElevenLabs can't make one (credits finished, plan, outage). Spoken sentence by sentence, so timing stays right."""
+    from kokoro_onnx import Kokoro
+    d=Path.home()/'.cache'/'kokoro';d.mkdir(parents=True,exist_ok=True)
+    for f in ('kokoro-v1.0.int8.onnx','voices-v1.0.bin'):
+        if not (d/f).exists(): subprocess.run(['curl','-sSfL','--retry','4','-o',str(d/(f+'.part')),KFILES+f],check=True);(d/(f+'.part')).rename(d/f)
+    K=Kokoro(str(d/'kokoro-v1.0.int8.onnx'),str(d/'voices-v1.0.bin'));W=[];parts=[];t=0.0;sr=24000
+    for m in re.finditer(r'[^।?!]+[।?!]*',text):
+        if not m[0].strip(): continue
+        a,sr=K.create(m[0].strip(),voice=KOKORO,speed=1.12,lang='hi');dur=len(a)/sr
+        ws=[(x[0],m.start()+x.start()) for x in re.finditer(r'\S+',m[0])];w=[len(x)+1.5+(3 if x[-1]==',' else 0) for x,_ in ws];c=0;u=dur/sum(w)
+        for (x,p),q in zip(ws,w): W.append([x,t+c*u,t+(c+q-1)*u,p]);c+=q
+        parts+=[a,np.zeros(int(.16*sr),a.dtype)];t+=dur+.16
+    import soundfile as sf
+    sf.write(work/'k.wav',np.concatenate(parts),sr);subprocess.run(['ffmpeg','-y','-loglevel','error','-i',str(work/'k.wav'),'-ar','48000','-ac','1',str(work/'vo.wav')],check=True)
+    USED['voice']='Kokoro (free)';return W,t
 def voice(text,work):
     """-> [[word,start,end,char index]] and vo.wav; pauses shortened a little"""
+    if env('MED_VOICE')=='kokoro': return kokoro(text,work)
     if MODE=='local':
         W=[];t=.05
         for m in re.finditer(r'\S+',text): d=.085*len(m[0]);W.append([m[0],t,t+d,m.start()]);t+=d+(.25 if m[0][-1] in '।?!' else .04)
@@ -155,7 +175,9 @@ def voice(text,work):
         try: why=str(r.json()['detail'].get('status') or r.json()['detail'].get('message'))
         except Exception: why=str(r.status_code)
         print('ElevenLabs',r.status_code,why)
-    else: raise RuntimeError('Viraj ki awaaz nahi bani: '+why)
+    else:
+        print('ElevenLabs could not speak:',why,'-> Kokoro');USED['why']=why
+        return kokoro(text,work)
     J=r.json();(work/'raw.mp3').write_bytes(base64.b64decode(J['audio_base64']));a=J['alignment'];C,s,e=a['characters'],a['character_start_times_seconds'],a['character_end_times_seconds']
     if ''.join(C)!=text: print('note: alignment text differs',len(''.join(C)),len(text))
     subprocess.run(['ffmpeg','-y','-loglevel','error','-i',str(work/'raw.mp3'),'-ac','1','-ar','48000','-f','s16le',str(work/'raw.pcm')],check=True)
@@ -253,12 +275,12 @@ def main():
     if not s: say('📭 Medical store Shorts: saare script khatam. Claude se naye script likhwao.');save(STATE/'state.json',st);return
     try: video,chars=film(s,n,bank,ROOT/'output'/'medstore'/s['id'])
     except Exception as e:
-        t=str(e);say('⚠️ Medical store Short nahi bana: '+t[:300]+('\nElevenLabs ke credits ya plan check karo. Agle slot par phir koshish hogi.' if 'Viraj' in t else ''));save(STATE/'state.json',st);raise
+        t=str(e);say('⚠️ Medical store Short nahi bana: '+t[:300]+'\nAgle slot par phir koshish hogi.');save(STATE/'state.json',st);raise
     title=s['title']+(' #shorts' if len(s['title'])<90 else '');src=sorted({b[2]['src'] for b in s['beats'] if b[2].get('src')})
     tags=random.Random(n).sample(TAGS,6);desc=DESC.format(t=s['title'],src=('स्रोत: '+'; '.join(src)+'\n') if src else '',tags=' '.join(tags))
     tested=[p for p in st['posted'] if 'views' in p];top=max(tested,key=lambda p:p['views'],default=None)
     auto=s['id'].startswith('g')
-    cap=f"💊 {title}\n\n"+('Ye script Gemini ne likhi hai: aap ✅ dabaoge tabhi post hogi (10 minute).' if auto and MODE=='post' else f'{WAIT_MIN} minute mein jawab nahi diya to YouTube par chala jayega.' if MODE=='post' else 'TEST: ye YouTube par NAHI jayega.')+f'\nScript bache: {left} | awaaz: {chars} characters'+(f'\nAb tak sabse zyada: {top["views"]} views, {top["title"][:50]}' if top else '')+(f'\n{note}' if note else '')
+    cap=f"💊 {title}\n\n"+('Ye script Gemini ne likhi hai: aap ✅ dabaoge tabhi post hogi (10 minute).' if auto and MODE=='post' else f'{WAIT_MIN} minute mein jawab nahi diya to YouTube par chala jayega.' if MODE=='post' else 'TEST: ye YouTube par NAHI jayega.')+f'\nScript bache: {left} | awaaz: {USED["voice"]}, {chars} characters'+(f'\n⚠️ Viraj nahi bana ({USED["why"]}), isliye free Kokoro awaaz lagi.' if USED.get('why') else '')+(f'\nAb tak sabse zyada: {top["views"]} views, {top["title"][:50]}' if top else '')+(f'\n{note}' if note else '')
     ans=review(video,cap,f"{s['id']}{n}",'skip' if auto else 'post')
     if MODE!='post': print('test sent:',ans);return
     st['n']=n+1

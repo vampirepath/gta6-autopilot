@@ -23,3 +23,6 @@ The job "Medical Store Shorts" posts 3 a day (times in `slots.py`) to the YouTub
 
 ## Check, then push
 `pip install numpy scipy requests pyyaml python-dotenv playwright` ; `python -m medstore.check <new ids>` must print ALL OK. Look at the pictures. Commit only `medstore/scripts.json` to main.
+
+## Voice
+Viraj (ElevenLabs) first. If it fails for any reason, for example credits finished, `make.py` uses the free Kokoro voice (hm_omega) by itself and says so on Telegram. As soon as credits are back it returns to Viraj. The owner asked for this on 28 Dec 2026.

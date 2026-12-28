@@ -43,7 +43,7 @@ jobs:
         id: gate
         run: |
           case "${{ github.event_name }}" in
-            push) MODE=$(head -1 medstore/test_request.txt | grep -xE 'test|check|post' || echo check);;  # check = no voice, no video
+            push) MODE=$(head -1 medstore/test_request.txt | grep -xE 'test|check|post|kokoro' || echo check);;  # check = no voice, no video
             workflow_dispatch) if [ "$INPUT_MODE" = "post" ]; then MODE=post; else MODE=test; fi;;
             *) SLOT=$(python3 medstore/slots.py); echo "due slot: '$SLOT'"; [ -n "$SLOT" ] || exit 0
                MODE=post; echo "$SLOT" > medstore/state/last_slot.txt
@@ -58,12 +58,13 @@ jobs:
         if: steps.gate.outputs.mode
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
-          pip install -q numpy scipy requests pyyaml python-dotenv playwright google-api-python-client google-auth
+          pip install -q numpy scipy requests pyyaml python-dotenv playwright google-api-python-client google-auth kokoro-onnx soundfile
           python -m playwright install --with-deps chromium > /dev/null
       - name: Make, show on Telegram, post
         if: steps.gate.outputs.mode
         env:
-          MED_MODE: ${{ steps.gate.outputs.mode }}
+          MED_MODE: ${{ steps.gate.outputs.mode == 'kokoro' && 'test' || steps.gate.outputs.mode }}
+          MED_VOICE: ${{ steps.gate.outputs.mode == 'kokoro' && 'kokoro' || '' }}
         run: python -m medstore.make
       - name: Keep the video for 7 days
         if: always() && steps.gate.outputs.mode
