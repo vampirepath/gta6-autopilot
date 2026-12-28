@@ -27,3 +27,4 @@ The job "Medical Store Shorts" posts 3 a day (times in `slots.py`) to the YouTub
 
 ## Voice
 Viraj (ElevenLabs) first. If it fails for any reason, for example credits finished, `make.py` uses the free Kokoro voice (hm_omega) by itself and says so on Telegram. As soon as credits are back it returns to Viraj. The owner asked for this on 28 Dec 2026.
+Owner's rule for the voice: no gaps between sentences, tempo 1.10x. Both voices do this; don't change it.

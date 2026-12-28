@@ -153,10 +153,10 @@ def kokoro(text,work):
     K=Kokoro(str(d/'kokoro-v1.0.int8.onnx'),str(d/'voices-v1.0.bin'));W=[];parts=[];t=0.0;sr=24000
     for m in re.finditer(r'[^।?!]+[।?!]*',text):
         if not m[0].strip(): continue
-        a,sr=K.create(m[0].strip(),voice=KOKORO,speed=1.12,lang='hi');dur=len(a)/sr
+        a,sr=K.create(m[0].strip(),voice=KOKORO,speed=1.10,lang='hi',clause_pause=.03);loud=np.where(np.abs(a)>.012)[0];a=a[max(0,loud[0]-240):loud[-1]+480];dur=len(a)/sr
         ws=[(x[0],m.start()+x.start()) for x in re.finditer(r'\S+',m[0])];w=[len(x)+1.5+(3 if x[-1]==',' else 0) for x,_ in ws];c=0;u=dur/sum(w)
         for (x,p),q in zip(ws,w): W.append([x,t+c*u,t+(c+q-1)*u,p]);c+=q
-        parts+=[a,np.zeros(int(.16*sr),a.dtype)];t+=dur+.16
+        parts+=[a,np.zeros(int(.05*sr),a.dtype)];t+=dur+.05
     import soundfile as sf
     sf.write(work/'k.wav',np.concatenate(parts),sr);subprocess.run(['ffmpeg','-y','-loglevel','error','-i',str(work/'k.wav'),'-ar','48000','-ac','1',str(work/'vo.wav')],check=True)
     USED['voice']='Kokoro (free)';return W,t
@@ -183,17 +183,17 @@ def voice(text,work):
     subprocess.run(['ffmpeg','-y','-loglevel','error','-i',str(work/'raw.mp3'),'-ac','1','-ar','48000','-f','s16le',str(work/'raw.pcm')],check=True)
     x=np.fromfile(work/'raw.pcm','<i2');W=[]
     for m in re.finditer(r'\S+',''.join(C)): W.append([m[0],s[m.start()],e[m.end()-1],m.start()])
-    # shorten silent pauses to .2 s, found in the sound itself
-    h=480;lv=np.array([np.abs(x[i:i+h].astype(float)).mean() for i in range(0,len(x)-h,h)]);quiet=lv<max(60,lv.max()*.012);cuts=[];i=0
+    # no gaps: every silent pause is cut down to .06 s, found in the sound itself (the owner wants it this way)
+    h=240;lv=np.array([np.abs(x[i:i+h].astype(float)).mean() for i in range(0,len(x)-h,h)]);quiet=lv<max(90,lv.max()*.022);cuts=[];i=0
     while i<len(quiet):
         j=i
         while j<len(quiet) and quiet[j]: j+=1
-        if j-i>28: cuts.append((i*h+4800,j*h-4800))      # keeps .1 s on both sides
+        if j-i>16: cuts.append((i*h+1440,j*h-1440))      # keeps .03 s on both sides
         i=max(j,i+1)
     keep=np.ones(len(x),bool)
     for p,q in cuts: keep[p:q]=False
     cum=np.concatenate([[0],np.cumsum(keep)]);mp=lambda t:float(cum[min(len(x),max(0,int(t*48000)))])/48000
-    x[keep].tofile(work/'cut.pcm');T=1.12
+    x[keep].tofile(work/'cut.pcm');T=1.10
     subprocess.run(['ffmpeg','-y','-loglevel','error','-f','s16le','-ar','48000','-ac','1','-i',str(work/'cut.pcm'),'-af',f'atempo={T}','-ar','48000',str(work/'vo.wav')],check=True)
     return [[w,mp(a)/T,mp(b)/T,c] for w,a,b,c in W],keep.sum()/48000/T
 SHOW=[('दो हज़ार सत्ताईस','2027'),('एच वन','H1'),('नॉट फ़ॉर सेल','NOT FOR SALE'),('दो हज़ार पच्चीस','2025'),('बाईस सितंबर','22 सितंबर'),('जीएसटी','GST'),('दो प्रतिशत','2%'),('पाँच प्रतिशत','5%'),('अठारह प्रतिशत','18%'),('इकतीस मार्च','31 मार्च'),('तीन सौ','300'),('क्यू आर','QR'),('ओ टी पी','OTP'),('तेईस सौ निन्यानवे रुपये','₹2,399'),('दो हज़ार तीन सौ निन्यानवे','₹2,399'),('एक सौ उनचास','149'),('पैंतालीस','45'),('बत्तीस','32'),('बारह घंटे','12 घंटे')]
