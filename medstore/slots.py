@@ -1,11 +1,15 @@
-"""Prints the post time that is due now (India time), or nothing. GitHub's timer is often late, so the job wakes every 30 minutes and asks."""
+"""Which post times in the next 26 hours still have no video? Videos are made ahead and YouTube makes them public at the exact time,
+so it doesn't matter that GitHub's timer is often hours late. Prints how many are open."""
+import json
 from datetime import datetime,timedelta,timezone
 from pathlib import Path
-TIMES=['08:40','13:10','19:40']      # <- change the three post times here
-IST=timezone(timedelta(hours=5,minutes=30));F=Path(__file__).resolve().parent/'state'/'last_slot.txt'
-def due(now=None,last=None):
-    now=now or datetime.now(IST);last=F.read_text().strip() if last is None and F.exists() else (last or '')
-    s=max(x for d in (now-timedelta(days=1),now) for t in TIMES if (x:=d.strftime('%Y-%m-%dT')+t)<=now.strftime('%Y-%m-%dT%H:%M'))
-    # a slot missed by more than 4 hours is dropped, so posts never bunch up
-    return s if s>last and now-datetime.fromisoformat(s).replace(tzinfo=IST)<timedelta(hours=4) else ''
-if __name__=='__main__': print(due())
+TIMES=['08:40','13:10','19:40']      # <- change the three post times here (India time)
+IST=timezone(timedelta(hours=5,minutes=30));S=Path(__file__).resolve().parent/'state'/'state.json'
+def open_slots(st,now=None):
+    now=now or datetime.now(IST);done=set(st.get('slots',[]));out=[]
+    for d in (0,1,2):
+        for t in TIMES:
+            k=(now+timedelta(days=d)).strftime('%Y-%m-%dT')+t;w=datetime.fromisoformat(k).replace(tzinfo=IST)
+            if now+timedelta(minutes=5)<w<now+timedelta(hours=26) and k not in done: out.append(k)
+    return out
+if __name__=='__main__': print(len(open_slots(json.loads(S.read_text()) if S.exists() else {})))

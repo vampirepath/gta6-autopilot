@@ -36,3 +36,6 @@ Owner's rule for the voice: no gaps between sentences, tempo 1.10x. Both voices 
 `style: violet` in scripts.json (Violet Story: light and dark violet, Poppins Hindi, blur-in captions) is the owner's choice since 28 Dec 2026. A script can carry its own `style`; empty = the first look in 7 colours.
 
 The old Hindi scripts are in not_used_hindi.json; don't use them.
+
+## Posting
+Videos are made ahead: every run fills all open post times of the next 26 hours (slots.py) and YouTube publishes each at its exact time. GitHub's own timer is often hours late, so the nightly run also starts the job by hand: put the date and time in `medstore/kick.txt` and push it to main as the last commit.

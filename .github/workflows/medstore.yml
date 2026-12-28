@@ -4,7 +4,7 @@ name: Medical Store Shorts
 # Stop it: Actions -> Medical Store Shorts -> ... -> Disable workflow.
 on:
   schedule:
-    - cron: "12,42 * * * *"      # wakes up often; medstore/slots.py decides if a post is due
+    - cron: "12,42 * * * *"      # wakes up often and fills every open post time of the next 26 hours
   workflow_dispatch:
     inputs:
       mode:
@@ -13,7 +13,7 @@ on:
         default: "test"
   push:
     branches: [main]
-    paths: ["medstore/test_request.txt"]
+    paths: ["medstore/test_request.txt", "medstore/kick.txt"]
 
 concurrency:
   group: medstore
@@ -25,7 +25,7 @@ permissions:
 jobs:
   short:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 110
     env:
       ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
       PROMO_ELEVENLABS_API_KEY: ${{ secrets.PROMO_ELEVENLABS_API_KEY }}
@@ -43,12 +43,9 @@ jobs:
         id: gate
         run: |
           case "${{ github.event_name }}" in
-            push) MODE=$(head -1 medstore/test_request.txt | grep -xE 'test|check|post|kokoro' || echo check);;  # check = no voice, no video
+            push) if git log -1 --name-only --format= | grep -q "medstore/kick.txt"; then OPEN=$(python3 medstore/slots.py); [ "$OPEN" != "0" ] || exit 0; MODE=post; else MODE=$(head -1 medstore/test_request.txt | grep -xE 'test|check|post|kokoro' || echo check); fi;;  # check = no voice, no video
             workflow_dispatch) if [ "$INPUT_MODE" = "post" ]; then MODE=post; else MODE=test; fi;;
-            *) SLOT=$(python3 medstore/slots.py); echo "due slot: '$SLOT'"; [ -n "$SLOT" ] || exit 0
-               MODE=post; echo "$SLOT" > medstore/state/last_slot.txt
-               git config user.name "medstore-bot"; git config user.email "medstore-bot@users.noreply.github.com"
-               git add medstore/state/last_slot.txt; git commit -qm "medstore: slot $SLOT"; git pull -q --rebase && git push -q;;
+            *) OPEN=$(python3 medstore/slots.py); echo "open slots: $OPEN"; [ "$OPEN" != "0" ] || exit 0; MODE=post;;
           esac
           echo "mode=$MODE" >> $GITHUB_OUTPUT
           echo "id=$(sed -n 2p medstore/test_request.txt | grep -xE '[a-z0-9]+' || true)" >> $GITHUB_OUTPUT

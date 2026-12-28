@@ -8,6 +8,7 @@ import base64, json, math, os, random, re, subprocess, sys, time
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 import numpy as np, requests
+from medstore.slots import open_slots
 HERE=Path(__file__).resolve().parent;ROOT=HERE.parent;STATE=HERE/'state';STATE.mkdir(exist_ok=True)
 IST=timezone(timedelta(hours=5,minutes=30));MODE=os.getenv('MED_MODE','post')
 env=lambda k,d='':(os.getenv(k) or d).strip()
@@ -26,7 +27,7 @@ def review(video,cap,key,on_timeout='post'):
     """'post', 'skip', or 'unsent' when Telegram never showed him the video."""
     chat=env('TELEGRAM_CHAT_ID');u=tg('getUpdates',data={'offset':-1,'timeout':0}).get('result',[]);off=u[-1]['update_id']+1 if u else 0
     d={'chat_id':chat,'caption':cap[:1000],'supports_streaming':'true'}
-    if MODE=='post': d['reply_markup']=json.dumps({'inline_keyboard':[[{'text':'✅ Abhi post karo','callback_data':'mp:'+key},{'text':'🗑 Mat daalo','callback_data':'ms:'+key}]]})
+    if MODE=='post': d['reply_markup']=json.dumps({'inline_keyboard':[[{'text':'✅ Theek hai, schedule karo','callback_data':'mp:'+key},{'text':'🗑 Mat daalo','callback_data':'ms:'+key}]]})
     with open(video,'rb') as f: r=tg('sendVideo',data=d,files={'video':f})
     if not r.get('ok'): print('sendVideo failed',str(r)[:200]);return 'unsent'
     if MODE!='post': return 'skip'
@@ -44,11 +45,15 @@ def yt(tok):
     from google.oauth2.credentials import Credentials
     from googleapiclient.discovery import build
     return build('youtube','v3',cache_discovery=False,credentials=Credentials(None,refresh_token=env(tok),token_uri='https://oauth2.googleapis.com/token',client_id=env('YT_CLIENT_ID'),client_secret=env('YT_CLIENT_SECRET')))
-def upload(video,title,desc,tags):
+def upload(video,title,desc,tags,slot=None):
     from googleapiclient.http import MediaFileUpload
+    s={'privacyStatus':'public','selfDeclaredMadeForKids':False,'containsSyntheticMedia':True}
+    if slot:
+        w=datetime.fromisoformat(slot).replace(tzinfo=IST)
+        if w-datetime.now(IST)>timedelta(minutes=3): s|={'privacyStatus':'private','publishAt':w.astimezone(timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')}
     q=yt('YT_REFRESH_TOKEN').videos().insert(part='snippet,status',media_body=MediaFileUpload(str(video),chunksize=-1,resumable=True),body={
         'snippet':{'title':title[:100],'description':desc,'tags':tags,'categoryId':'22','defaultLanguage':'hi','defaultAudioLanguage':'hi'},
-        'status':{'privacyStatus':'public','selfDeclaredMadeForKids':False,'containsSyntheticMedia':True}})
+        'status':s})
     r=None
     while r is None: _,r=q.next_chunk()
     return r['id'],r['snippet'].get('channelTitle',''),r['status']['privacyStatus'],r['snippet'].get('channelId','')
@@ -253,19 +258,29 @@ Private service, not linked to the government or FSDA. Aapki shop par kaunsa rul
 {src}
 {tags}"""
 TAGS=['#medicalstore','#pharmacy','#chemist','#UPFSDA','#uttarpradesh','#qrcode','#pharmacist','#medicalshop','#website','#lucknow','#noida','#smallbusiness']
-def from_queue(st):
+def nice(slot): return datetime.fromisoformat(slot).strftime('%d %b, %I:%M %p')
+def booked(st,slot,d,vid,ch,priv,cid):
+    st['channel']=cid or st.get('channel','');st.setdefault('slots',[]).append(slot)
+    st['posted'].append({**d,'yt':vid,'slot':slot,'t':datetime.fromisoformat(slot).replace(tzinfo=IST).timestamp()});save(STATE/'state.json',st);print('booked',vid,ch,priv,slot)
+    say(f"✅ {ch}: video ready hai. {nice(slot)} par apne aap public hogi.\nhttps://youtube.com/shorts/{vid}")
+def from_queue(st,slot):
     """A finished video waiting in medstore/queue (name.mp4 + name.json) goes out before a new one is made."""
     for j in sorted((HERE/'queue').glob('*.json')):
         d=json.loads(j.read_text());v=j.with_suffix('.mp4')
         if not v.exists() or any(p['id']==d['id'] for p in st['posted']) or d['id'] in st.get('skipped',[]): continue
-        ans=review(v,f"💊 {d['title']}\n\n{WAIT_MIN} minute mein jawab nahi diya to YouTube par chala jayega.",d['id'])
+        ans=review(v,f"💊 {d['title']}\n\nPublic hone ka time: {nice(slot)}\n{WAIT_MIN} minute mein jawab nahi diya to schedule ho jayegi.",d['id'])
         if ans=='post':
-            vid,ch,priv,cid=upload(v,d['title'],d['desc'],d['tags']);st['channel']=cid or st.get('channel','')
-            st['posted'].append({'id':d['id'],'kind':d['kind'],'title':d['title'],'hook':d['hook'],'yt':vid,'t':time.time()});print('posted',vid,ch,priv)
-            say(f"✅ {ch} par post ho gaya{'' if priv=='public' else ' ('+priv+')'}:\nhttps://youtube.com/shorts/{vid}")
+            booked(st,slot,{k:d[k] for k in ('id','kind','title','hook')},*upload(v,d['title'],d['desc'],d['tags'],slot))
         elif ans=='skip': st['skipped'].append(d['id'])
         save(STATE/'state.json',st);return True
 def main():
+    if MODE!='post': return one(None)
+    slots=open_slots(load(STATE/'state.json',{}));print('open slots:',slots);bad=0
+    for slot in slots:
+        try: one(slot)
+        except Exception as e: print('slot failed',slot,type(e).__name__,str(e)[:300]);bad+=1
+    if bad: raise SystemExit(1)
+def one(slot):
     bank=load(HERE/'scripts.json',{});st=load(STATE/'state.json',{'n':0,'posted':[],'skipped':[]});n=st['n']
     if MODE=='local': s=next(x for x in bank['scripts'] if x['id']==sys.argv[1]);return print(film(s,int(sys.argv[2]),bank,Path(sys.argv[3])))
     if MODE=='check':     # free test of the learning part: reads real view counts, writes trial scripts, saves nothing
@@ -273,7 +288,7 @@ def main():
         P={'channel':c[1] if c else '','posted':[]};print('channel',P['channel'],'views:',refresh_views(P))
         fake={'posted':[{'id':x['id'],'kind':x['kind'],'title':x['title'],'hook':x['beats'][0][0],'yt':'','t':0,'views':v} for x,v in zip(bank['scripts'],(900,300,1500,200,700,120))]}
         print(learn(bank,fake));print(json.dumps(bank['scripts'][21:],ensure_ascii=False));return
-    if MODE=='post' and from_queue(st): return
+    if slot and from_queue(st,slot): return
     stats=refresh_views(st);print('views:',stats);note=learn(bank,st) if MODE=='post' else '';save(HERE/'scripts.json',bank)
     s,left=pick(bank,st,n)
     if left<=3 and s: say(f'📝 Medical store Shorts: sirf {left} script bache hain. Claude ka roz wala kaam check karo.')
@@ -286,15 +301,12 @@ def main():
     tags=random.Random(n).sample(TAGS,6);desc=DESC.format(t=s['title'],src=('Source: '+'; '.join(src)+'\n') if src else '',tags=' '.join(tags))
     tested=[p for p in st['posted'] if 'views' in p];top=max(tested,key=lambda p:p['views'],default=None)
     auto=s['id'].startswith('g')
-    cap=f"💊 {title}\n\n"+('Ye script Gemini ne likhi hai: aap ✅ dabaoge tabhi post hogi (10 minute).' if auto and MODE=='post' else f'{WAIT_MIN} minute mein jawab nahi diya to YouTube par chala jayega.' if MODE=='post' else 'TEST: ye YouTube par NAHI jayega.')+f'\nScript bache: {left} | awaaz: {USED["voice"]}, {chars} characters'+(f'\n⚠️ Viraj nahi bana ({USED["why"]}), isliye free Kokoro awaaz lagi.' if USED.get('why') else '')+(f'\nAb tak sabse zyada: {top["views"]} views, {top["title"][:50]}' if top else '')+(f'\n{note}' if note else '')
+    cap=f"💊 {title}\n\n"+('Ye script Gemini ne likhi hai: aap ✅ dabaoge tabhi post hogi (10 minute).' if auto and MODE=='post' else f'Public hone ka time: {nice(slot)}\n{WAIT_MIN} minute mein jawab nahi diya to schedule ho jayegi.' if MODE=='post' else 'TEST: ye YouTube par NAHI jayega.')+f'\nScript bache: {left} | awaaz: {USED["voice"]}, {chars} characters'+(f'\n⚠️ Viraj nahi bana ({USED["why"]}), isliye free Kokoro awaaz lagi.' if USED.get('why') else '')+(f'\nAb tak sabse zyada: {top["views"]} views, {top["title"][:50]}' if top else '')+(f'\n{note}' if note else '')
     ans=review(video,cap,f"{s['id']}{n}",'skip' if auto else 'post')
     if MODE!='post': print('test sent:',ans);return
     st['n']=n+1
     if ans=='post':
-        vid,ch,priv,cid=upload(video,title,desc,[t[1:] for t in tags]+['मेडिकल स्टोर','QR कोड'])
-        st['channel']=cid or st.get('channel','')
-        st['posted'].append({'id':s['id'],'kind':s['kind'],'title':s['title'],'hook':s['beats'][0][0],'yt':vid,'t':time.time()});save(STATE/'state.json',st)
-        print('posted',vid,ch,priv);say(f"✅ {ch} par post ho gaya{'' if priv=='public' else ' ('+priv+')'}:\nhttps://youtube.com/shorts/{vid}")
+        booked(st,slot,{'id':s['id'],'kind':s['kind'],'title':s['title'],'hook':s['beats'][0][0]},*upload(video,title,desc,[t[1:] for t in tags]+['medical store website','QR code'],slot))
     elif ans=='skip': st['skipped'].append(s['id'])
     else: print('not posted: the video never reached Telegram')
     save(STATE/'state.json',st)
