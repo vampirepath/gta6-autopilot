@@ -23,7 +23,7 @@ The job "Medical Store Shorts" posts 3 a day (times in `slots.py`) to the YouTub
 - News only from a page you opened today or that is already in `facts`; put paper and date in `src`. Say hospital pharmacy when the story is about hospital pharmacies.
 - Never: "everyone's licence will be cancelled", pretending to be the government or FSDA, promises the website does not keep, medical advice.
 - What the website has: licence page, pharmacist page, medicine search with stock and rate, Rx mark, low-stock mark, Hindi/English button, address/phone/timing, owner photo, QR poster, 11 designs.
-- Offer: ₹2,399, lifetime access, ready 12 hours after full details arrive. Phone 86966 40407.
+- Offer: ₹2,399, lifetime access, ready 12 hours after full details arrive. Phone 87966 40407.
 
 ## Check, then push
 `pip install numpy scipy requests pyyaml python-dotenv playwright` ; `python -m medstore.check <new ids>` must print ALL OK. Look at the pictures. Commit only `medstore/scripts.json` to main.

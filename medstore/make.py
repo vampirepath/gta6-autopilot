@@ -252,7 +252,7 @@ DESC="""{t}
 
 Medical store ki poori website + QR poster: ₹2,399, lifetime access.
 Licence, pharmacist aur stock ki poori details milne ke 12 ghante mein ready.
-Call ya WhatsApp: 86966 40407
+Call ya WhatsApp: 87966 40407
 
 Private service, not linked to the government or FSDA. Aapki shop par kaunsa rule lagta hai, apne drug inspector se check karein. Voice computer se bani hai.
 {src}
