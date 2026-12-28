@@ -39,6 +39,7 @@ jobs:
       INPUT_MODE: ${{ github.event.inputs.mode }}
     steps:
       - uses: actions/checkout@v4
+        with: { fetch-depth: 2 }      # with only 1 commit, git log below lists every file and a test looks like a kick
       - name: Is a post due?
         id: gate
         run: |
