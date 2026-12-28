@@ -1,6 +1,6 @@
 # Medical store Shorts: how to add scripts
 
-The job "Medical Store Shorts" posts 3 a day (times in `slots.py`) to Bricks Clips. Each script in `scripts.json` is used once.
+The job "Medical Store Shorts" posts 3 a day (times in `slots.py`) to the YouTube channel Medical Store Guru (@medicalstoreguruji, called Bricks Clips until 28 Dec 2026). Each script in `scripts.json` is used once.
 `state/state.json` holds what was posted: kind, title, hook, views. `new: 1` on a script = use it before the older ones.
 
 ## A script

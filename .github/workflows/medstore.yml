@@ -1,6 +1,6 @@
 name: Medical Store Shorts
 
-# 3 promo Shorts a day for the medical store websites -> Telegram (10 min to say no) -> YouTube "Bricks Clips".
+# 3 promo Shorts a day for the medical store websites -> Telegram (10 min to say no) -> YouTube "Medical Store Guru".
 # Stop it: Actions -> Medical Store Shorts -> ... -> Disable workflow.
 on:
   schedule:

@@ -1,6 +1,6 @@
 """Medical store website promo Shorts: one video per run.
 
-pick a script -> Viraj voice (ElevenLabs) -> film -> Telegram (Post / Skip, posts by itself after 10 min) -> YouTube (Bricks Clips)
+pick a script -> Viraj voice (ElevenLabs) -> film -> Telegram (Post / Skip, posts by itself after 10 min) -> YouTube (Medical Store Guru)
 Learns: view counts of posted videos decide which kind of script comes next, Claude adds new scripts every day (see GUIDE.md); Gemini only steps in when almost none are left.
 MED_MODE: post (normal) | test (Telegram only, nothing goes to YouTube) | local (no voice, for checking the picture)
 """
