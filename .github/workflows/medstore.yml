@@ -43,7 +43,7 @@ jobs:
         id: gate
         run: |
           case "${{ github.event_name }}" in
-            push) MODE=test;;
+            push) MODE=$(head -1 medstore/test_request.txt | grep -xE 'test|check' || echo check);;  # check = no voice, no video
             workflow_dispatch) if [ "$INPUT_MODE" = "post" ]; then MODE=post; else MODE=test; fi;;
             *) SLOT=$(python3 medstore/slots.py); echo "due slot: '$SLOT'"; [ -n "$SLOT" ] || exit 0
                MODE=post; echo "$SLOT" > medstore/state/last_slot.txt

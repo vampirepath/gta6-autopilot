@@ -220,6 +220,10 @@ TAGS=['#medicalstore','#pharmacy','#chemist','#UPFSDA','#uttarpradesh','#qrcode'
 def main():
     bank=load(HERE/'scripts.json',{});st=load(STATE/'state.json',{'n':0,'posted':[],'skipped':[]});n=st['n']
     if MODE=='local': s=next(x for x in bank['scripts'] if x['id']==sys.argv[1]);return print(film(s,int(sys.argv[2]),bank,Path(sys.argv[3])))
+    if MODE=='check':     # free test of the learning part: reads real view counts, writes trial scripts, saves nothing
+        P=[{'yt':'GRPZA-gl0gw'}];print('views:',refresh_views(P),P)
+        fake={'posted':[{'id':x['id'],'kind':x['kind'],'title':x['title'],'hook':x['beats'][0][0],'yt':'','t':0,'views':v} for x,v in zip(bank['scripts'],(900,300,1500,200,700,120))]}
+        print(learn(bank,fake));print(json.dumps(bank['scripts'][21:],ensure_ascii=False));return
     stats=refresh_views(st['posted']);note=learn(bank,st) if MODE=='post' else '';save(HERE/'scripts.json',bank)
     s,left=pick(bank,st,n)
     if not s: say('📭 Medical store Shorts: saare script khatam. Claude se naye script likhwao.');save(STATE/'state.json',st);return
