@@ -1,7 +1,7 @@
 """Medical store website promo Shorts: one video per run.
 
 pick a script -> Viraj voice (ElevenLabs) -> film -> Telegram (Post / Skip, posts by itself after 10 min) -> YouTube (Bricks Clips)
-Learns: view counts of posted videos decide which kind of script comes next, and once a day new scripts are written like the best ones.
+Learns: view counts of posted videos decide which kind of script comes next, Claude adds new scripts every day (see GUIDE.md); Gemini only steps in when almost none are left.
 MED_MODE: post (normal) | test (Telegram only, nothing goes to YouTube) | local (no voice, for checking the picture)
 """
 import base64, json, math, os, random, re, subprocess, sys, time
@@ -22,7 +22,7 @@ def tg(m,**kw):
     try: return requests.post(f"https://api.telegram.org/bot{env('TELEGRAM_BOT_TOKEN')}/{m}",timeout=180,**kw).json()
     except Exception as e: print('telegram',m,type(e).__name__);return {}
 def say(t): tg('sendMessage',data={'chat_id':env('TELEGRAM_CHAT_ID'),'text':t,'disable_web_page_preview':'true'})
-def review(video,cap,key):
+def review(video,cap,key,on_timeout='post'):
     """'post', 'skip', or 'unsent' when Telegram never showed him the video."""
     chat=env('TELEGRAM_CHAT_ID');u=tg('getUpdates',data={'offset':-1,'timeout':0}).get('result',[]);off=u[-1]['update_id']+1 if u else 0
     d={'chat_id':chat,'caption':cap[:1000],'supports_streaming':'true'}
@@ -37,7 +37,7 @@ def review(video,cap,key):
             if c and str(c['message']['chat']['id'])==chat and c.get('data','')[3:]==key:
                 ok=c['data'][:2]=='mp';tg('answerCallbackQuery',data={'callback_query_id':c['id'],'text':'Post ho raha hai' if ok else 'Nahi daala'});return 'post' if ok else 'skip'
         time.sleep(1)
-    return 'post'
+    return on_timeout
 
 # ---------- youtube ----------
 def yt(tok):
@@ -74,11 +74,12 @@ def pick(bank,st,seed):
     used={p['id'] for p in st['posted']}|set(st.get('skipped',[]));left=[s for s in bank['scripts'] if s['id'] not in used]
     if not left: return None,0
     recent=[p['kind'] for p in st['posted'][-2:]];pool=[s for s in left if s['kind'] not in recent] or left
+    pool=[s for s in pool if s.get('new')] or pool      # freshly written ones first
     r=rate(st['posted']);mid=sum(r.values())/len(r) if r else 0;rng=random.Random(seed)
     w=[math.exp(.8*(r.get(s['kind'],mid)-mid)) for s in pool]
     if not r: return pool[0],len(left)-1        # nothing learnt yet: go in the written order
     return rng.choices(pool,w)[0],len(left)-1
-BAD=re.compile(r'लाइसेंस\s*(रद्द|निरस्त|कैंसल|सस्पेंड|जाएगा|छिन)|रद्द|निरस्त|कैंसल|सस्पेंड|जेल|जुर्मान|सील|छाप|पुलिस|सरकार|गारंटी|फ़्री|मुफ़्त|पक्का|अधिकृत|FSDA|एफ\s*एस|सबका|सभी मेडिकल|लखनऊ|अमरोहा|रामपुर|मौत|इलाज|नंबर वन|नंबर 1|लाख|करोड़|प्रतिशत|%')
+BAD=re.compile(r'लाइसेंस\s*(रद्द|निरस्त|कैंसल|सस्पेंड|जाएगा|छिन)|रद्द|निरस्त|कैंसल|सस्पेंड|जेल|जुर्मान|सील|छाप|पुलिस|सरकार|गारंटी|फ़्री|मुफ़्त|पक्का|अधिकृत|FSDA|एफ\s*एस|सबका|सभी मेडिकल|लखनऊ|अमरोहा|रामपुर|मौत|इलाज|नंबर वन|नंबर 1|लाख|करोड़|प्रतिशत|एंटीबायोटिक|लाहेंस|लाहसेंस|%')
 def bad_script(s,facts):
     """Returns why a machine-written script is not allowed, or ''. News may only come from the checked facts."""
     try:
@@ -108,7 +109,8 @@ def bad_script(s,facts):
     except Exception as e: return 'format '+type(e).__name__
 IDEAS=['customer compares MRP of two shops on the phone before leaving home','new pharmacist joined: what to change on the website the same day','shop name on the board and on the website must match','old customer moved to another area, still finds the shop number on the website','what an elderly customer can read: big text and Hindi button','one Excel sheet of medicines becomes the stock list','medicine is low in stock: the website shows it as low','why a paper stock list on the wall gets old quickly','a customer wants to know if a medicine needs a prescription: the Rx mark','the shop is closed today: timing and phone number on the website','a photo of the owner on the website builds trust','what happens in the first 30 seconds after someone scans the QR','a relative buys medicine for a patient from another city','why the website should open fast on a cheap phone','three things to keep ready before you call us','shop has two counters: put a QR on both','evening rush: ten customers ask for stock at once','how to tell customers that your shop has a website','the QR poster is torn or faded: print it again','a customer searches by salt name and not by brand name']
 def learn(bank,st):
-    """Once a day: write a few new scripts, modelled on what got views."""
+    """Emergency only (fewer than 4 scripts left): Gemini writes a few. These are never posted without his tap."""
+    if MODE!='check' and pick(bank,st,0)[1]>=3: return ''
     day=datetime.now(IST).strftime('%F')
     done=[p for p in st['posted'] if 'views' in p and time.time()-p['t']>86400]
     if st.get('learnt')==day or len(done)<4: return ''
@@ -232,6 +234,7 @@ def main():
         print(learn(bank,fake));print(json.dumps(bank['scripts'][21:],ensure_ascii=False));return
     stats=refresh_views(st);print('views:',stats);note=learn(bank,st) if MODE=='post' else '';save(HERE/'scripts.json',bank)
     s,left=pick(bank,st,n)
+    if left<=3 and s: say(f'📝 Medical store Shorts: sirf {left} script bache hain. Claude ka roz wala kaam check karo.')
     if not s: say('📭 Medical store Shorts: saare script khatam. Claude se naye script likhwao.');save(STATE/'state.json',st);return
     try: video,chars=film(s,n,bank,ROOT/'output'/'medstore'/s['id'])
     except Exception as e:
@@ -239,8 +242,9 @@ def main():
     title=s['title']+(' #shorts' if len(s['title'])<90 else '');src=sorted({b[2]['src'] for b in s['beats'] if b[2].get('src')})
     tags=random.Random(n).sample(TAGS,6);desc=DESC.format(t=s['title'],src=('ख़बर: '+'; '.join(src)+'\n') if src else '',tags=' '.join(tags))
     tested=[p for p in st['posted'] if 'views' in p];top=max(tested,key=lambda p:p['views'],default=None)
-    cap=f"💊 {title}\n\n"+(f'{WAIT_MIN} minute mein jawab nahi diya to YouTube par chala jayega.' if MODE=='post' else 'TEST: ye YouTube par NAHI jayega.')+f'\nScript bache: {left} | awaaz: {chars} characters'+(f'\nAb tak sabse zyada: {top["views"]} views, {top["title"][:50]}' if top else '')+(f'\n{note}' if note else '')
-    ans=review(video,cap,f"{s['id']}{n}")
+    auto=s['id'].startswith('g')
+    cap=f"💊 {title}\n\n"+('Ye script Gemini ne likhi hai: aap ✅ dabaoge tabhi post hogi (10 minute).' if auto and MODE=='post' else f'{WAIT_MIN} minute mein jawab nahi diya to YouTube par chala jayega.' if MODE=='post' else 'TEST: ye YouTube par NAHI jayega.')+f'\nScript bache: {left} | awaaz: {chars} characters'+(f'\nAb tak sabse zyada: {top["views"]} views, {top["title"][:50]}' if top else '')+(f'\n{note}' if note else '')
+    ans=review(video,cap,f"{s['id']}{n}",'skip' if auto else 'post')
     if MODE!='post': print('test sent:',ans);return
     st['n']=n+1
     if ans=='post':
