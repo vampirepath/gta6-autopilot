@@ -5,7 +5,7 @@ The job "Medical Store Shorts" posts 3 a day (times in `slots.py`) to the YouTub
 
 ## A script
 `{"id":"c1229a","kind":"news|demo|faq|check|story|howto|myth|offer","title":"...","new":1,"beats":[["spoken text","scene",{...}], ...]}`
-- 3-5 beats, first is `hook`. Spoken text 150-300 characters in total, Devanagari only, everyday Hindi. Spell out numbers; write "क्यू आर".
+- 3-5 beats, first is `hook`. Spoken text 120-300 characters in total. LANGUAGE (owner, 28 Dec 2026): Hinglish + English. Spoken text in Roman Hinglish with the usual English words (website, licence, stock, ready); everything on the screen in Roman Hinglish or English, no Devanagari. Each beat has a 4th item: the same sentence in Devanagari, read only by the backup voice. Spell numbers out in words (battis, saat).
 - Price, offer and phone number are added by themselves at the end. Never write them, except in kind `offer`.
 - Headings `h`: up to about 40 characters, `*word*` = highlight colour.
 - New: quiz{h,o:[3 options],a:index of the right one}: one beat asks, the next beat is the same quiz with r:1 and src and gives the answer.
@@ -14,6 +14,9 @@ The job "Medical Store Shorts" posts 3 a day (times in `slots.py`) to the YouTub
 - wall{h} = all designs sliding past, scan{h,site} = phone scans the counter QR and the site opens; both may open a video. Show the website in every script. Never promise what the offer does not say (no 'no monthly fee', no fake customers or reviews).
 - Scenes: hook{h,art,tag} num{h,n,b,src} lic{h,src} shut{h,st,src} cal{h,top,n,src} note{h,b,src} rows{h,i:[[icon,text]],num} cmp{h,l,r: heading + 3 short lines} chat{h,m:[[0 customer/1 shop,text]]} big{h} spot{h,art} qr{h} demo{h,v:[home,lic,ph,stock,find,visit]}
 - icons: lic ph med qr ok x rs cal. art: counter team consult night day doctor.
+
+## STORY ORDER (owner, 28 Dec 2026: never go straight to the promotion)
+1. hook = the owner's problem 2. why the website is mandatory (the UP FSDA order, what it asks) 3. what happened to others (one sourced case) 4. our solution, website on screen 5. price 6. number. Every script has 1-4 (steps 2 and 3 may swap); 5 and 6 come by themselves. Spoken text 200-470 characters.
 
 ## What must be true
 - Rules (Drugs Rules, GST) only when you read them on a government or law page or two good sources; put the rule number in `src` (starts with औषधि नियम or सरकारी).
@@ -31,3 +34,5 @@ Owner's rule for the voice: no gaps between sentences, tempo 1.10x. Both voices 
 
 ## Look
 `style: violet` in scripts.json (Violet Story: light and dark violet, Poppins Hindi, blur-in captions) is the owner's choice since 28 Dec 2026. A script can carry its own `style`; empty = the first look in 7 colours.
+
+The old Hindi scripts are in not_used_hindi.json; don't use them.

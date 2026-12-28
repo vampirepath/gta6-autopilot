@@ -144,13 +144,21 @@ Reply with a JSON list of 4 scripts."""
 KOKORO='hm_omega'               # free backup voice (Hindi, male); the other one is hm_psi
 KFILES='https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/'
 USED={'voice':'Viraj'}
-def kokoro(text,work):
+def kokoro(text,work,hindi=None):
     """Free voice for when ElevenLabs can't make one (credits finished, plan, outage). Spoken sentence by sentence, so timing stays right."""
     from kokoro_onnx import Kokoro
     d=Path.home()/'.cache'/'kokoro';d.mkdir(parents=True,exist_ok=True)
     for f in ('kokoro-v1.0.int8.onnx','voices-v1.0.bin'):
         if not (d/f).exists(): subprocess.run(['curl','-sSfL','--retry','4','-o',str(d/(f+'.part')),KFILES+f],check=True);(d/(f+'.part')).rename(d/f)
     K=Kokoro(str(d/'kokoro-v1.0.int8.onnx'),str(d/'voices-v1.0.bin'));W=[];parts=[];t=0.0;sr=24000
+    if hindi:                 # Hinglish script: Kokoro reads the Hindi spelling, the screen keeps the Roman words
+        o=0
+        for shown,read in hindi:
+            a,sr=K.create(read,voice=KOKORO,speed=1.10,lang='hi',clause_pause=.03);loud=np.where(np.abs(a)>.012)[0];a=a[max(0,loud[0]-240):loud[-1]+480];dur=len(a)/sr
+            ws=[(x[0],o+x.start()) for x in re.finditer(r'\S+',shown)];w=[len(x)+1.5+(3 if x[-1] in ',.?!' else 0) for x,_ in ws];c=0;u=dur/sum(w)
+            for (x,p),q in zip(ws,w): W.append([x,t+c*u,t+(c+q-1)*u,p]);c+=q
+            parts+=[a,np.zeros(int(.05*sr),a.dtype)];t+=dur+.05;o+=len(shown)+1
+        text=''
     for m in re.finditer(r'[^।?!]+[।?!]*',text):
         if not m[0].strip(): continue
         a,sr=K.create(m[0].strip(),voice=KOKORO,speed=1.10,lang='hi',clause_pause=.03);loud=np.where(np.abs(a)>.012)[0];a=a[max(0,loud[0]-240):loud[-1]+480];dur=len(a)/sr
@@ -160,12 +168,12 @@ def kokoro(text,work):
     import soundfile as sf
     sf.write(work/'k.wav',np.concatenate(parts),sr);subprocess.run(['ffmpeg','-y','-loglevel','error','-i',str(work/'k.wav'),'-ar','48000','-ac','1',str(work/'vo.wav')],check=True)
     USED['voice']='Kokoro (free)';return W,t
-def voice(text,work):
+def voice(text,work,hindi=None):
     """-> [[word,start,end,char index]] and vo.wav; pauses shortened a little"""
-    if env('MED_VOICE')=='kokoro': return kokoro(text,work)
+    if env('MED_VOICE')=='kokoro': return kokoro(text,work,hindi)
     if MODE=='local':
         W=[];t=.05
-        for m in re.finditer(r'\S+',text): d=.085*len(m[0]);W.append([m[0],t,t+d,m.start()]);t+=d+(.25 if m[0][-1] in '।?!' else .04)
+        for m in re.finditer(r'\S+',text): d=.085*len(m[0]);W.append([m[0],t,t+d,m.start()]);t+=d+(.05 if m[0][-1] in '।.?!' else .04)
         subprocess.run(['ffmpeg','-y','-loglevel','error','-f','lavfi','-i',f'sine=220:d={t}','-ar','48000','-ac','1',str(work/'vo.wav')],check=True);return W,t
     why='koi key nahi'
     for k in dict.fromkeys(x for x in (env('PROMO_ELEVENLABS_API_KEY'),env('ELEVENLABS_API_KEY')) if x):
@@ -177,7 +185,7 @@ def voice(text,work):
         print('ElevenLabs',r.status_code,why)
     else:
         print('ElevenLabs could not speak:',why,'-> Kokoro');USED['why']=why
-        return kokoro(text,work)
+        return kokoro(text,work,hindi)
     J=r.json();(work/'raw.mp3').write_bytes(base64.b64decode(J['audio_base64']));a=J['alignment'];C,s,e=a['characters'],a['character_start_times_seconds'],a['character_end_times_seconds']
     if ''.join(C)!=text: print('note: alignment text differs',len(''.join(C)),len(text))
     subprocess.run(['ffmpeg','-y','-loglevel','error','-i',str(work/'raw.mp3'),'-ac','1','-ar','48000','-f','s16le',str(work/'raw.pcm')],check=True)
@@ -196,19 +204,19 @@ def voice(text,work):
     x[keep].tofile(work/'cut.pcm');T=1.10
     subprocess.run(['ffmpeg','-y','-loglevel','error','-f','s16le','-ar','48000','-ac','1','-i',str(work/'cut.pcm'),'-af',f'atempo={T}','-ar','48000',str(work/'vo.wav')],check=True)
     return [[w,mp(a)/T,mp(b)/T,c] for w,a,b,c in W],keep.sum()/48000/T
-SHOW=[('दो हज़ार सत्ताईस','2027'),('एच वन','H1'),('नॉट फ़ॉर सेल','NOT FOR SALE'),('दो हज़ार पच्चीस','2025'),('बाईस सितंबर','22 सितंबर'),('जीएसटी','GST'),('दो प्रतिशत','2%'),('पाँच प्रतिशत','5%'),('अठारह प्रतिशत','18%'),('इकतीस मार्च','31 मार्च'),('तीन सौ','300'),('क्यू आर','QR'),('ओ टी पी','OTP'),('तेईस सौ निन्यानवे रुपये','₹2,399'),('दो हज़ार तीन सौ निन्यानवे','₹2,399'),('एक सौ उनचास','149'),('पैंतालीस','45'),('बत्तीस','32'),('बारह घंटे','12 घंटे')]
+SHOW=[('paintalis','45'),('Ek November','1 November'),('nau','9'),('Nau','9'),('बारह घंटे','12 ghante'),('battis','32'),('saat din','7 din'),('unees din','19 din'),('दो हज़ार सत्ताईस','2027'),('एच वन','H1'),('नॉट फ़ॉर सेल','NOT FOR SALE'),('दो हज़ार पच्चीस','2025'),('बाईस सितंबर','22 सितंबर'),('जीएसटी','GST'),('दो प्रतिशत','2%'),('पाँच प्रतिशत','5%'),('अठारह प्रतिशत','18%'),('इकतीस मार्च','31 मार्च'),('तीन सौ','300'),('क्यू आर','QR'),('ओ टी पी','OTP'),('तेईस सौ निन्यानवे रुपये','₹2,399'),('दो हज़ार तीन सौ निन्यानवे','₹2,399'),('एक सौ उनचास','149'),('पैंतालीस','45'),('बत्तीस','32'),('बारह घंटे','12 घंटे')]
 def captions(W):
     out=[];i=0
     while i<len(W):                       # spoken words -> what is written on screen
         for k,v in SHOW:
-            n=len(k.split());got=' '.join(w[0] for w in W[i:i+n]);tail=re.sub(r'.*?([,।?!]*)$',r'\1',got)
-            if got.rstrip(',।?!')==k: 
+            n=len(k.split());got=' '.join(w[0] for w in W[i:i+n]);tail=re.sub(r'.*?([,.।?!]*)$',r'\1',got)
+            if got.rstrip(',.।?!')==k: 
                 v+=tail;parts=v.split(' ');a,b=W[i][1],W[i+n-1][2]
                 out+=[[p,a+(b-a)*q/len(parts),a+(b-a)*(q+1)/len(parts)] for q,p in enumerate(parts)];i+=n;break
         else: out.append(W[i][:3]);i+=1
     caps=[];cur=[]
     for w in out:
-        if cur and (len(' '.join(c[0] for c in cur))+len(w[0])>21 or len(cur)>=4 or cur[-1][0][-1] in '।?!,' and len(cur)>1 or cur[-1][0][-1] in '।?!'): caps.append(cur);cur=[]
+        if cur and (len(' '.join(c[0] for c in cur))+len(w[0])>21 or len(cur)>=4 or cur[-1][0][-1] in '।.?!,' and len(cur)>1 or cur[-1][0][-1] in '।.?!'): caps.append(cur);cur=[]
         cur.append(w)
     if cur: caps.append(cur)
     return [{'s':c[0][1],'e':min(caps[i+1][0][1] if i+1<len(caps) else 1e9,c[-1][2]+.6),'w':c} for i,c in enumerate(caps)]
@@ -216,13 +224,10 @@ def captions(W):
 # ---------- film ----------
 def film(script,n,bank,work):
     work.mkdir(parents=True,exist_ok=True);cta=bank['cta'][n%len(bank['cta'])]
-    B=script['beats']+[[bank['price'][n%len(bank['price'])],'price',{}],[cta[0],'cta',{'h':cta[1],'art':['consult','team','counter','day'][n%4]}]]
-    if script.get('soft'):      # only for a script that asks for a short goodbye
-        e=bank['soft'][n%len(bank['soft'])];B=script['beats']+[[script.get('end') or e[0],'cta',{'h':script.get('endh') or e[1],'art':B[-1][2]['art'],'soft':1}]]
-    if script['kind']=='offer': B=script['beats']+[['लाइफ़टाइम एक्सेस के साथ, बारह घंटे में तैयार।','price',{}],B[-1]]
+    B=script['beats']+[[*bank['price'][n%len(bank['price'])]],[cta[0],'cta',{'h':cta[1],'art':['consult','team','counter','day'][n%4]},cta[2]]]
     text='';at=[]
     for b in B: at.append(len(text));text+=b[0]+' '
-    text=text.strip();W,_=voice(text,work);st=[]
+    text=text.strip();W,_=voice(text,work,[(b[0],b[3]) for b in B] if all(len(b)>3 for b in B) else None);st=[]
     for c in at: st.append(next(w[1] for w in W if w[3]>=c))
     st=[0]+[max(0,s-.08) for s in st[1:]];T=round(max(W[-1][2]+1.0,st[-1]+(4.2 if B[-1][2].get('soft') else 5.2)),2);D=[b-a for a,b in zip(st,st[1:]+[T])]
     now=datetime.now(IST).replace(hour=11,minute=0,second=0,microsecond=0)
@@ -240,11 +245,11 @@ def film(script,n,bank,work):
     print(f'{out.name} {N/30:.1f}s, {len(text)} characters, rendered in {time.time()-t0:.0f}s');return out,len(text)
 DESC="""{t}
 
-मेडिकल स्टोर की पूरी वेबसाइट और QR पोस्टर: ₹2,399, लाइफटाइम एक्सेस।
-लाइसेंस, फार्मासिस्ट और स्टॉक की पूरी जानकारी मिलने के 12 घंटे में तैयार।
-कॉल या WhatsApp: 86966 40407
+Medical store ki poori website + QR poster: ₹2,399, lifetime access.
+Licence, pharmacist aur stock ki poori details milne ke 12 ghante mein ready.
+Call ya WhatsApp: 86966 40407
 
-निजी सेवा, सरकार या FSDA से जुड़ी नहीं। आपकी दुकान पर कौन सा नियम लागू है, अपने औषधि निरीक्षक से जाँचें। आवाज़ कंप्यूटर से बनी है।
+Private service, not linked to the government or FSDA. Aapki shop par kaunsa rule lagta hai, apne drug inspector se check karein. Voice computer se bani hai.
 {src}
 {tags}"""
 TAGS=['#medicalstore','#pharmacy','#chemist','#UPFSDA','#uttarpradesh','#qrcode','#pharmacist','#medicalshop','#website','#lucknow','#noida','#smallbusiness']
@@ -278,7 +283,7 @@ def main():
     except Exception as e:
         t=str(e);say('⚠️ Medical store Short nahi bana: '+t[:300]+'\nAgle slot par phir koshish hogi.');save(STATE/'state.json',st);raise
     title=s['title']+(' #shorts' if len(s['title'])<90 else '');src=sorted({b[2]['src'] for b in s['beats'] if b[2].get('src')})
-    tags=random.Random(n).sample(TAGS,6);desc=DESC.format(t=s['title'],src=('स्रोत: '+'; '.join(src)+'\n') if src else '',tags=' '.join(tags))
+    tags=random.Random(n).sample(TAGS,6);desc=DESC.format(t=s['title'],src=('Source: '+'; '.join(src)+'\n') if src else '',tags=' '.join(tags))
     tested=[p for p in st['posted'] if 'views' in p];top=max(tested,key=lambda p:p['views'],default=None)
     auto=s['id'].startswith('g')
     cap=f"💊 {title}\n\n"+('Ye script Gemini ne likhi hai: aap ✅ dabaoge tabhi post hogi (10 minute).' if auto and MODE=='post' else f'{WAIT_MIN} minute mein jawab nahi diya to YouTube par chala jayega.' if MODE=='post' else 'TEST: ye YouTube par NAHI jayega.')+f'\nScript bache: {left} | awaaz: {USED["voice"]}, {chars} characters'+(f'\n⚠️ Viraj nahi bana ({USED["why"]}), isliye free Kokoro awaaz lagi.' if USED.get('why') else '')+(f'\nAb tak sabse zyada: {top["views"]} views, {top["title"][:50]}' if top else '')+(f'\n{note}' if note else '')
