@@ -65,6 +65,10 @@ def refresh_views(st):
         V={m[1]:int(m[2]) for e in r.text.split('<entry>')[1:] if (m:=re.search(r'<yt:videoId>([\w-]+)</yt:videoId>.*?<media:statistics views="(\d+)"',e,re.S))}
         for p in st['posted']:
             if p.get('yt') in V: p['views']=V[p['yt']]
+        for p in st['posted'][-20:]:          # the feed can stay empty on a new channel: then read the video's own page
+            if p.get('yt') and p['yt'] not in V and p['t']<time.time():
+                m=re.search(r'"viewCount":"(\d+)"',requests.get('https://www.youtube.com/watch',params={'v':p['yt']},headers={'User-Agent':'Mozilla/5.0','Accept-Language':'en'},timeout=30).text)
+                if m: V[p['yt']]=p['views']=int(m[1])
         return f'{len(V)} videos read'
     except Exception as e: print('views failed:',type(e).__name__,str(e)[:120]);return 'failed'
 
@@ -75,6 +79,7 @@ def report(st):
         r=requests.get('https://www.youtube.com/feeds/videos.xml',params={'channel_id':c},timeout=30);print('feed',r.status_code,len(r.text),re.findall(r'<yt:videoId>([\w-]+)</yt:videoId>',r.text))
     except Exception as e: print('feed failed',type(e).__name__)
     ids=dict.fromkeys([p['yt'] for p in st['posted'] if p.get('yt')]+(HERE/'state'/'watch.txt').read_text().split() if (HERE/'state'/'watch.txt').exists() else [p['yt'] for p in st['posted'] if p.get('yt')])
+    print('views:',refresh_views(st))
     for v in list(ids)[-30:]:
         try:
             o=requests.get('https://www.youtube.com/oembed',params={'url':'https://www.youtube.com/watch?v='+v,'format':'json'},headers=H,timeout=30)

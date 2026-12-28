@@ -42,7 +42,7 @@ Videos are made ahead: every run fills all open post times of the next 26 hours 
 
 ## Lessons
 (newest last, at most 15 lines; older ones get merged)
-- 2026-12-28: first day, no video is a day old, so nothing to conclude. Base to compare with = p1a (hook with picture, about 28 s). Being tried, one change each: c1229a = new first line (notice has already come), c1229b = first picture is the phone scanning the QR, c1229c = shorter script.
+- 2026-12-28: first day, only p1a went public (19:40), 1 view after 2.5 hours, no video is a day old, so nothing to conclude. Base to compare with = p1a (hook with picture, about 28 s). Being tried, one change each: c1229a = new first line (notice has already come), c1229b = first picture is the phone scanning the QR, c1229c = shorter script.
 
 ## Is a video public, and its views?
 YouTube can't be opened from Claude's own session. Put `check` and `views` on the two lines of `medstore/test_request.txt` (add a third line with the date so that the file changes) and push: the job makes no video and prints in its log for each video whether it is public, and its views. Extra video ids to watch: `medstore/state/watch.txt`.
