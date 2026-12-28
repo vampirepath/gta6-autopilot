@@ -51,19 +51,17 @@ def upload(video,title,desc,tags):
         'status':{'privacyStatus':'public','selfDeclaredMadeForKids':False,'containsSyntheticMedia':True}})
     r=None
     while r is None: _,r=q.next_chunk()
-    return r['id'],r['snippet'].get('channelTitle',''),r['status']['privacyStatus']
-def refresh_views(posted):
-    ids=[p['yt'] for p in posted if p.get('yt')][-50:]
-    if not ids: return ''
-    for tok in ('PROMO_YT_REFRESH_TOKEN','YT_REFRESH_TOKEN'):
-        if not env(tok): continue
-        try:
-            S={i['id']:i['statistics'] for i in yt(tok).videos().list(part='statistics',id=','.join(ids)).execute()['items']}
-            for p in posted:
-                if p.get('yt') in S: p['views']=int(S[p['yt']].get('viewCount',0));p['likes']=int(S[p['yt']].get('likeCount',0))
-            return 'ok'
-        except Exception as e: print('views via',tok,'failed:',type(e).__name__)
-    return 'no access'
+    return r['id'],r['snippet'].get('channelTitle',''),r['status']['privacyStatus'],r['snippet'].get('channelId','')
+def refresh_views(st):
+    """View counts from the channel's public feed (newest 15 videos), so no extra YouTube permission is needed."""
+    if not st.get('channel'): return 'no channel yet'
+    try:
+        r=requests.get('https://www.youtube.com/feeds/videos.xml',params={'channel_id':st['channel']},timeout=30);r.raise_for_status()
+        V={m[1]:int(m[2]) for e in r.text.split('<entry>')[1:] if (m:=re.search(r'<yt:videoId>([\w-]+)</yt:videoId>.*?<media:statistics views="(\d+)"',e,re.S))}
+        for p in st['posted']:
+            if p.get('yt') in V: p['views']=V[p['yt']]
+        return f'{len(V)} videos read'
+    except Exception as e: print('views failed:',type(e).__name__,str(e)[:120]);return 'failed'
 
 # ---------- scripts ----------
 def rate(posted):
@@ -113,7 +111,7 @@ def learn(bank,st):
     day=datetime.now(IST).strftime('%F')
     done=[p for p in st['posted'] if 'views' in p and time.time()-p['t']>86400]
     if st.get('learnt')==day or len(done)<4: return ''
-    st['learnt']=day;done.sort(key=lambda p:-p['views'])
+    done.sort(key=lambda p:-p['views'])
     show=lambda L:'\n'.join(f"- {p['views']} views | {p['kind']} | {p['title']} | hook: {p['hook']}" for p in L)
     ex=json.dumps([{'kind':s['kind'],'title':s['title'],'beats':[{'say':b[0],'scene':b[1],'p':b[2]} for b in s['beats']]} for s in bank['scripts'] if s['id'] in('d1','s1','c1','m1')],ensure_ascii=False)
     prompt=f"""You write 25-second Hindi YouTube Shorts for owners of medical stores in Uttar Pradesh. They sell a website for the store (licence page, pharmacist page, weekly stock search, Hindi/English, QR poster).
@@ -124,8 +122,8 @@ Same JSON format and the same scenes as these examples, icons only lic ph med qr
 Reply with a JSON list of 4 scripts."""
     try:
         sys.path.insert(0,str(ROOT));from autopilot.llm import ask
-        new=json.loads(re.sub(r'^```\w*|```$','',ask(prompt,json_out=True,max_tokens=12000,retries=2).strip()))
-        ok=0;titles={s['title'] for s in bank['scripts']}
+        new=json.loads(re.sub(r'^```\w*|```$','',ask(prompt,json_out=True,max_tokens=12000,retries=6).strip()))
+        st['learnt']=day;ok=0;titles={s['title'] for s in bank['scripts']}
         for s in new if isinstance(new,list) else new.get('scripts',[]):
             why='duplicate' if s.get('title') in titles else bad_script(s,bank['facts'])
             print('new script:',why or 'accepted',str(s.get('title'))[:70])
@@ -221,10 +219,11 @@ def main():
     bank=load(HERE/'scripts.json',{});st=load(STATE/'state.json',{'n':0,'posted':[],'skipped':[]});n=st['n']
     if MODE=='local': s=next(x for x in bank['scripts'] if x['id']==sys.argv[1]);return print(film(s,int(sys.argv[2]),bank,Path(sys.argv[3])))
     if MODE=='check':     # free test of the learning part: reads real view counts, writes trial scripts, saves nothing
-        P=[{'yt':'GRPZA-gl0gw'}];print('views:',refresh_views(P),P)
+        h=requests.get('https://www.youtube.com/watch',params={'v':'GRPZA-gl0gw'},timeout=30).text;c=re.search(r'"channelId":"(UC[\w-]{22})"',h) or re.search(r'"(?:externalChannelId|browseId)":"(UC[\w-]{22})"',h)
+        P={'channel':c[1] if c else '','posted':[]};print('channel',P['channel'],'views:',refresh_views(P))
         fake={'posted':[{'id':x['id'],'kind':x['kind'],'title':x['title'],'hook':x['beats'][0][0],'yt':'','t':0,'views':v} for x,v in zip(bank['scripts'],(900,300,1500,200,700,120))]}
         print(learn(bank,fake));print(json.dumps(bank['scripts'][21:],ensure_ascii=False));return
-    stats=refresh_views(st['posted']);note=learn(bank,st) if MODE=='post' else '';save(HERE/'scripts.json',bank)
+    stats=refresh_views(st);print('views:',stats);note=learn(bank,st) if MODE=='post' else '';save(HERE/'scripts.json',bank)
     s,left=pick(bank,st,n)
     if not s: say('📭 Medical store Shorts: saare script khatam. Claude se naye script likhwao.');save(STATE/'state.json',st);return
     try: video,chars=film(s,n,bank,ROOT/'output'/'medstore'/s['id'])
@@ -238,7 +237,8 @@ def main():
     if MODE!='post': print('test sent:',ans);return
     st['n']=n+1
     if ans=='post':
-        vid,ch,priv=upload(video,title,desc,[t[1:] for t in tags]+['मेडिकल स्टोर','QR कोड'])
+        vid,ch,priv,cid=upload(video,title,desc,[t[1:] for t in tags]+['मेडिकल स्टोर','QR कोड'])
+        st['channel']=cid or st.get('channel','')
         st['posted'].append({'id':s['id'],'kind':s['kind'],'title':s['title'],'hook':s['beats'][0][0],'yt':vid,'t':time.time()});save(STATE/'state.json',st)
         print('posted',vid,ch,priv);say(f"✅ {ch} par post ho gaya{'' if priv=='public' else ' ('+priv+')'}:\nhttps://youtube.com/shorts/{vid}")
     elif ans=='skip': st['skipped'].append(s['id'])
