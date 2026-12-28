@@ -70,6 +70,12 @@ jobs:
         if: always() && steps.gate.outputs.mode
         uses: actions/upload-artifact@v4
         with: { name: medical-short, path: "output/medstore/**/medical-*.mp4", retention-days: 7, if-no-files-found: ignore }
+      - name: Put a test video on the preview branch
+        if: steps.gate.outputs.mode == 'test'
+        run: |
+          V=$(find output/medstore -name 'medical-*.mp4' | head -1); [ -n "$V" ] || exit 0
+          D=$(mktemp -d); cp "$V" $D/; cd $D && git init -q -b medstore-preview && git config user.name medstore-bot && git config user.email medstore-bot@users.noreply.github.com
+          git add . && git commit -qm preview && git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" medstore-preview
       - name: Remember what was posted
         if: always() && steps.gate.outputs.mode == 'post'
         run: |

@@ -3,7 +3,7 @@ import json, os, re, subprocess, sys
 from pathlib import Path
 os.environ['MED_MODE']='local'
 import medstore.make as m
-SC={'hook','quiz','num','lic','shut','cal','note','rows','cmp','chat','big','spot','qr','demo'}
+SC={'hook','quiz','wall','scan','num','lic','shut','cal','note','rows','cmp','chat','big','spot','qr','demo'}
 NEWS=re.compile(r'सस्पेंड|निरस्त|रद्द|नोटिस मिला|नोटिस गया|चेतावनी|लखनऊ|अमरोहा|रामपुर')
 def main():
     bank=json.loads((m.HERE/'scripts.json').read_text());bad=[];ids=[s['id'] for s in bank['scripts']];only=set(sys.argv[1:])
@@ -13,8 +13,8 @@ def main():
     for i,s in enumerate(todo):
         w=lambda x:bad.append(f"{s['id']}: {x}")
         n=sum(len(b[0]) for b in s['beats'])
-        if not 110<=n<=330: w(f'{n} spoken characters (120-330)')
-        if s['beats'][0][1]!='hook' or not 3<=len(s['beats'])<=5: w('needs 3-5 beats, first one hook')
+        if not 90<=n<=330: w(f'{n} spoken characters (120-330)')
+        if s['beats'][0][1] not in('hook','wall','scan') or not 2<=len(s['beats'])<=5: w('needs 2-5 beats, first one hook, wall or scan')
         if {b[1] for b in s['beats']}-SC: w('unknown scene')
         if len(s['title'])>95: w('title too long')
         for t,c,p in s['beats']:

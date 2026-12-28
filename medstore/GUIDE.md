@@ -10,7 +10,8 @@ The job "Medical Store Shorts" posts 3 a day (times in `slots.py`) to the YouTub
 - Headings `h`: up to about 40 characters, `*word*` = highlight colour.
 - New: quiz{h,o:[3 options],a:index of the right one}: one beat asks, the next beat is the same quiz with r:1 and src and gives the answer.
 - `end`/`endh` on a script = its own last sentence/heading (ask for a comment, a share or a subscribe). Without it one of `soft` is used. Only kinds offer and demo get the long price ending.
-- Most scripts should teach every medical store owner something (rules, customers, stock), not sell. At most 1 in 4 is offer/demo. News-fear at most 1 in 4.
+- PURPOSE (the owner's words, 28 Dec 2026): promotional videos that bring clients for website development. EVERY script sells the medical store website: a problem or a wish the owner knows -> show the website -> price -> WhatsApp. No quizzes, no general tips (he called those useless; they are kept in not_used_quiz.json, don't use them). News only as a reason to buy, at most 1 in 4. Price and number endings are added by themselves.
+- wall{h} = all designs sliding past, scan{h,site} = phone scans the counter QR and the site opens; both may open a video. Show the website in every script. Never promise what the offer does not say (no 'no monthly fee', no fake customers or reviews).
 - Scenes: hook{h,art,tag} num{h,n,b,src} lic{h,src} shut{h,st,src} cal{h,top,n,src} note{h,b,src} rows{h,i:[[icon,text]],num} cmp{h,l,r: heading + 3 short lines} chat{h,m:[[0 customer/1 shop,text]]} big{h} spot{h,art} qr{h} demo{h,v:[home,lic,ph,stock,find,visit]}
 - icons: lic ph med qr ok x rs cal. art: counter team consult night day doctor.
 

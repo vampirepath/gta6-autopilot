@@ -30,7 +30,7 @@ def make(path,T,starts,scenes,seed):
         for k in (1,3): add(bp(.14,900,5000)*np.exp(-q(.14)*30),b+k*beat,.11)
     for s,k,d in zip(starts,scenes,np.diff(list(starts)+[T])):
         if s: add(whoosh(),s-.18,.2)
-        if k in('hook','big','price'): add(hit(),s+(.3 if k=='price' else 0),.55)
+        if k in('hook','wall','scan','big','price'): add(hit(),s+(.3 if k=='price' else 0),.55)
         if k=='lic':
             for i in range(9): add(bp(.15,200,2400)*np.exp(-q(.15)*34),s+d*.42+i*.1,.4)
         if k=='shut': add(bp(.9,300,2500),s+d*.45,.13);add(hit(44),s+d*.45+.85,.6)

@@ -217,7 +217,7 @@ def captions(W):
 def film(script,n,bank,work):
     work.mkdir(parents=True,exist_ok=True);cta=bank['cta'][n%len(bank['cta'])]
     B=script['beats']+[[bank['price'][n%len(bank['price'])],'price',{}],[cta[0],'cta',{'h':cta[1],'art':['consult','team','counter','day'][n%4]}]]
-    if script['kind'] not in('offer','demo'):      # most videos: a 4-second goodbye instead of a 13-second advert
+    if script.get('soft'):      # only for a script that asks for a short goodbye
         e=bank['soft'][n%len(bank['soft'])];B=script['beats']+[[script.get('end') or e[0],'cta',{'h':script.get('endh') or e[1],'art':B[-1][2]['art'],'soft':1}]]
     if script['kind']=='offer': B=script['beats']+[['लाइफ़टाइम एक्सेस के साथ, बारह घंटे में तैयार।','price',{}],B[-1]]
     text='';at=[]
