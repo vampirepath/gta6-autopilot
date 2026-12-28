@@ -8,10 +8,14 @@ The job "Medical Store Shorts" posts 3 a day (times in `slots.py`) to the YouTub
 - 3-5 beats, first is `hook`. Spoken text 150-300 characters in total, Devanagari only, everyday Hindi. Spell out numbers; write "क्यू आर".
 - Price, offer and phone number are added by themselves at the end. Never write them, except in kind `offer`.
 - Headings `h`: up to about 40 characters, `*word*` = highlight colour.
+- New: quiz{h,o:[3 options],a:index of the right one}: one beat asks, the next beat is the same quiz with r:1 and src and gives the answer.
+- `end`/`endh` on a script = its own last sentence/heading (ask for a comment, a share or a subscribe). Without it one of `soft` is used. Only kinds offer and demo get the long price ending.
+- Most scripts should teach every medical store owner something (rules, customers, stock), not sell. At most 1 in 4 is offer/demo. News-fear at most 1 in 4.
 - Scenes: hook{h,art,tag} num{h,n,b,src} lic{h,src} shut{h,st,src} cal{h,top,n,src} note{h,b,src} rows{h,i:[[icon,text]],num} cmp{h,l,r: heading + 3 short lines} chat{h,m:[[0 customer/1 shop,text]]} big{h} spot{h,art} qr{h} demo{h,v:[home,lic,ph,stock,find,visit]}
 - icons: lic ph med qr ok x rs cal. art: counter team consult night day doctor.
 
 ## What must be true
+- Rules (Drugs Rules, GST) only when you read them on a government or law page or two good sources; put the rule number in `src` (starts with औषधि नियम or सरकारी).
 - News only from a page you opened today or that is already in `facts`; put paper and date in `src`. Say hospital pharmacy when the story is about hospital pharmacies.
 - Never: "everyone's licence will be cancelled", pretending to be the government or FSDA, promises the website does not keep, medical advice.
 - What the website has: licence page, pharmacist page, medicine search with stock and rate, Rx mark, low-stock mark, Hindi/English button, address/phone/timing, owner photo, QR poster, 11 designs.

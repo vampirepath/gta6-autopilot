@@ -36,6 +36,9 @@ def make(path,T,starts,scenes,seed):
         if k=='shut': add(bp(.9,300,2500),s+d*.45,.13);add(hit(44),s+d*.45+.85,.6)
         if k=='cal':
             for i in range(6): add(note(980,.08,20),s+d*.45+i*d*.075,.16)
+        if k=='quiz':
+            for i in range(int(d*.55/.5)): add(note(1200,.06,30),s+d*.45+i*.5,.13)
+        if k=='ans': add(note(1046.5,.5),s+.05,.2);add(note(1568,.7),s+.17,.2);add(hit(),s,.4)
         if k in('note','spot'): add(hit(),s+.4,.4)
         if k in('price','cta'): add(note(1318,.6),s+.35,.16);add(note(1568,.6),s+.5,.16)
     x*=np.clip((T-t)/.6,0,1);x=np.tanh(x*1.4);x*=.85/np.abs(x).max()

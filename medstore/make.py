@@ -171,10 +171,10 @@ def voice(text,work):
     keep=np.ones(len(x),bool)
     for p,q in cuts: keep[p:q]=False
     cum=np.concatenate([[0],np.cumsum(keep)]);mp=lambda t:float(cum[min(len(x),max(0,int(t*48000)))])/48000
-    x[keep].tofile(work/'cut.pcm');T=1.06
+    x[keep].tofile(work/'cut.pcm');T=1.12
     subprocess.run(['ffmpeg','-y','-loglevel','error','-f','s16le','-ar','48000','-ac','1','-i',str(work/'cut.pcm'),'-af',f'atempo={T}','-ar','48000',str(work/'vo.wav')],check=True)
     return [[w,mp(a)/T,mp(b)/T,c] for w,a,b,c in W],keep.sum()/48000/T
-SHOW=[('क्यू आर','QR'),('ओ टी पी','OTP'),('तेईस सौ निन्यानवे रुपये','₹2,399'),('दो हज़ार तीन सौ निन्यानवे','₹2,399'),('एक सौ उनचास','149'),('पैंतालीस','45'),('बत्तीस','32'),('बारह घंटे','12 घंटे')]
+SHOW=[('दो हज़ार सत्ताईस','2027'),('एच वन','H1'),('नॉट फ़ॉर सेल','NOT FOR SALE'),('दो हज़ार पच्चीस','2025'),('बाईस सितंबर','22 सितंबर'),('जीएसटी','GST'),('दो प्रतिशत','2%'),('पाँच प्रतिशत','5%'),('अठारह प्रतिशत','18%'),('इकतीस मार्च','31 मार्च'),('तीन सौ','300'),('क्यू आर','QR'),('ओ टी पी','OTP'),('तेईस सौ निन्यानवे रुपये','₹2,399'),('दो हज़ार तीन सौ निन्यानवे','₹2,399'),('एक सौ उनचास','149'),('पैंतालीस','45'),('बत्तीस','32'),('बारह घंटे','12 घंटे')]
 def captions(W):
     out=[];i=0
     while i<len(W):                       # spoken words -> what is written on screen
@@ -194,13 +194,15 @@ def captions(W):
 # ---------- film ----------
 def film(script,n,bank,work):
     work.mkdir(parents=True,exist_ok=True);cta=bank['cta'][n%len(bank['cta'])]
-    B=script['beats']+[[bank['price'][n%len(bank['price'])],'price',{}],[cta[0],'cta',{'h':cta[1],'art':['consult','team','doctor','counter'][n%4]}]]
+    B=script['beats']+[[bank['price'][n%len(bank['price'])],'price',{}],[cta[0],'cta',{'h':cta[1],'art':['consult','team','counter','day'][n%4]}]]
+    if script['kind'] not in('offer','demo'):      # most videos: a 4-second goodbye instead of a 13-second advert
+        e=bank['soft'][n%len(bank['soft'])];B=script['beats']+[[script.get('end') or e[0],'cta',{'h':script.get('endh') or e[1],'art':B[-1][2]['art'],'soft':1}]]
     if script['kind']=='offer': B=script['beats']+[['लाइफ़टाइम एक्सेस के साथ, बारह घंटे में तैयार।','price',{}],B[-1]]
     text='';at=[]
     for b in B: at.append(len(text));text+=b[0]+' '
     text=text.strip();W,_=voice(text,work);st=[]
     for c in at: st.append(next(w[1] for w in W if w[3]>=c))
-    st=[0]+[max(0,s-.08) for s in st[1:]];T=round(max(W[-1][2]+1.6,st[-1]+6.5),2);D=[b-a for a,b in zip(st,st[1:]+[T])]
+    st=[0]+[max(0,s-.08) for s in st[1:]];T=round(max(W[-1][2]+1.0,st[-1]+(4.2 if B[-1][2].get('soft') else 6.5)),2);D=[b-a for a,b in zip(st,st[1:]+[T])]
     now=datetime.now(IST).replace(hour=11,minute=0,second=0,microsecond=0)
     (HERE/'site_now.html').write_text((HERE/'sites'/(SITES[n%len(SITES)]+'.html')).read_text().replace('2026-12-28',now.strftime('%F')))
     save(work/'plan.json',{'beats':[{'scene':b[1],'p':b[2],'start':s,'dur':d} for b,s,d in zip(B,st,D)],'caps':captions(W),'theme':n*3%7,'seed':n,'now':now.isoformat()})
@@ -208,7 +210,7 @@ def film(script,n,bank,work):
     P=[subprocess.Popen([sys.executable,str(HERE/'render.py'),str(work),str(a),str(z),str(9701+i)]) for i,(a,z) in enumerate(((0,H),(H,N)))]
     if any([p.wait() for p in P]): raise RuntimeError('render failed')
     from medstore.music import make
-    make(work/'music.wav',N/30,st,[b[1] for b in B],1000+n)
+    make(work/'music.wav',N/30,st,['ans' if b[2].get('r') else 'still' if b[2].get('still') else b[1] for b in B],1000+n)
     (work/'l.txt').write_text(f'file p00000.mp4\nfile p{H:05d}.mp4\n');out=work/f"medical-{script['id']}.mp4"
     subprocess.run(['ffmpeg','-y','-loglevel','error','-f','concat','-i',str(work/'l.txt'),'-i',str(work/'music.wav'),'-i',str(work/'vo.wav'),'-filter_complex',
         '[2:a]highpass=f=75,loudnorm=I=-16:TP=-2,aresample=48000,apad,asplit[v][k];[1:a]volume=0.42[m];[m][k]sidechaincompress=threshold=0.03:ratio=6:attack=20:release=350[d];[v][d]amix=inputs=2:duration=first:normalize=0,loudnorm=I=-14:TP=-1.5,aresample=48000[a]',
@@ -224,6 +226,18 @@ DESC="""{t}
 {src}
 {tags}"""
 TAGS=['#medicalstore','#pharmacy','#chemist','#UPFSDA','#uttarpradesh','#qrcode','#pharmacist','#medicalshop','#website','#lucknow','#noida','#smallbusiness']
+def from_queue(st):
+    """A finished video waiting in medstore/queue (name.mp4 + name.json) goes out before a new one is made."""
+    for j in sorted((HERE/'queue').glob('*.json')):
+        d=json.loads(j.read_text());v=j.with_suffix('.mp4')
+        if not v.exists() or any(p['id']==d['id'] for p in st['posted']) or d['id'] in st.get('skipped',[]): continue
+        ans=review(v,f"💊 {d['title']}\n\n{WAIT_MIN} minute mein jawab nahi diya to YouTube par chala jayega.",d['id'])
+        if ans=='post':
+            vid,ch,priv,cid=upload(v,d['title'],d['desc'],d['tags']);st['channel']=cid or st.get('channel','')
+            st['posted'].append({'id':d['id'],'kind':d['kind'],'title':d['title'],'hook':d['hook'],'yt':vid,'t':time.time()});print('posted',vid,ch,priv)
+            say(f"✅ {ch} par post ho gaya{'' if priv=='public' else ' ('+priv+')'}:\nhttps://youtube.com/shorts/{vid}")
+        elif ans=='skip': st['skipped'].append(d['id'])
+        save(STATE/'state.json',st);return True
 def main():
     bank=load(HERE/'scripts.json',{});st=load(STATE/'state.json',{'n':0,'posted':[],'skipped':[]});n=st['n']
     if MODE=='local': s=next(x for x in bank['scripts'] if x['id']==sys.argv[1]);return print(film(s,int(sys.argv[2]),bank,Path(sys.argv[3])))
@@ -232,6 +246,7 @@ def main():
         P={'channel':c[1] if c else '','posted':[]};print('channel',P['channel'],'views:',refresh_views(P))
         fake={'posted':[{'id':x['id'],'kind':x['kind'],'title':x['title'],'hook':x['beats'][0][0],'yt':'','t':0,'views':v} for x,v in zip(bank['scripts'],(900,300,1500,200,700,120))]}
         print(learn(bank,fake));print(json.dumps(bank['scripts'][21:],ensure_ascii=False));return
+    if MODE=='post' and from_queue(st): return
     stats=refresh_views(st);print('views:',stats);note=learn(bank,st) if MODE=='post' else '';save(HERE/'scripts.json',bank)
     s,left=pick(bank,st,n)
     if left<=3 and s: say(f'📝 Medical store Shorts: sirf {left} script bache hain. Claude ka roz wala kaam check karo.')
@@ -240,7 +255,7 @@ def main():
     except Exception as e:
         t=str(e);say('⚠️ Medical store Short nahi bana: '+t[:300]+('\nElevenLabs ke credits ya plan check karo. Agle slot par phir koshish hogi.' if 'Viraj' in t else ''));save(STATE/'state.json',st);raise
     title=s['title']+(' #shorts' if len(s['title'])<90 else '');src=sorted({b[2]['src'] for b in s['beats'] if b[2].get('src')})
-    tags=random.Random(n).sample(TAGS,6);desc=DESC.format(t=s['title'],src=('ख़बर: '+'; '.join(src)+'\n') if src else '',tags=' '.join(tags))
+    tags=random.Random(n).sample(TAGS,6);desc=DESC.format(t=s['title'],src=('स्रोत: '+'; '.join(src)+'\n') if src else '',tags=' '.join(tags))
     tested=[p for p in st['posted'] if 'views' in p];top=max(tested,key=lambda p:p['views'],default=None)
     auto=s['id'].startswith('g')
     cap=f"💊 {title}\n\n"+('Ye script Gemini ne likhi hai: aap ✅ dabaoge tabhi post hogi (10 minute).' if auto and MODE=='post' else f'{WAIT_MIN} minute mein jawab nahi diya to YouTube par chala jayega.' if MODE=='post' else 'TEST: ye YouTube par NAHI jayega.')+f'\nScript bache: {left} | awaaz: {chars} characters'+(f'\nAb tak sabse zyada: {top["views"]} views, {top["title"][:50]}' if top else '')+(f'\n{note}' if note else '')
