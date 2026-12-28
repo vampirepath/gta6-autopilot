@@ -68,6 +68,21 @@ def refresh_views(st):
         return f'{len(V)} videos read'
     except Exception as e: print('views failed:',type(e).__name__,str(e)[:120]);return 'failed'
 
+def report(st):
+    """What the public really sees, without logging in: for each video public or not, and its views. Printed in the job's log (check mode, second line 'views')."""
+    H={'User-Agent':'Mozilla/5.0','Accept-Language':'en'};c=st.get('channel','')
+    try:
+        r=requests.get('https://www.youtube.com/feeds/videos.xml',params={'channel_id':c},timeout=30);print('feed',r.status_code,len(r.text),re.findall(r'<yt:videoId>([\w-]+)</yt:videoId>',r.text))
+    except Exception as e: print('feed failed',type(e).__name__)
+    ids=dict.fromkeys([p['yt'] for p in st['posted'] if p.get('yt')]+(HERE/'state'/'watch.txt').read_text().split() if (HERE/'state'/'watch.txt').exists() else [p['yt'] for p in st['posted'] if p.get('yt')])
+    for v in list(ids)[-30:]:
+        try:
+            o=requests.get('https://www.youtube.com/oembed',params={'url':'https://www.youtube.com/watch?v='+v,'format':'json'},headers=H,timeout=30)
+            h=requests.get('https://www.youtube.com/watch',params={'v':v},headers=H,timeout=30).text
+            f=lambda x:(re.search(x,h) or [0,'?'])[1]
+            print('video',v,'PUBLIC' if o.status_code==200 else f'not public ({o.status_code})','views',f(r'"viewCount":"(\d+)"'),'published',f(r'"publishDate":"([^"]+)"'),o.json().get('title','')[:60] if o.status_code==200 else '')
+        except Exception as e: print('video',v,type(e).__name__)
+
 # ---------- scripts ----------
 def rate(posted):
     """average log views per kind, only from videos at least a day old"""
@@ -283,6 +298,7 @@ def main():
 def one(slot):
     bank=load(HERE/'scripts.json',{});st=load(STATE/'state.json',{'n':0,'posted':[],'skipped':[]});n=st['n']
     if MODE=='local': s=next(x for x in bank['scripts'] if x['id']==sys.argv[1]);return print(film(s,int(sys.argv[2]),bank,Path(sys.argv[3])))
+    if MODE=='check' and env('MED_ID')=='views': return report(st)
     if MODE=='check':     # free test of the learning part: reads real view counts, writes trial scripts, saves nothing
         h=requests.get('https://www.youtube.com/watch',params={'v':'GRPZA-gl0gw'},timeout=30).text;c=re.search(r'"channelId":"(UC[\w-]{22})"',h) or re.search(r'"(?:externalChannelId|browseId)":"(UC[\w-]{22})"',h)
         P={'channel':c[1] if c else '','posted':[]};print('channel',P['channel'],'views:',refresh_views(P))

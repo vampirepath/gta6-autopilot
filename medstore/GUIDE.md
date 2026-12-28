@@ -39,3 +39,10 @@ The old Hindi scripts are in not_used_hindi.json; don't use them.
 
 ## Posting
 Videos are made ahead: every run fills all open post times of the next 26 hours (slots.py) and YouTube publishes each at its exact time. GitHub's own timer is often hours late, so the nightly run also starts the job by hand: put the date and time in `medstore/kick.txt` and push it to main as the last commit.
+
+## Lessons
+(newest last, at most 15 lines; older ones get merged)
+- 2026-12-28: first day, no video is a day old, so nothing to conclude. Base to compare with = p1a (hook with picture, about 28 s). Being tried, one change each: c1229a = new first line (notice has already come), c1229b = first picture is the phone scanning the QR, c1229c = shorter script.
+
+## Is a video public, and its views?
+YouTube can't be opened from Claude's own session. Put `check` and `views` on the two lines of `medstore/test_request.txt` (add a third line with the date so that the file changes) and push: the job makes no video and prints in its log for each video whether it is public, and its views. Extra video ids to watch: `medstore/state/watch.txt`.

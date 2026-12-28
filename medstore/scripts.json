@@ -341,6 +341,197 @@
    ]
   },
   {
+   "id": "c1229a",
+   "kind": "news",
+   "title": "Website nahi banayi, notice aa gaya! Bijnor ka case | UP medical store",
+   "new": 1,
+   "beats": [
+    [
+     "Website nahi banayi, aur notice aa gaya. Ab kya karoge?",
+     "hook",
+     {
+      "h": "Website nahi,\n*notice* aa gaya!",
+      "art": "day",
+      "tag": "UP owners",
+      "fs": 112
+     },
+     "वेबसाइट नहीं बनाई, और नोटिस आ गया। अब क्या करोगे?"
+    ],
+    [
+     "UP FSDA ka order hai. Har pharmacy ki apni website honi chahiye, jisme licence number, pharmacist aur weekly stock dikhe.",
+     "rows",
+     {
+      "h": "Order kya *kehta* hai?",
+      "i": [
+       [
+        "ok",
+        "Apni public website"
+       ],
+       [
+        "lic",
+        "Licence number"
+       ],
+       [
+        "ph",
+        "Pharmacist details"
+       ],
+       [
+        "med",
+        "Weekly stock"
+       ]
+      ],
+      "num": 0,
+      "src": "UP FSDA order, 1 Oct 2026"
+     },
+     "यूपी एफ एस डी ए का ऑर्डर है। हर फार्मेसी की अपनी वेबसाइट होनी चाहिए, जिसमें लाइसेंस नंबर, फार्मासिस्ट और वीकली स्टॉक दिखे।"
+    ],
+    [
+     "Bijnor mein das hospitals aur medical stores ko notice mila. Wajah? Website hi nahi banayi thi.",
+     "note",
+     {
+      "h": "Bijnor: *10* ko notice",
+      "b": "Hospitals aur medical stores. Wajah: website nahi banayi",
+      "src": "Amar Ujala, 1 Dec 2026"
+     },
+     "बिजनौर में दस हॉस्पिटल और मेडिकल स्टोर को नोटिस मिला। वजह? वेबसाइट ही नहीं बनाई थी।"
+    ],
+    [
+     "Aap notice ka wait mat kijiye. Licence, pharmacist aur stock wali website, hum bana denge.",
+     "demo",
+     {
+      "h": "Notice se *pehle* ready",
+      "v": [
+       "home",
+       "lic",
+       "stock"
+      ]
+     },
+     "आप नोटिस का वेट मत कीजिए। लाइसेंस, फार्मासिस्ट और स्टॉक वाली वेबसाइट, हम बना देंगे।"
+    ]
+   ]
+  },
+  {
+   "id": "c1229b",
+   "kind": "check",
+   "title": "QR laga hai, par stock purana? Medical store website ka weekly rule | UP",
+   "new": 1,
+   "beats": [
+    [
+     "Customer ne QR scan kiya, aur stock purana nikla. Aapki shop mein bhi yahi haal hai?",
+     "scan",
+     {
+      "h": "QR hai, par stock\n*purana?*",
+      "site": "dukaan"
+     },
+     "कस्टमर ने क्यू आर स्कैन किया, और स्टॉक पुराना निकला। आपकी शॉप में भी यही हाल है?"
+    ],
+    [
+     "Sirf website kaafi nahi hai. UP FSDA ke order mein likha hai, stock ki details har hafte update karni hain.",
+     "rows",
+     {
+      "h": "Stock *har hafte* update",
+      "i": [
+       [
+        "med",
+        "Weekly stock details"
+       ],
+       [
+        "lic",
+        "Licence number"
+       ],
+       [
+        "ph",
+        "Pharmacist details"
+       ],
+       [
+        "qr",
+        "Counter par QR code"
+       ]
+      ],
+      "num": 0,
+      "src": "UP FSDA order, 1 Oct 2026"
+     },
+     "सिर्फ़ वेबसाइट काफ़ी नहीं है। यूपी एफ एस डी ए के ऑर्डर में लिखा है, स्टॉक की डिटेल्स हर हफ़्ते अपडेट करनी हैं।"
+    ],
+    [
+     "Lalitpur mein nursing homes ke das medical stores ko notice mila. Dawa ke rate public nahi kiye the.",
+     "note",
+     {
+      "h": "Lalitpur: *10* ko notice",
+      "b": "Nursing home ke medical stores. Dawa ke rate public nahi the",
+      "src": "Amar Ujala, 3 Dec 2026"
+     },
+     "ललितपुर में नर्सिंग होम के दस मेडिकल स्टोर को नोटिस मिला। दवा के रेट पब्लिक नहीं किए थे।"
+    ],
+    [
+     "Hamari website mein stock aur rate ka alag page hai. Medicine search karo, turant dikhega.",
+     "demo",
+     {
+      "h": "Stock + rate, *ek page*",
+      "v": [
+       "stock",
+       "find"
+      ]
+     },
+     "हमारी वेबसाइट में स्टॉक और रेट का अलग पेज है। मेडिसिन सर्च करो, तुरंत दिखेगा।"
+    ]
+   ]
+  },
+  {
+   "id": "c1229c",
+   "kind": "story",
+   "title": "Computer nahi aata, medical store ki website kaise banegi? UP owners",
+   "new": 1,
+   "beats": [
+    [
+     "Computer nahi aata, to medical store ki website kaise banegi?",
+     "hook",
+     {
+      "h": "Computer *nahi aata?*\nWebsite kaise?",
+      "art": "counter",
+      "tag": "UP owners",
+      "fs": 112
+     },
+     "कंप्यूटर नहीं आता, तो मेडिकल स्टोर की वेबसाइट कैसे बनेगी?"
+    ],
+    [
+     "UP mein website aur QR code ab mandatory hai.",
+     "cal",
+     {
+      "h": "Rule *laagu* ho chuka hai",
+      "top": "November 2026",
+      "n": 1,
+      "still": 1,
+      "src": "UP FSDA order, 1 Oct 2026"
+     },
+     "यूपी में वेबसाइट और क्यू आर कोड अब मैंडेटरी है।"
+    ],
+    [
+     "Deoria mein terah hospitals ke medical stores ko notice gaya.",
+     "note",
+     {
+      "h": "Deoria: *13* ko notice",
+      "b": "13 hospitals ke medical stores ko drug department ka notice",
+      "src": "Amar Ujala, 5 Dec 2026"
+     },
+     "देवरिया में तेरह हॉस्पिटल के मेडिकल स्टोर को नोटिस गया।"
+    ],
+    [
+     "Aap bas details WhatsApp kijiye. Website hum bana denge.",
+     "demo",
+     {
+      "h": "Bas *details* bhejo",
+      "v": [
+       "home",
+       "lic",
+       "stock"
+      ]
+     },
+     "आप बस डिटेल्स व्हाट्सऐप कीजिए। वेबसाइट हम बना देंगे।"
+    ]
+   ]
+  },
+  {
    "id": "p5a",
    "kind": "myth",
    "title": "\"Baad mein banwa lenge\" ye galti mat karna | Medical store website",
