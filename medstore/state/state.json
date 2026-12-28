@@ -1,5 +1,5 @@
 {
- "n": 0,
+ "n": 1,
  "posted": [
   {
    "id": "hero",
@@ -8,9 +8,30 @@
    "hook": "यूपी में मेडिकल स्टोर चलाते हैं? तो ये ख़बर ध्यान से सुनिए।",
    "yt": "pg4wCBW0DCU",
    "t": 1798459394.3779762
+  },
+  {
+   "id": "p1a",
+   "kind": "news",
+   "title": "UP Medical Store: Website kyun mandatory hai? Licence bachana hai to dekho #shorts",
+   "hook": "UP mein medical store chalate ho, aur website nahi hai? Ye problem badi ho sakti hai.",
+   "yt": "USXzWw8USPA",
+   "slot": "2026-12-28T19:40",
+   "t": 1798467000.0
+  },
+  {
+   "id": "p2a",
+   "kind": "check",
+   "title": "Ek QR code nahi, aur medical store ki sale band? UP rule",
+   "hook": "Sirf ek QR code ki wajah se, medical store ki sale ruk sakti hai. Sach mein.",
+   "yt": "lcoRfK8fN9g",
+   "slot": "2026-12-29T08:40",
+   "t": 1798513800.0
   }
  ],
  "skipped": [],
  "channel": "UCvhqQo_eNumaOS2BtYjBsKw",
- "slots": []
+ "slots": [
+  "2026-12-28T19:40",
+  "2026-12-29T08:40"
+ ]
 }
