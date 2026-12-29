@@ -532,10 +532,211 @@
    ]
   },
   {
+   "id": "c1230a",
+   "kind": "story",
+   "title": "6 medical store check hue, website ek ki bhi nahi mili! Mainpuri ka case | UP",
+   "new": 1,
+   "beats": [
+    [
+     "Inspector ne chheh medical stores check kiye. Website ek ki bhi nahi mili.",
+     "hook",
+     {
+      "h": "6 store check,\n*website 0!*",
+      "art": "night",
+      "fs": 112
+     },
+     "इंस्पेक्टर ने छह मेडिकल स्टोर चेक किए। वेबसाइट एक की भी नहीं मिली।"
+    ],
+    [
+     "Mainpuri mein ye hospitals ke medical stores the. Warning mili, saat din mein website banao, warna store seal.",
+     "note",
+     {
+      "h": "Mainpuri: *6* stores ko warning",
+      "b": "Hospital ke medical stores. 7 din mein website nahi, to seal",
+      "src": "Amar Ujala, 25 Nov 2026"
+     },
+     "मैनपुरी में ये हॉस्पिटल के मेडिकल स्टोर थे। वॉर्निंग मिली, सात दिन में वेबसाइट बनाओ, वरना स्टोर सील।"
+    ],
+    [
+     "UP FSDA ka order hai. Har pharmacy ki apni website honi chahiye, jisme licence number, pharmacist aur weekly stock dikhe.",
+     "rows",
+     {
+      "h": "Order kya *kehta* hai?",
+      "i": [
+       [
+        "ok",
+        "Apni public website"
+       ],
+       [
+        "lic",
+        "Licence number"
+       ],
+       [
+        "ph",
+        "Pharmacist details"
+       ],
+       [
+        "med",
+        "Weekly stock"
+       ]
+      ],
+      "num": 0,
+      "src": "UP FSDA order, 1 Oct 2026"
+     },
+     "यूपी एफ एस डी ए का ऑर्डर है। हर फार्मेसी की अपनी वेबसाइट होनी चाहिए, जिसमें लाइसेंस नंबर, फार्मासिस्ट और वीकली स्टॉक दिखे।"
+    ],
+    [
+     "Inspection se pehle ready rahiye. Licence, pharmacist aur stock wali website, hum bana denge.",
+     "demo",
+     {
+      "h": "Inspection se *pehle* ready",
+      "v": [
+       "lic",
+       "ph",
+       "stock"
+      ]
+     },
+     "इंस्पेक्शन से पहले रेडी रहिए। लाइसेंस, फार्मासिस्ट और स्टॉक वाली वेबसाइट, हम बना देंगे।"
+    ]
+   ]
+  },
+  {
+   "id": "c1230b",
+   "kind": "news",
+   "title": "Sirf 3 din mein website banao! Sonebhadra ke hospital medical stores ko order | UP",
+   "new": 1,
+   "beats": [
+    [
+     "Medical store ki website banani hai, aur time sirf teen din. Kaise karoge?",
+     "wall",
+     {
+      "h": "Sirf *3 din*.\nWebsite kaise?"
+     },
+     "मेडिकल स्टोर की वेबसाइट बनानी है, और टाइम सिर्फ़ तीन दिन। कैसे करोगे?"
+    ],
+    [
+     "Sonebhadra mein private hospitals ke medical stores ko yahi order mila. Website nahi, to kharid aur bikri par rok lag sakti hai.",
+     "cal",
+     {
+      "h": "Sonebhadra: *3 din* ka time",
+      "top": "Days to comply",
+      "n": 3,
+       "still": 1,
+      "src": "Amar Ujala, 7 Dec 2026"
+     },
+     "सोनभद्र में प्राइवेट हॉस्पिटल के मेडिकल स्टोर को यही ऑर्डर मिला। वेबसाइट नहीं, तो ख़रीद और बिक्री पर रोक लग सकती है।"
+    ],
+    [
+     "Kyunki UP mein ab website mandatory hai. Website par licence, pharmacist aur stock. Aur counter par uska QR code.",
+     "rows",
+     {
+      "h": "Website ab *mandatory*",
+      "i": [
+       [
+        "lic",
+        "Licence, naam, address"
+       ],
+       [
+        "ph",
+        "Pharmacist details"
+       ],
+       [
+        "med",
+        "Har hafte ka stock"
+       ],
+       [
+        "qr",
+        "Counter par QR code"
+       ]
+      ],
+      "num": 0,
+      "src": "UP FSDA order, 1 Oct 2026"
+     },
+     "क्योंकि यूपी में अब वेबसाइट मैंडेटरी है। वेबसाइट पर लाइसेंस, फार्मासिस्ट और स्टॉक। और काउंटर पर उसका क्यू आर कोड।"
+    ],
+    [
+     "Aap bas design choose kijiye aur details bhejiye. Website hum bana denge.",
+     "demo",
+     {
+      "h": "Design chuno, *baaki hum*",
+      "v": [
+       "home",
+       "lic",
+       "stock"
+      ]
+     },
+     "आप बस डिज़ाइन चूज़ कीजिए और डिटेल्स भेजिए। वेबसाइट हम बना देंगे।"
+    ]
+   ]
+  },
+  {
+   "id": "c1230c",
+   "kind": "howto",
+   "title": "Medical store ke counter par QR code kaise lagaye? UP website rule",
+   "new": 1,
+   "beats": [
+    [
+     "Customer bole, QR code dikhao, aur aapka counter khaali ho. Tab kya karoge?",
+     "hook",
+     {
+      "h": "Counter par\n*QR code* kahan?",
+      "art": "night",
+      "fs": 112
+     },
+     "कस्टमर बोले, क्यू आर कोड दिखाओ, और आपका काउंटर ख़ाली हो। तब क्या करोगे?"
+    ],
+    [
+     "Jaunpur mein paanch hospital pharmacies ko notice mila. Na QR code tha, na website. Sudhaar ke liye saat din mile.",
+     "note",
+     {
+      "h": "Jaunpur: *5* ko notice",
+      "b": "Hospital pharmacies. Na QR code, na website. 7 din ka time",
+      "src": "Amar Ujala, 26 Nov 2026"
+     },
+     "जौनपुर में पाँच हॉस्पिटल फार्मेसी को नोटिस मिला। ना क्यू आर कोड था, ना वेबसाइट। सुधार के लिए सात दिन मिले।"
+    ],
+    [
+     "UP FSDA ke order mein website bhi hai, aur counter par uska link ya QR code bhi.",
+     "rows",
+     {
+      "h": "Pehle website, *phir QR*",
+      "i": [
+       [
+        "ok",
+        "Apni public website"
+       ],
+       [
+        "lic",
+        "Licence + pharmacist"
+       ],
+       [
+        "med",
+        "Weekly stock"
+       ],
+       [
+        "qr",
+        "Counter par link ya QR"
+       ]
+      ],
+      "num": 0,
+      "src": "UP FSDA order, 1 Oct 2026"
+     },
+     "यूपी एफ एस डी ए के ऑर्डर में वेबसाइट भी है, और काउंटर पर उसका लिंक या क्यू आर कोड भी।"
+    ],
+    [
+     "Dono kaam ek saath ho jayenge. Website bhi hum banayenge, aur counter ka QR poster bhi.",
+     "scan",
+     {
+      "h": "Website + QR poster,\n*dono* ready"
+     },
+     "दोनों काम एक साथ हो जाएँगे। वेबसाइट भी हम बनाएँगे, और काउंटर का क्यू आर पोस्टर भी।"
+    ]
+   ]
+  },
+  {
    "id": "p5a",
    "kind": "myth",
    "title": "\"Baad mein banwa lenge\" ye galti mat karna | Medical store website",
-   "new": 1,
    "beats": [
     [
      "Website? Baad mein banwa lenge. Yahi soch rahe ho na?",
@@ -604,7 +805,6 @@
    "id": "p6a",
    "kind": "howto",
    "title": "Drug inspector aaye to kya dikhaoge? Medical store UP",
-   "new": 1,
    "beats": [
     [
      "Drug inspector ne poocha, aapki website kahan hai? Kya jawab doge?",
@@ -670,7 +870,6 @@
    "id": "p7a",
    "kind": "news",
    "title": "Hospital pharmacy walon ko notice: 7 din, warna licence cancel",
-   "new": 1,
    "beats": [
     [
      "Hospital mein medical store hai? To ye notice aapke liye bhi ho sakta hai.",
@@ -721,7 +920,6 @@
    "id": "p8a",
    "kind": "demo",
    "title": "UP medical store website mein kya kya hona chahiye? Live demo",
-   "new": 1,
    "beats": [
     [
      "Website to mandatory hai. Par usme hona kya kya chahiye?",
@@ -789,7 +987,6 @@
    "id": "p9a",
    "kind": "story",
    "title": "Do medical store, ek inspection. Kiska licence khatre mein?",
-   "new": 1,
    "beats": [
     [
      "Ek road, do medical store, aur aaj inspection. Problem kisko hogi?",
@@ -868,7 +1065,6 @@
    "id": "p10a",
    "kind": "check",
    "title": "Aapke medical store mein ye 4 cheezein hain? Nahi to notice aa sakta hai",
-   "new": 1,
    "beats": [
     [
      "Ye chaar cheezein aapke medical store mein nahi hain, to notice aa sakta hai.",
@@ -939,7 +1135,6 @@
    "id": "p11a",
    "kind": "faq",
    "title": "Chhota medical store hai, phir bhi website chahiye? UP rule",
-   "new": 1,
    "beats": [
     [
      "Meri to chhoti si shop hai. Mujhe bhi website chahiye kya?",
@@ -1005,7 +1200,6 @@
    "id": "p12a",
    "kind": "offer",
    "title": "Website mandatory hai, par itni mehngi nahi! Medical store ₹2,399",
-   "new": 1,
    "beats": [
     [
      "Website mandatory ho gayi, ab lakhon kharch honge? Bilkul nahi.",

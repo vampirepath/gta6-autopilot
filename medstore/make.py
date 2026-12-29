@@ -28,7 +28,10 @@ def review(video,cap,key,on_timeout='post'):
     chat=env('TELEGRAM_CHAT_ID');u=tg('getUpdates',data={'offset':-1,'timeout':0}).get('result',[]);off=u[-1]['update_id']+1 if u else 0
     d={'chat_id':chat,'caption':cap[:1000],'supports_streaming':'true'}
     if MODE=='post': d['reply_markup']=json.dumps({'inline_keyboard':[[{'text':'✅ Theek hai, schedule karo','callback_data':'mp:'+key},{'text':'🗑 Mat daalo','callback_data':'ms:'+key}]]})
-    with open(video,'rb') as f: r=tg('sendVideo',data=d,files={'video':f})
+    for i in range(3):          # one lost connection must not cost a post time (it did on 29 Dec 2026)
+        with open(video,'rb') as f: r=tg('sendVideo',data=d,files={'video':f})
+        if r: break             # any answer from Telegram, also a refusal, ends the tries
+        time.sleep(15)
     if not r.get('ok'): print('sendVideo failed',str(r)[:200]);return 'unsent'
     if MODE!='post': return 'skip'
     end=time.time()+WAIT_MIN*60
