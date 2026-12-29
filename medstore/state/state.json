@@ -1,5 +1,5 @@
 {
- "n": 5,
+ "n": 7,
  "posted": [
   {
    "id": "hero",
@@ -16,7 +16,8 @@
    "hook": "UP mein medical store chalate ho, aur website nahi hai? Ye problem badi ho sakti hai.",
    "yt": "ZFJUyEMWoRg",
    "slot": "2026-12-28T19:40",
-   "t": 1798467000.0
+   "t": 1798467000.0,
+   "views": 7
   },
   {
    "id": "p2a",
@@ -25,7 +26,8 @@
    "hook": "Sirf ek QR code ki wajah se, medical store ki sale ruk sakti hai. Sach mein.",
    "yt": "Ee8SawZnXHI",
    "slot": "2026-12-29T08:40",
-   "t": 1798513800.0
+   "t": 1798513800.0,
+   "views": 1
   },
   {
    "id": "p3a",
@@ -34,7 +36,8 @@
    "hook": "Nau pharmacies ke licence suspend. Galti kya thi? Dhyan se suniye.",
    "yt": "OHw6vpQeXZ0",
    "slot": "2026-12-29T13:10",
-   "t": 1798530000.0
+   "t": 1798530000.0,
+   "views": 7
   },
   {
    "id": "p4a",
@@ -53,6 +56,15 @@
    "yt": "pYqZtruu6eM",
    "slot": "2026-12-30T08:40",
    "t": 1798600200.0
+  },
+  {
+   "id": "c1229b",
+   "kind": "check",
+   "title": "QR laga hai, par stock purana? Medical store website ka weekly rule | UP",
+   "hook": "Customer ne QR scan kiya, aur stock purana nikla. Aapki shop mein bhi yahi haal hai?",
+   "yt": "tcWns0AgHas",
+   "slot": "2026-12-30T13:10",
+   "t": 1798616400.0
   }
  ],
  "skipped": [],
@@ -62,6 +74,7 @@
   "2026-12-29T08:40",
   "2026-12-29T13:10",
   "2026-12-29T19:40",
-  "2026-12-30T08:40"
+  "2026-12-30T08:40",
+  "2026-12-30T13:10"
  ]
 }
