@@ -734,6 +734,200 @@
    ]
   },
   {
+   "id": "c1231a",
+   "kind": "story",
+   "title": "10 hospitals ko notice, sirf 2 ready the! Moradabad ka case | UP medical store",
+   "new": 1,
+   "beats": [
+    [
+     "Do ready the, das ko notice mila. Aapka medical store kis taraf hai?",
+     "hook",
+     {
+      "h": "2 ready,\n*10 ko notice*",
+      "art": "night",
+      "fs": 112
+     },
+     "दो रेडी थे, दस को नोटिस मिला। आपका मेडिकल स्टोर किस तरफ़ है?"
+    ],
+    [
+     "Moradabad mein das hospitals ko notice mila. Unki pharmacy ki na website thi, na QR code. Ek hafte ka time mila.",
+     "note",
+     {
+      "h": "Moradabad: *10* ko notice",
+      "b": "Hospital pharmacies. Na website, na QR code. 1 hafte ka time",
+      "src": "Amar Ujala, 28 Nov 2026"
+     },
+     "मुरादाबाद में दस हॉस्पिटल को नोटिस मिला। उनकी फार्मेसी की ना वेबसाइट थी, ना क्यू आर कोड। एक हफ़्ते का टाइम मिला।"
+    ],
+    [
+     "UP FSDA ka order hai. Har pharmacy ki apni website honi chahiye, jisme licence number, pharmacist aur weekly stock dikhe.",
+     "rows",
+     {
+      "h": "Order kya *kehta* hai?",
+      "i": [
+       [
+        "ok",
+        "Apni public website"
+       ],
+       [
+        "lic",
+        "Licence number"
+       ],
+       [
+        "ph",
+        "Pharmacist details"
+       ],
+       [
+        "med",
+        "Weekly stock"
+       ]
+      ],
+      "num": 0,
+      "src": "UP FSDA order, 1 Oct 2026"
+     },
+     "यूपी एफ एस डी ए का ऑर्डर है। हर फार्मेसी की अपनी वेबसाइट होनी चाहिए, जिसमें लाइसेंस नंबर, फार्मासिस्ट और वीकली स्टॉक दिखे।"
+    ],
+    [
+     "Aap ready walon mein rahiye. Licence, pharmacist aur stock wali website, hum bana denge.",
+     "demo",
+     {
+      "h": "Aap *ready* rahiye",
+      "v": [
+       "lic",
+       "ph",
+       "stock"
+      ]
+     },
+     "आप रेडी वालों में रहिए। लाइसेंस, फार्मासिस्ट और स्टॉक वाली वेबसाइट, हम बना देंगे।"
+    ]
+   ]
+  },
+  {
+   "id": "c1231b",
+   "kind": "news",
+   "title": "Notice ka jawab nahi diya, ab sale band? Amroha ke 45 medical stores | UP",
+   "new": 1,
+   "beats": [
+    [
+     "Notice aaya, aur paintalis medical stores ne jawab hi nahi diya.",
+     "hook",
+     {
+      "h": "45 stores ne\n*jawab nahi diya*",
+      "art": "night",
+      "fs": 112
+     },
+     "नोटिस आया, और पैंतालीस मेडिकल स्टोर ने जवाब ही नहीं दिया।"
+    ],
+    [
+     "UP mein website aur counter par QR code ab mandatory hai.",
+     "rows",
+     {
+      "h": "Website ab *mandatory*",
+      "i": [
+       [
+        "ok",
+        "Apni public website"
+       ],
+       [
+        "qr",
+        "Counter par QR code"
+       ]
+      ],
+      "num": 0,
+      "src": "UP FSDA order, 1 Oct 2026"
+     },
+     "यूपी में वेबसाइट और काउंटर पर क्यू आर कोड अब मैंडेटरी है।"
+    ],
+    [
+     "Amroha mein ab warning hai. Ek hafte mein QR code nahi, to kharid aur bikri par rok.",
+     "shut",
+     {
+      "h": "Amroha: *45* stores ko warning",
+      "st": "SALE BAND?",
+      "src": "Amar Ujala, 11 Dec 2026"
+     },
+     "अमरोहा में अब वॉर्निंग है। एक हफ़्ते में क्यू आर कोड नहीं, तो ख़रीद और बिक्री पर रोक।"
+    ],
+    [
+     "Aap time par ready rahiye. Website aur QR poster, dono hum denge.",
+     "scan",
+     {
+      "h": "Website + QR poster,\n*dono* ready"
+     },
+     "आप टाइम पर रेडी रहिए। वेबसाइट और क्यू आर पोस्टर, दोनों हम देंगे।"
+    ]
+   ]
+  },
+  {
+   "id": "c1231c",
+   "kind": "faq",
+   "title": "Website ka rule sirf hospital ke medical store ke liye hai? UP owners dekho",
+   "new": 1,
+   "beats": [
+    [
+     "Website ka rule to sirf hospital walon ke liye hai na? Yahi galti mat karna.",
+     "hook",
+     {
+      "h": "Rule sirf\n*hospital* ka hai?",
+      "art": "night",
+      "fs": 112
+     },
+     "वेबसाइट का रूल तो सिर्फ़ हॉस्पिटल वालों के लिए है ना? यही ग़लती मत करना।"
+    ],
+    [
+     "Rampur mein battis medical stores ko QR code na hone par notice gaya. Hospital ke andar wale bhi, aur bahar wale bhi.",
+     "note",
+     {
+      "h": "Rampur: *32* stores ko notice",
+      "b": "Hospital ke andar aur bahar, dono. QR code nahi mila",
+      "src": "Amar Ujala, 22 Dec 2026"
+     },
+     "रामपुर में बत्तीस मेडिकल स्टोर को क्यू आर कोड ना होने पर नोटिस गया। हॉस्पिटल के अंदर वाले भी, और बाहर वाले भी।"
+    ],
+    [
+     "UP FSDA ka order hai. Har pharmacy ki apni website honi chahiye, jisme licence number, pharmacist aur weekly stock dikhe.",
+     "rows",
+     {
+      "h": "Order kya *kehta* hai?",
+      "i": [
+       [
+        "ok",
+        "Apni public website"
+       ],
+       [
+        "lic",
+        "Licence number"
+       ],
+       [
+        "ph",
+        "Pharmacist details"
+       ],
+       [
+        "med",
+        "Weekly stock"
+       ]
+      ],
+      "num": 0,
+      "src": "UP FSDA order, 1 Oct 2026"
+     },
+     "यूपी एफ एस डी ए का ऑर्डर है। हर फार्मेसी की अपनी वेबसाइट होनी चाहिए, जिसमें लाइसेंस नंबर, फार्मासिस्ट और वीकली स्टॉक दिखे।"
+    ],
+    [
+     "Aapki shop bahar hai, tab bhi ready rahiye. Licence, pharmacist aur stock wali website, hum bana denge.",
+     "demo",
+     {
+      "h": "Aapki shop bhi *ready*",
+      "v": [
+       "lic",
+       "ph",
+       "stock"
+      ]
+     },
+     "आपकी शॉप बाहर है, तब भी रेडी रहिए। लाइसेंस, फार्मासिस्ट और स्टॉक वाली वेबसाइट, हम बना देंगे।"
+    ]
+   ]
+  },
+  {
    "id": "p5a",
    "kind": "myth",
    "title": "\"Baad mein banwa lenge\" ye galti mat karna | Medical store website",
