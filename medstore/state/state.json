@@ -1,5 +1,5 @@
 {
- "n": 8,
+ "n": 9,
  "posted": [
   {
    "id": "hero",
@@ -17,7 +17,7 @@
    "yt": "ZFJUyEMWoRg",
    "slot": "2026-12-28T19:40",
    "t": 1798467000.0,
-   "views": 7
+   "views": 8
   },
   {
    "id": "p2a",
@@ -27,7 +27,7 @@
    "yt": "Ee8SawZnXHI",
    "slot": "2026-12-29T08:40",
    "t": 1798513800.0,
-   "views": 1
+   "views": 3
   },
   {
    "id": "p3a",
@@ -37,7 +37,7 @@
    "yt": "OHw6vpQeXZ0",
    "slot": "2026-12-29T13:10",
    "t": 1798530000.0,
-   "views": 16
+   "views": 25
   },
   {
    "id": "p4a",
@@ -47,7 +47,7 @@
    "yt": "yZatpCcfues",
    "slot": "2026-12-29T19:40",
    "t": 1798553400.0,
-   "views": 2
+   "views": 6
   },
   {
    "id": "c1229a",
@@ -75,6 +75,15 @@
    "yt": "cWBj1n6alkI",
    "slot": "2026-12-30T19:40",
    "t": 1798639800.0
+  },
+  {
+   "id": "c1230b",
+   "kind": "news",
+   "title": "Sirf 3 din mein website banao! Sonebhadra ke hospital medical stores ko order | UP",
+   "hook": "Medical store ki website banani hai, aur time sirf teen din. Kaise karoge?",
+   "yt": "DaOgQ2Eqn_w",
+   "slot": "2026-12-31T08:40",
+   "t": 1798686600.0
   }
  ],
  "skipped": [],
@@ -86,6 +95,7 @@
   "2026-12-29T19:40",
   "2026-12-30T08:40",
   "2026-12-30T13:10",
-  "2026-12-30T19:40"
+  "2026-12-30T19:40",
+  "2026-12-31T08:40"
  ]
 }
