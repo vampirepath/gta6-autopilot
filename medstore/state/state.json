@@ -1,5 +1,5 @@
 {
- "n": 9,
+ "n": 10,
  "posted": [
   {
    "id": "hero",
@@ -17,7 +17,7 @@
    "yt": "ZFJUyEMWoRg",
    "slot": "2026-12-28T19:40",
    "t": 1798467000.0,
-   "views": 8
+   "views": 9
   },
   {
    "id": "p2a",
@@ -37,7 +37,7 @@
    "yt": "OHw6vpQeXZ0",
    "slot": "2026-12-29T13:10",
    "t": 1798530000.0,
-   "views": 25
+   "views": 28
   },
   {
    "id": "p4a",
@@ -47,7 +47,7 @@
    "yt": "yZatpCcfues",
    "slot": "2026-12-29T19:40",
    "t": 1798553400.0,
-   "views": 6
+   "views": 7
   },
   {
    "id": "c1229a",
@@ -56,7 +56,8 @@
    "hook": "Website nahi banayi, aur notice aa gaya. Ab kya karoge?",
    "yt": "pYqZtruu6eM",
    "slot": "2026-12-30T08:40",
-   "t": 1798600200.0
+   "t": 1798600200.0,
+   "views": 16
   },
   {
    "id": "c1229b",
@@ -65,7 +66,8 @@
    "hook": "Customer ne QR scan kiya, aur stock purana nikla. Aapki shop mein bhi yahi haal hai?",
    "yt": "tcWns0AgHas",
    "slot": "2026-12-30T13:10",
-   "t": 1798616400.0
+   "t": 1798616400.0,
+   "views": 0
   },
   {
    "id": "c1229c",
@@ -84,6 +86,15 @@
    "yt": "DaOgQ2Eqn_w",
    "slot": "2026-12-31T08:40",
    "t": 1798686600.0
+  },
+  {
+   "id": "c1230c",
+   "kind": "howto",
+   "title": "Medical store ke counter par QR code kaise lagaye? UP website rule",
+   "hook": "Customer bole, QR code dikhao, aur aapka counter khaali ho. Tab kya karoge?",
+   "yt": "CeRyJxS7As4",
+   "slot": "2026-12-31T13:10",
+   "t": 1798702800.0
   }
  ],
  "skipped": [],
@@ -96,6 +107,7 @@
   "2026-12-30T08:40",
   "2026-12-30T13:10",
   "2026-12-30T19:40",
-  "2026-12-31T08:40"
+  "2026-12-31T08:40",
+  "2026-12-31T13:10"
  ]
 }
