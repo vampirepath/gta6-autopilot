@@ -1,5 +1,5 @@
 {
- "n": 10,
+ "n": 11,
  "posted": [
   {
    "id": "hero",
@@ -17,7 +17,7 @@
    "yt": "ZFJUyEMWoRg",
    "slot": "2026-12-28T19:40",
    "t": 1798467000.0,
-   "views": 9
+   "views": 11
   },
   {
    "id": "p2a",
@@ -27,7 +27,7 @@
    "yt": "Ee8SawZnXHI",
    "slot": "2026-12-29T08:40",
    "t": 1798513800.0,
-   "views": 3
+   "views": 4
   },
   {
    "id": "p3a",
@@ -47,7 +47,7 @@
    "yt": "yZatpCcfues",
    "slot": "2026-12-29T19:40",
    "t": 1798553400.0,
-   "views": 7
+   "views": 8
   },
   {
    "id": "c1229a",
@@ -57,7 +57,7 @@
    "yt": "pYqZtruu6eM",
    "slot": "2026-12-30T08:40",
    "t": 1798600200.0,
-   "views": 16
+   "views": 19
   },
   {
    "id": "c1229b",
@@ -67,7 +67,7 @@
    "yt": "tcWns0AgHas",
    "slot": "2026-12-30T13:10",
    "t": 1798616400.0,
-   "views": 0
+   "views": 5
   },
   {
    "id": "c1229c",
@@ -76,7 +76,8 @@
    "hook": "Computer nahi aata, to medical store ki website kaise banegi?",
    "yt": "cWBj1n6alkI",
    "slot": "2026-12-30T19:40",
-   "t": 1798639800.0
+   "t": 1798639800.0,
+   "views": 0
   },
   {
    "id": "c1230b",
@@ -95,6 +96,15 @@
    "yt": "CeRyJxS7As4",
    "slot": "2026-12-31T13:10",
    "t": 1798702800.0
+  },
+  {
+   "id": "c1230a",
+   "kind": "story",
+   "title": "6 medical store check hue, website ek ki bhi nahi mili! Mainpuri ka case | UP",
+   "hook": "Inspector ne chheh medical stores check kiye. Website ek ki bhi nahi mili.",
+   "yt": "g7IJKpsKF0U",
+   "slot": "2026-12-31T19:40",
+   "t": 1798726200.0
   }
  ],
  "skipped": [],
@@ -108,6 +118,7 @@
   "2026-12-30T13:10",
   "2026-12-30T19:40",
   "2026-12-31T08:40",
-  "2026-12-31T13:10"
+  "2026-12-31T13:10",
+  "2026-12-31T19:40"
  ]
 }
