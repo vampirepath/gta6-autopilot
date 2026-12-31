@@ -1,5 +1,5 @@
 {
- "n": 12,
+ "n": 13,
  "posted": [
   {
    "id": "hero",
@@ -37,7 +37,7 @@
    "yt": "OHw6vpQeXZ0",
    "slot": "2026-12-29T13:10",
    "t": 1798530000.0,
-   "views": 28
+   "views": 29
   },
   {
    "id": "p4a",
@@ -47,7 +47,7 @@
    "yt": "yZatpCcfues",
    "slot": "2026-12-29T19:40",
    "t": 1798553400.0,
-   "views": 9
+   "views": 10
   },
   {
    "id": "c1229a",
@@ -57,7 +57,7 @@
    "yt": "pYqZtruu6eM",
    "slot": "2026-12-30T08:40",
    "t": 1798600200.0,
-   "views": 24
+   "views": 25
   },
   {
    "id": "c1229b",
@@ -77,7 +77,7 @@
    "yt": "cWBj1n6alkI",
    "slot": "2026-12-30T19:40",
    "t": 1798639800.0,
-   "views": 13
+   "views": 14
   },
   {
    "id": "c1230b",
@@ -86,7 +86,8 @@
    "hook": "Medical store ki website banani hai, aur time sirf teen din. Kaise karoge?",
    "yt": "DaOgQ2Eqn_w",
    "slot": "2026-12-31T08:40",
-   "t": 1798686600.0
+   "t": 1798686600.0,
+   "views": 4
   },
   {
    "id": "c1230c",
@@ -95,7 +96,8 @@
    "hook": "Customer bole, QR code dikhao, aur aapka counter khaali ho. Tab kya karoge?",
    "yt": "CeRyJxS7As4",
    "slot": "2026-12-31T13:10",
-   "t": 1798702800.0
+   "t": 1798702800.0,
+   "views": 2
   },
   {
    "id": "c1230a",
@@ -114,6 +116,15 @@
    "yt": "pOa_nw_Mr4o",
    "slot": "2027-01-01T08:40",
    "t": 1798773000.0
+  },
+  {
+   "id": "c1231c",
+   "kind": "faq",
+   "title": "Website ka rule sirf hospital ke medical store ke liye hai? UP owners dekho",
+   "hook": "Website ka rule to sirf hospital walon ke liye hai na? Yahi galti mat karna.",
+   "yt": "D1d23xUhqZ4",
+   "slot": "2027-01-01T13:10",
+   "t": 1798789200.0
   }
  ],
  "skipped": [],
@@ -129,6 +140,7 @@
   "2026-12-31T08:40",
   "2026-12-31T13:10",
   "2026-12-31T19:40",
-  "2027-01-01T08:40"
+  "2027-01-01T08:40",
+  "2027-01-01T13:10"
  ]
 }
