@@ -928,6 +928,216 @@
    ]
   },
   {
+   "id": "c0101a",
+   "kind": "story",
+   "title": "7 medical store check hue, licence sirf 2 ne display kiya! Jhansi ka case | UP",
+   "new": 1,
+   "beats": [
+    [
+     "Saat medical stores check hue. Licence sirf do ne display kiya tha. Aur website?",
+     "hook",
+     {
+      "h": "Sirf *2 of 7* ne\nlicence dikhaya",
+      "art": "night",
+      "fs": 112
+     },
+     "सात मेडिकल स्टोर चेक हुए। लाइसेंस सिर्फ़ दो ने डिस्प्ले किया था। और वेबसाइट?"
+    ],
+    [
+     "Website kisi ki nahi mili. Jhansi mein ye nursing homes ke medical stores the. Notice mila, saat din mein website banao.",
+     "note",
+     {
+      "h": "Jhansi: *7* stores, website 0",
+      "b": "Nursing home ke medical stores. Notice mila, 7 din ka time",
+      "src": "Amar Ujala, 27 Nov 2026"
+     },
+     "वेबसाइट किसी की नहीं मिली। झांसी में ये नर्सिंग होम के मेडिकल स्टोर थे। नोटिस मिला, सात दिन में वेबसाइट बनाओ।"
+    ],
+    [
+     "UP FSDA ka order hai. Har pharmacy ki apni website honi chahiye, jisme licence number, pharmacist aur weekly stock dikhe.",
+     "rows",
+     {
+      "h": "Order kya *kehta* hai?",
+      "i": [
+       [
+        "ok",
+        "Apni public website"
+       ],
+       [
+        "lic",
+        "Licence number"
+       ],
+       [
+        "ph",
+        "Pharmacist details"
+       ],
+       [
+        "med",
+        "Weekly stock"
+       ]
+      ],
+      "num": 0,
+      "src": "UP FSDA order, 1 Oct 2026"
+     },
+     "यूपी एफ एस डी ए का ऑर्डर है। हर फार्मेसी की अपनी वेबसाइट होनी चाहिए, जिसमें लाइसेंस नंबर, फार्मासिस्ट और वीकली स्टॉक दिखे।"
+    ],
+    [
+     "Aapki shop mein sab dikhna chahiye. Licence, pharmacist aur stock wali website, hum bana denge.",
+     "demo",
+     {
+      "h": "Licence bhi, *website bhi*",
+      "v": [
+       "lic",
+       "ph",
+       "stock"
+      ]
+     },
+     "आपकी शॉप में सब दिखना चाहिए। लाइसेंस, फार्मासिस्ट और स्टॉक वाली वेबसाइट, हम बना देंगे।"
+    ]
+   ]
+  },
+  {
+   "id": "c0101b",
+   "kind": "news",
+   "title": "31 December ki deadline nikal gayi! Hospital medical store ke rate public hain? | UP",
+   "new": 1,
+   "beats": [
+    [
+     "Ikattis December nikal gayi. Hospital mein medical store hai, to rate public kiye kya?",
+     "hook",
+     {
+      "h": "31 December\n*nikal gayi!*",
+      "art": "night",
+      "fs": 112
+     },
+     "इकत्तीस दिसंबर निकल गई। हॉस्पिटल में मेडिकल स्टोर है, तो रेट पब्लिक किए क्या?"
+    ],
+    [
+     "UP mein hospital pharmacies ko medicine ke rate dikhane ke liye yahi last date di gayi thi.",
+     "cal",
+     {
+      "h": "Hospital pharmacy: rate ki *last date*",
+      "top": "December 2026",
+      "n": 31,
+      "still": 1,
+      "src": "Medical Dialogues, 13 Dec 2026"
+     },
+     "यूपी में हॉस्पिटल फार्मेसी को दवा के रेट दिखाने के लिए यही लास्ट डेट दी गई थी।"
+    ],
+    [
+     "Lucknow mein nau hospital pharmacies ke licence suspend ho gaye. Rate aur details public nahi ki thi.",
+     "lic",
+     {
+      "h": "Lucknow: *9* licence suspend",
+      "src": "Amar Ujala, 28 Nov 2026"
+     },
+     "लखनऊ में नौ हॉस्पिटल फार्मेसी के लाइसेंस सस्पेंड हो गए। रेट और डिटेल्स पब्लिक नहीं की थीं।"
+    ],
+    [
+     "UP FSDA ke order mein website bhi mandatory hai, aur counter par QR code bhi.",
+     "rows",
+     {
+      "h": "Website bhi *mandatory*",
+      "i": [
+       [
+        "ok",
+        "Apni public website"
+       ],
+       [
+        "qr",
+        "Counter par QR code"
+       ]
+      ],
+      "num": 0,
+      "src": "UP FSDA order, 1 Oct 2026"
+     },
+     "यूपी एफ एस डी ए के ऑर्डर में वेबसाइट भी मैंडेटरी है, और काउंटर पर क्यू आर कोड भी।"
+    ],
+    [
+     "Licence, pharmacist, stock aur rate wali website, hum bana denge.",
+     "demo",
+     {
+      "h": "Stock aur rate, *website par*",
+      "v": [
+       "stock",
+       "lic",
+       "ph"
+      ]
+     },
+     "लाइसेंस, फार्मासिस्ट, स्टॉक और रेट वाली वेबसाइट, हम बना देंगे।"
+    ]
+   ]
+  },
+  {
+   "id": "c0101c",
+   "kind": "faq",
+   "title": "Licence deewar par laga hai, phir website kyun? Medical store UP rule",
+   "new": 1,
+   "beats": [
+    [
+     "Licence to deewar par laga hai. Phir medical store ki website kyun chahiye?",
+     "hook",
+     {
+      "h": "Licence laga hai,\nphir *website kyun?*",
+      "art": "counter",
+      "fs": 112
+     },
+     "लाइसेंस तो दीवार पर लगा है। फिर मेडिकल स्टोर की वेबसाइट क्यों चाहिए?"
+    ],
+    [
+     "UP FSDA ka order hai. Har pharmacy ki apni website honi chahiye, jisme licence number, pharmacist aur weekly stock dikhe.",
+     "rows",
+     {
+      "h": "Order kya *kehta* hai?",
+      "i": [
+       [
+        "ok",
+        "Apni public website"
+       ],
+       [
+        "lic",
+        "Licence number"
+       ],
+       [
+        "ph",
+        "Pharmacist details"
+       ],
+       [
+        "med",
+        "Weekly stock"
+       ]
+      ],
+      "num": 0,
+      "src": "UP FSDA order, 1 Oct 2026"
+     },
+     "यूपी एफ एस डी ए का ऑर्डर है। हर फार्मेसी की अपनी वेबसाइट होनी चाहिए, जिसमें लाइसेंस नंबर, फार्मासिस्ट और वीकली स्टॉक दिखे।"
+    ],
+    [
+     "Jaunpur mein paanch hospital pharmacies ko notice mila. Na website thi, na QR code. Saat din ka time diya gaya.",
+     "note",
+     {
+      "h": "Jaunpur: *5* ko notice",
+      "b": "Hospital pharmacies. Na website, na QR code. 7 din ka time",
+      "src": "Amar Ujala, 26 Nov 2026"
+     },
+     "जौनपुर में पांच हॉस्पिटल फार्मेसी को नोटिस मिला। ना वेबसाइट थी, ना क्यू आर कोड। सात दिन का टाइम दिया गया।"
+    ],
+    [
+     "Deewar wala licence, ab website par bhi. Pharmacist aur stock ke saath, hum bana denge.",
+     "demo",
+     {
+      "h": "Licence ab *website par*",
+      "v": [
+       "lic",
+       "ph",
+       "stock"
+      ]
+     },
+     "दीवार वाला लाइसेंस, अब वेबसाइट पर भी। फार्मासिस्ट और स्टॉक के साथ, हम बना देंगे।"
+    ]
+   ]
+  },
+  {
    "id": "p5a",
    "kind": "myth",
    "title": "\"Baad mein banwa lenge\" ye galti mat karna | Medical store website",
