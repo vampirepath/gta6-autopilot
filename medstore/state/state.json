@@ -1,5 +1,5 @@
 {
- "n": 14,
+ "n": 16,
  "posted": [
   {
    "id": "hero",
@@ -135,6 +135,24 @@
    "yt": "XfxNjXMJsLA",
    "slot": "2027-01-01T19:40",
    "t": 1798812600.0
+  },
+  {
+   "id": "c0101b",
+   "kind": "news",
+   "title": "31 December ki deadline nikal gayi! Hospital medical store ke rate public hain? | UP",
+   "hook": "Ikattis December nikal gayi. Hospital mein medical store hai, to rate public kiye kya?",
+   "yt": "JxzkZO31Vrs",
+   "slot": "2027-01-02T08:40",
+   "t": 1798859400.0
+  },
+  {
+   "id": "c0101c",
+   "kind": "faq",
+   "title": "Licence deewar par laga hai, phir website kyun? Medical store UP rule",
+   "hook": "Licence to deewar par laga hai. Phir medical store ki website kyun chahiye?",
+   "yt": "lvA1r0jMpUU",
+   "slot": "2027-01-02T13:10",
+   "t": 1798875600.0
   }
  ],
  "skipped": [],
@@ -152,6 +170,8 @@
   "2026-12-31T19:40",
   "2027-01-01T08:40",
   "2027-01-01T13:10",
-  "2027-01-01T19:40"
+  "2027-01-01T19:40",
+  "2027-01-02T08:40",
+  "2027-01-02T13:10"
  ]
 }
