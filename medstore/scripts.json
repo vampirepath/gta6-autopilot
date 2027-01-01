@@ -1138,6 +1138,210 @@
    ]
   },
   {
+   "id": "c0102a",
+   "kind": "myth",
+   "title": "Google Map par medical store dikhta hai, phir website kyun? UP owners dekho",
+   "new": 1,
+   "beats": [
+    [
+     "Google Map par to meri shop dikhti hai. Phir website kyun? Yahi galti mat karna.",
+     "hook",
+     {
+      "h": "Map par shop hai,\nphir *website kyun?*",
+      "art": "night",
+      "fs": 112
+     },
+     "गूगल मैप पर तो मेरी शॉप दिखती है। फिर वेबसाइट क्यों? यही ग़लती मत करना।"
+    ],
+    [
+     "UP FSDA ka order hai. Har pharmacy ki apni website honi chahiye, jisme licence number, pharmacist aur weekly stock dikhe.",
+     "rows",
+     {
+      "h": "Order kya *kehta* hai?",
+      "i": [
+       [
+        "ok",
+        "Apni public website"
+       ],
+       [
+        "lic",
+        "Licence number"
+       ],
+       [
+        "ph",
+        "Pharmacist details"
+       ],
+       [
+        "med",
+        "Weekly stock"
+       ]
+      ],
+      "num": 0,
+      "src": "UP FSDA order, 1 Oct 2026"
+     },
+     "यूपी एफ एस डी ए का ऑर्डर है। हर फार्मेसी की अपनी वेबसाइट होनी चाहिए, जिसमें लाइसेंस नंबर, फार्मासिस्ट और वीकली स्टॉक दिखे।"
+    ],
+    [
+     "Amroha mein hospitals ke bawan medical stores par QR code nahi mila. Saat ne kaam poora kiya, baaki paintalis ko warning mili.",
+     "note",
+     {
+      "h": "Amroha: *52* mein se 7 ready",
+      "b": "Hospital ke medical stores. Baaki 45 ko 1 hafte ki warning",
+      "src": "Amar Ujala, 11 Dec 2026"
+     },
+     "अमरोहा में हॉस्पिटल के बावन मेडिकल स्टोर पर क्यू आर कोड नहीं मिला। सात ने काम पूरा किया, बाक़ी पैंतालीस को वॉर्निंग मिली।"
+    ],
+    [
+     "Map rasta dikhata hai. Licence, pharmacist aur stock dikhane wali website, hum bana denge.",
+     "demo",
+     {
+      "h": "Map ke saath *website bhi*",
+      "v": [
+       "lic",
+       "ph",
+       "stock"
+      ]
+     },
+     "मैप रास्ता दिखाता है। लाइसेंस, फार्मासिस्ट और स्टॉक दिखाने वाली वेबसाइट, हम बना देंगे।"
+    ]
+   ]
+  },
+  {
+   "id": "c0102b",
+   "kind": "news",
+   "title": "Inspection hua nahi, to website ki jaldi kya? Bareilly ka case | UP medical store",
+   "new": 1,
+   "beats": [
+    [
+     "Meri shop par to koi check karne aaya hi nahi. Website ki itni jaldi kya hai?",
+     "hook",
+     {
+      "h": "Inspection hua nahi,\n*jaldi kya hai?*",
+      "art": "night",
+      "fs": 112
+     },
+     "मेरी शॉप पर तो कोई चेक करने आया ही नहीं। वेबसाइट की इतनी जल्दी क्या है?"
+    ],
+    [
+     "Bareilly mein teen din mein aath jagah check hua. Jahan kami mili, wahan theek karne ke liye sirf saat din mile.",
+     "num",
+     {
+      "h": "Bareilly: *3 din* mein check",
+      "n": 8,
+      "b": "hospitals aur stores",
+      "src": "Patrika, 26 Nov 2026"
+     },
+     "बरेली में तीन दिन में आठ जगह चेक हुआ। जहां कमी मिली, वहां ठीक करने के लिए सिर्फ़ सात दिन मिले।"
+    ],
+    [
+     "UP FSDA ka order hai. Har pharmacy ki apni website honi chahiye, jisme licence number, pharmacist aur weekly stock dikhe.",
+     "rows",
+     {
+      "h": "Order kya *kehta* hai?",
+      "i": [
+       [
+        "ok",
+        "Apni public website"
+       ],
+       [
+        "lic",
+        "Licence number"
+       ],
+       [
+        "ph",
+        "Pharmacist details"
+       ],
+       [
+        "med",
+        "Weekly stock"
+       ]
+      ],
+      "num": 0,
+      "src": "UP FSDA order, 1 Oct 2026"
+     },
+     "यूपी एफ एस डी ए का ऑर्डर है। हर फार्मेसी की अपनी वेबसाइट होनी चाहिए, जिसमें लाइसेंस नंबर, फार्मासिस्ट और वीकली स्टॉक दिखे।"
+    ],
+    [
+     "Team aane se pehle ready rahiye. Licence, pharmacist aur stock wali website, hum bana denge.",
+     "demo",
+     {
+      "h": "Check se *pehle* ready",
+      "v": [
+       "lic",
+       "ph",
+       "stock"
+      ]
+     },
+     "टीम आने से पहले रेडी रहिए। लाइसेंस, फार्मासिस्ट और स्टॉक वाली वेबसाइट, हम बना देंगे।"
+    ]
+   ]
+  },
+  {
+   "id": "c0102c",
+   "kind": "check",
+   "title": "Medical store ki website par pharmacist ki photo bhi? UP rule samjho",
+   "new": 1,
+   "beats": [
+    [
+     "Website par pharmacist ki photo bhi chahiye kya? Seedha jawab suniye.",
+     "hook",
+     {
+      "h": "Pharmacist ki\n*photo bhi?*",
+      "art": "team",
+      "fs": 112
+     },
+     "वेबसाइट पर फार्मासिस्ट की फ़ोटो भी चाहिए क्या? सीधा जवाब सुनिए।"
+    ],
+    [
+     "Haan. UP FSDA ke order mein website mandatory hai. Usme pharmacist ka naam, registration number aur photo, teeno.",
+     "rows",
+     {
+      "h": "Pharmacist ki *3 details*",
+      "i": [
+       [
+        "ph",
+        "Pharmacist ka naam"
+       ],
+       [
+        "lic",
+        "Registration number"
+       ],
+       [
+        "ok",
+        "Pharmacist ki photo"
+       ]
+      ],
+      "num": 1,
+      "src": "FSDA order 1 Oct; Patrika, 26 Nov 2026"
+     },
+     "हां। यूपी एफ एस डी ए के ऑर्डर में वेबसाइट मैंडेटरी है। उसमें फार्मासिस्ट का नाम, रजिस्ट्रेशन नंबर और फ़ोटो, तीनों।"
+    ],
+    [
+     "Deoria mein terah hospitals ke medical stores ko notice gaya.",
+     "note",
+     {
+      "h": "Deoria: *13* ko notice",
+      "b": "13 hospitals ke medical stores ko drug department ka notice",
+      "src": "Amar Ujala, 5 Dec 2026"
+     },
+     "देवरिया में तेरह हॉस्पिटल के मेडिकल स्टोर को नोटिस गया।"
+    ],
+    [
+     "Aap photo aur details WhatsApp kijiye. Pharmacist page wali website, hum bana denge.",
+     "demo",
+     {
+      "h": "Pharmacist page *ready*",
+      "v": [
+       "ph",
+       "lic",
+       "stock"
+      ]
+     },
+     "आप फ़ोटो और डिटेल्स व्हाट्सऐप कीजिए। फार्मासिस्ट पेज वाली वेबसाइट, हम बना देंगे।"
+    ]
+   ]
+  },
+  {
    "id": "p5a",
    "kind": "myth",
    "title": "\"Baad mein banwa lenge\" ye galti mat karna | Medical store website",
