@@ -1,5 +1,5 @@
 {
- "n": 17,
+ "n": 18,
  "posted": [
   {
    "id": "hero",
@@ -17,7 +17,7 @@
    "yt": "ZFJUyEMWoRg",
    "slot": "2026-12-28T19:40",
    "t": 1798467000.0,
-   "views": 13
+   "views": 16
   },
   {
    "id": "p2a",
@@ -37,7 +37,7 @@
    "yt": "OHw6vpQeXZ0",
    "slot": "2026-12-29T13:10",
    "t": 1798530000.0,
-   "views": 32
+   "views": 40
   },
   {
    "id": "p4a",
@@ -57,7 +57,7 @@
    "yt": "pYqZtruu6eM",
    "slot": "2026-12-30T08:40",
    "t": 1798600200.0,
-   "views": 29
+   "views": 32
   },
   {
    "id": "c1229b",
@@ -67,7 +67,7 @@
    "yt": "tcWns0AgHas",
    "slot": "2026-12-30T13:10",
    "t": 1798616400.0,
-   "views": 10
+   "views": 11
   },
   {
    "id": "c1229c",
@@ -97,7 +97,7 @@
    "yt": "CeRyJxS7As4",
    "slot": "2026-12-31T13:10",
    "t": 1798702800.0,
-   "views": 17
+   "views": 18
   },
   {
    "id": "c1230a",
@@ -107,7 +107,7 @@
    "yt": "g7IJKpsKF0U",
    "slot": "2026-12-31T19:40",
    "t": 1798726200.0,
-   "views": 25
+   "views": 24
   },
   {
    "id": "c1231b",
@@ -117,7 +117,7 @@
    "yt": "pOa_nw_Mr4o",
    "slot": "2027-01-01T08:40",
    "t": 1798773000.0,
-   "views": 13
+   "views": 11
   },
   {
    "id": "c1231c",
@@ -127,7 +127,7 @@
    "yt": "D1d23xUhqZ4",
    "slot": "2027-01-01T13:10",
    "t": 1798789200.0,
-   "views": 52
+   "views": 64
   },
   {
    "id": "c1231a",
@@ -137,7 +137,7 @@
    "yt": "XfxNjXMJsLA",
    "slot": "2027-01-01T19:40",
    "t": 1798812600.0,
-   "views": 2
+   "views": 39
   },
   {
    "id": "c0101b",
@@ -165,6 +165,15 @@
    "yt": "8e6NiyVy09k",
    "slot": "2027-01-02T19:40",
    "t": 1798899000.0
+  },
+  {
+   "id": "c0102b",
+   "kind": "news",
+   "title": "Inspection hua nahi, to website ki jaldi kya? Bareilly ka case | UP medical store",
+   "hook": "Meri shop par to koi check karne aaya hi nahi. Website ki itni jaldi kya hai?",
+   "yt": "H9HhX_gvogY",
+   "slot": "2027-01-03T08:40",
+   "t": 1798945800.0
   }
  ],
  "skipped": [],
@@ -185,6 +194,7 @@
   "2027-01-01T19:40",
   "2027-01-02T08:40",
   "2027-01-02T13:10",
-  "2027-01-02T19:40"
+  "2027-01-02T19:40",
+  "2027-01-03T08:40"
  ]
 }
